@@ -12667,6 +12667,32 @@
       "name": "ANIMAX MUSIX 2026 Tシャツ + いきづらい部！制服 スカート"
     }
   ],
+  "781": [
+    {
+      "id": "410",
+      "name": "おいでよ！石川大観光Ⅱ",
+      "songId": "913",
+      "songName": "おいでよ！石川大観光Ⅱ"
+    },
+    {
+      "id": "16",
+      "name": "Tragic Drops",
+      "songId": "663",
+      "songName": "Tragic Drops"
+    },
+    {
+      "id": "21",
+      "name": "ハクチューアラモード",
+      "songId": "663",
+      "songName": "ハクチューアラモード"
+    },
+    {
+      "id": "411",
+      "name": "おいでよ！石川大観光ⅡライブTシャツ + 蓮ノ空女学院冬制服スカート",
+      "songId": "729",
+      "songName": "おいでよ！石川大観光"
+    }
+  ],
   "789": [
     {
       "id": "390",
@@ -12793,6 +12819,14 @@
       "name": "Wonderful Rush",
       "songId": "258",
       "songName": "Wonderful Rush"
+    }
+  ],
+  "809": [
+    {
+      "id": "183",
+      "name": "結ヶ丘女子高等学校夏制服",
+      "songId": "685",
+      "songName": "Let's be ONE"
     }
   ],
   "813": [
