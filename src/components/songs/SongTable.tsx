@@ -15,7 +15,7 @@ import { Text } from '~/components/ui/text';
 import { Badge } from '~/components/ui/badge';
 import { SeriesBadge } from '~/components/events/SeriesBadge';
 import { SongThumb } from './SongThumb';
-import { useArtistById } from '~/hooks/useData';
+import { useArtistById } from '~/hooks/useArtists';
 import { localizedName } from '~/utils/names';
 import { clickable } from '~/utils/clickable';
 import { hasSongThumb } from '~/utils/song-thumbs';

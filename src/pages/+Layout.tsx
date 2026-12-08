@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BiX } from 'react-icons/bi';
 import {
   FaCalendarDays,
   FaChartPie,
@@ -27,15 +26,17 @@ import { ColorModeToggle } from '~/components/layout/ColorModeToggle';
 import { Footer } from '~/components/layout/Footer';
 import { LanguageToggle } from '~/components/layout/LanguageToggle';
 import { SettingsMenu } from '~/components/layout/SettingsMenu';
-import { Drawer } from '~/components/ui/drawer';
 import { Menu } from '~/components/ui/menu';
 import { Link } from '~/components/ui/link';
 import { Text } from '~/components/ui/text';
 import { Button } from '~/components/ui/styled/button';
-import { IconButton } from '~/components/ui/styled/icon-button';
 import { getAssetUrl } from '~/utils/assets';
 import { isActiveRoute, toAppUrl } from '~/utils/url';
 import { usePageContext } from 'vike-react/usePageContext';
+
+const NavDrawer = lazy(() =>
+  import('~/components/layout/NavDrawer').then((module) => ({ default: module.NavDrawer }))
+);
 
 interface NavItem {
   path: string;
@@ -100,6 +101,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { urlPathname } = usePageContext();
   const currentPath = toAppUrl(urlPathname);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isDrawerMounted, setIsDrawerMounted] = useState(false);
 
   useEffect(() => {
     document.documentElement.lang = i18n.language;
@@ -300,7 +302,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             aria-label={t('common.open_menu')}
             aria-expanded={isDrawerOpen}
             variant="ghost"
-            onClick={() => setIsDrawerOpen(true)}
+            onClick={() => {
+              setIsDrawerMounted(true);
+              setIsDrawerOpen(true);
+            }}
             display="flex"
             flex="1"
             justifyContent="center"
@@ -360,37 +365,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <Footer />
           <MobileBottomNav />
 
-          <Drawer.Root open={isDrawerOpen} onOpenChange={(e) => setIsDrawerOpen(e.open)}>
-            <Drawer.Backdrop />
-            <Drawer.Positioner>
-              <Drawer.Content>
-                <Drawer.Header>
-                  <HStack justifyContent="space-between" alignItems="center" w="full">
-                    <Drawer.Title>{t('common.menu', { defaultValue: 'Menu' })}</Drawer.Title>
-                    <Drawer.CloseTrigger asChild>
-                      <IconButton variant="ghost" size="sm">
-                        <BiX size={24} />
-                      </IconButton>
-                    </Drawer.CloseTrigger>
-                  </HStack>
-                </Drawer.Header>
-                <Drawer.Body>
-                  <Stack gap={1}>
-                    <DrawerNav />
-                  </Stack>
-                </Drawer.Body>
-                <Drawer.Footer>
-                  <HStack justifyContent="space-between" w="full">
-                    <LanguageToggle />
-                    <HStack>
-                      <ColorModeToggle />
-                      <SettingsMenu />
-                    </HStack>
-                  </HStack>
-                </Drawer.Footer>
-              </Drawer.Content>
-            </Drawer.Positioner>
-          </Drawer.Root>
+          {isDrawerMounted && (
+            <Suspense fallback={null}>
+              <NavDrawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
+                <DrawerNav />
+              </NavDrawer>
+            </Suspense>
+          )}
 
           <Box
             style={{

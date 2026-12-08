@@ -17,12 +17,11 @@ import { VenueText } from '~/components/events/VenueText';
 import { performanceById as allPerformanceById } from '~/data/core';
 import { useToaster } from '~/context/ToasterContext';
 import { useAttendance } from '~/hooks/useAttendance';
+import { usePerformanceById, usePerformances } from '~/hooks/useData';
 import {
   useEventernoteIdByPerformanceId,
-  usePerformanceByEventernoteId,
-  usePerformanceById,
-  usePerformances
-} from '~/hooks/useData';
+  usePerformanceByEventernoteId
+} from '~/hooks/useEventernoteData';
 import { useLocalStorage } from '~/hooks/useLocalStorage';
 import {
   eventernoteEventUrl,

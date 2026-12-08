@@ -27,7 +27,7 @@ import { useAttendance } from '~/hooks/useAttendance';
 import { useDerivedDataWorker } from '~/hooks/useDerivedDataWorker';
 import { useDetail } from '~/components/detail/DetailStack';
 import { useCommandPalette } from '~/components/search/CommandPaletteProvider';
-import { todayString } from '~/utils/event-filter';
+import { todayString } from '~/utils/today';
 import type { AttendanceRecord } from '~/types/attendance';
 import type { Scope } from '~/utils/attendance/witness';
 

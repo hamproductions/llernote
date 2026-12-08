@@ -15,6 +15,7 @@ import { useAllSetlists } from '~/hooks/useSetlists';
 import { useSongById } from '~/hooks/useSongData';
 import { useAbbreviations } from '~/hooks/useAbbreviations';
 import { compareSetlists } from '~/utils/setlist-insights';
+import { fullPerformanceLabel } from '~/utils/performance-label';
 import { localizedName } from '~/utils/names';
 import type { Performance } from '~/types';
 
@@ -61,7 +62,7 @@ export function SetlistDiffDialog({
     .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id))
     .map((candidate) => {
       const title = candidate.tourName;
-      const subtitle = [candidate.concertName, candidate.performanceName].filter(Boolean).join(' ');
+      const subtitle = fullPerformanceLabel(candidate.concertName, candidate.performanceName);
       const venue = candidate.venue;
       return {
         value: candidate.id,

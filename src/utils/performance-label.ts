@@ -42,6 +42,14 @@ const toDigits = (value: string) => {
 
 const tidy = (text: string) => text.replace(/\s+/g, ' ').trim();
 
+export const fullPerformanceLabel = (concertName?: string, performanceName?: string) => {
+  const repeated =
+    !!concertName &&
+    !!performanceName?.startsWith(concertName) &&
+    /^($|[\s(（])/.test(performanceName.slice(concertName.length));
+  return [repeated ? undefined : concertName, performanceName].filter(Boolean).join(' ');
+};
+
 export const shortPerformanceLabel = (
   concertName: string | undefined,
   performanceName: string | undefined,

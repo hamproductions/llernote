@@ -1,5 +1,6 @@
 import type { EventCategory, Performance } from '~/types';
 import type { AttendanceMap } from '~/utils/attendance/storage';
+import { daysFromToday, isFutureEvent, todayString } from '~/utils/today';
 import { getAliasScore, type EventAliases } from '~/utils/abbreviations';
 
 export interface EventFilters {
@@ -20,19 +21,7 @@ export const EMPTY_FILTERS: EventFilters = {
   categories: []
 };
 
-export const todayString = () => {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-};
-
-export const isFutureEvent = (performance: Performance) => performance.date > todayString();
-
-export const daysFromToday = (date: string) => {
-  const now = new Date();
-  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const [year, month, day] = date.split('-').map(Number);
-  return Math.round((Date.UTC(year!, month! - 1, day!) - todayUtc) / 86400000);
-};
+export { todayString, isFutureEvent, daysFromToday };
 
 export const foldKana = (text: string) =>
   text.toLowerCase().replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));

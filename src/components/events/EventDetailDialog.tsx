@@ -21,6 +21,7 @@ import { useAttendance } from '~/hooks/useAttendance';
 import { performanceById as allPerformanceById, sortedPerformances } from '~/data/core';
 import { useSongById } from '~/hooks/useSongData';
 import { useAllSetlists } from '~/hooks/useSetlists';
+import { fullPerformanceLabel } from '~/utils/performance-label';
 import { useAbbreviations } from '~/hooks/useAbbreviations';
 import { useCopyText } from '~/hooks/useCopyText';
 import { daysFromToday, isFutureEvent } from '~/utils/event-filter';
@@ -136,9 +137,7 @@ export function EventDetailDialog({
                 <Dialog.Title>{performance.tourName}</Dialog.Title>
                 {(performance.concertName ?? performance.performanceName) && (
                   <Text fontSize="sm" fontWeight="medium">
-                    {[performance.concertName, performance.performanceName]
-                      .filter(Boolean)
-                      .join(' ')}
+                    {fullPerformanceLabel(performance.concertName, performance.performanceName)}
                   </Text>
                 )}
                 <Stack gap="0.5" color="fg.muted" fontSize="sm">

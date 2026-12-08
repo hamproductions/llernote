@@ -5,7 +5,7 @@ import { IconButton } from '~/components/ui/icon-button';
 import { Text } from '~/components/ui/text';
 import { Badge } from '~/components/ui/badge';
 import { SongThumb } from '~/components/songs/SongThumb';
-import { useArtistById } from '~/hooks/useData';
+import { useArtistById } from '~/hooks/useArtists';
 import { useSongById } from '~/hooks/useSongData';
 import { localizedName } from '~/utils/names';
 import { hasSongThumb } from '~/utils/song-thumbs';

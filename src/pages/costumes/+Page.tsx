@@ -17,7 +17,7 @@ import {
 } from '~/components/costumes/CostumeFiltersBar';
 import { Metadata } from '~/components/layout/Metadata';
 import { SectionHeading } from '~/components/layout/SectionHeading';
-import { useArtistById } from '~/hooks/useData';
+import { useArtistById } from '~/hooks/useArtists';
 import { performanceById } from '~/data/core';
 import { ScopeTabs } from '~/components/events/ScopeTabs';
 import { useSongById, useSongByName } from '~/hooks/useSongData';

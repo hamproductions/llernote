@@ -15,6 +15,16 @@ const buildTimestamp = new Date().toISOString();
 
 const isProduction = process.env.NODE_ENV === 'production';
 
+const pruneVenueInfo = (): PluginOption => ({
+  name: 'prune-venue-info',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!id.endsWith('/data/venue-info.json')) return;
+    const venues = JSON.parse(code) as Record<string, unknown>[];
+    return JSON.stringify(venues.map(({ candidates: _c, queries: _q, ...venue }) => venue));
+  }
+});
+
 export default defineConfig({
   define: {
     'import.meta.env.PUBLIC_ENV__APP_VERSION': JSON.stringify(appVersion),
@@ -25,6 +35,7 @@ export default defineConfig({
   },
   plugins: [
     tsconfigPaths(),
+    pruneVenueInfo(),
     partytownVite({
       dest: join(__dirname, 'dist', 'client', '~partytown')
     }),
@@ -56,9 +67,12 @@ export default defineConfig({
           if (id.includes('song-info.json')) return 'data-songs';
           if (id.includes('character-info.json') || id.includes('/data/characters'))
             return 'data-characters';
-          if (id.includes('/data/')) return 'data-core';
-          if (id.includes('/components/events/EventDetailDialog')) return 'event-detail';
-          if (id.includes('/components/songs/SongDetailDialog')) return 'song-detail';
+          if (
+            /\/(data\/(performance-info|event-extra|series-info|venue-info|live-thumb-info)\.json|src\/data\/core\.ts)/.test(
+              id
+            )
+          )
+            return 'data-core';
         }
       }
     },

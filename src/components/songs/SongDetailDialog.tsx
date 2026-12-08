@@ -11,7 +11,7 @@ import { Badge } from '~/components/ui/badge';
 import { SeriesBadge } from '~/components/events/SeriesBadge';
 import { ScopeTabs } from '~/components/events/ScopeTabs';
 import { scopeMatches, type Scope } from '~/utils/attendance/witness';
-import { useArtistById } from '~/hooks/useData';
+import { useArtistById } from '~/hooks/useArtists';
 import { daysFromToday } from '~/utils/event-filter';
 import { localizedName } from '~/utils/names';
 import { clickable } from '~/utils/clickable';

@@ -14,15 +14,17 @@ import { isFutureEvent } from '~/utils/event-filter';
 import { isWatched, isWitnessed } from '~/utils/attendance/witness';
 import { eventernoteSearchUrl } from '~/utils/share';
 import { clickable } from '~/utils/clickable';
+import { fullPerformanceLabel } from '~/utils/performance-label';
 import type { TourGroup } from '~/utils/tour';
 import type { Performance } from '~/types';
 
 export const legLabel = (performance: Performance) => {
   const [, month, day] = performance.date.split('-');
   const dateLike = `${Number(month)}/${Number(day)}`;
-  return [performance.concertName, performance.performanceName]
-    .filter((part): part is string => !!part && part !== dateLike)
-    .join(' ');
+  const [concertName, performanceName] = [performance.concertName, performance.performanceName].map(
+    (part) => (part === dateLike ? undefined : part)
+  );
+  return fullPerformanceLabel(concertName, performanceName);
 };
 
 function LegRow({

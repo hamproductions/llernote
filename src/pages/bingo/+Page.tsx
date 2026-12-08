@@ -20,7 +20,8 @@ import { Box, Grid, HStack, Stack, styled } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
-import { performanceById, sortedPerformances, series, artistById } from '~/data/core';
+import { performanceById, sortedPerformances, series } from '~/data/core';
+import { artistById } from '~/data/artists';
 import { loadSongData, type SongData } from '~/data/songs';
 import { loadSetlists, type SetlistData } from '~/data/setlists';
 import {

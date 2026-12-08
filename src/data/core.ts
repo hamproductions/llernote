@@ -1,12 +1,9 @@
 import performanceInfo from '../../data/performance-info.json';
 import eventExtra from '../../data/event-extra.json';
-import artistsInfo from '../../data/artists-info.json';
 import seriesInfo from '../../data/series-info.json';
-import unitsInfo from '../../data/units.json';
 import venueInfo from '../../data/venue-info.json';
-import eventernoteMap from '../../data/eventernote-map.json';
 import liveThumbInfo from '../../data/live-thumb-info.json';
-import type { Artist, LiveThumb, Performance, Series, Unit, VenueInfo } from '~/types';
+import type { LiveThumb, Performance, Series, VenueInfo } from '~/types';
 
 const extraById = eventExtra as Record<string, Partial<Performance>>;
 
@@ -46,9 +43,7 @@ export const performances: Performance[] = (performanceInfo as Omit<Performance,
     return { ...merged, category: deriveCategory(merged) };
   }
 );
-export const artists = artistsInfo as unknown as Artist[];
 export const series = seriesInfo as Series[];
-export const units = unitsInfo as unknown as Unit[];
 export const venues = venueInfo as VenueInfo[];
 
 export const sortedPerformances = [...performances].sort((a, b) => b.date.localeCompare(a.date));
@@ -57,7 +52,6 @@ export const livePerformances = sortedPerformances.filter((p) => p.category === 
 export const livePerformanceById = new Map(livePerformances.map((p) => [p.id, p]));
 export const remotePerformances = sortedPerformances.filter((p) => p.category !== 'live');
 export const remotePerformanceById = new Map(remotePerformances.map((p) => [p.id, p]));
-export const artistById = new Map(artists.map((a) => [a.id, a]));
 export const seriesById = new Map(series.map((s) => [s.id, s]));
 export const venueById = new Map(venues.map((v) => [v.id, v]));
 
@@ -69,12 +63,4 @@ export const liveThumbByTourName = new Map(
   liveThumbs
     .filter(([key]) => key.startsWith('tour:'))
     .map(([key, thumb]) => [key.slice('tour:'.length), thumb])
-);
-export const eventernoteIdByPerformanceId = new Map(
-  Object.entries(eventernoteMap as Record<string, string>)
-);
-export const performanceByEventernoteId = new Map(
-  [...eventernoteIdByPerformanceId]
-    .map(([performanceId, eventernoteId]) => [eventernoteId, performanceById.get(performanceId)])
-    .filter((entry): entry is [string, Performance] => entry[1] !== undefined)
 );

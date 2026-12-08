@@ -4,7 +4,7 @@ import { useSongById } from './useSongData';
 import { usePerformances } from './useData';
 import lineupJson from '../../data/performance-lineups.json';
 import overrideJson from '../../data/show-overrides.json';
-import { artistById } from '~/data/core';
+import { artistById } from '~/data/artists';
 import { characters } from '~/data/characters';
 import {
   buildFesDay,

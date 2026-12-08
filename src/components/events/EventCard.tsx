@@ -9,7 +9,7 @@ import { AttendanceButtons } from './AttendanceButtons';
 import { EventThumb } from './EventThumb';
 import { VenueText } from './VenueText';
 import { useAttendance } from '~/hooks/useAttendance';
-import { daysFromToday, isFutureEvent } from '~/utils/event-filter';
+import { daysFromToday, isFutureEvent } from '~/utils/today';
 import { isWatched, isWitnessed } from '~/utils/attendance/witness';
 import { clickable } from '~/utils/clickable';
 import type { Performance } from '~/types';

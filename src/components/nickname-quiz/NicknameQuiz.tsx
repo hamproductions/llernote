@@ -8,7 +8,7 @@ import { Button } from '~/components/ui/button';
 import { Badge } from '~/components/ui/badge';
 import { GuessInput, type GuessItem } from '~/components/game/GuessInput';
 import { useDetail } from '~/components/detail/DetailStack';
-import { useArtistById } from '~/hooks/useData';
+import { useArtistById } from '~/hooks/useArtists';
 import { useSongById, useSongs } from '~/hooks/useSongData';
 import { useAbbreviations } from '~/hooks/useAbbreviations';
 import { useLocalStorage } from '~/hooks/useLocalStorage';

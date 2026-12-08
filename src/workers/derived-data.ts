@@ -5,7 +5,6 @@ import { groupByTour, type TourGroup } from '~/utils/tour';
 import { computeStats, type StatsSummary } from '~/utils/stats';
 import { tallyAllSongPerformances, tallySongs, type SongTallyEntry } from '~/utils/song-tally';
 import {
-  artistById,
   livePerformanceById,
   livePerformances,
   performanceById,
@@ -14,6 +13,7 @@ import {
   sortedPerformances,
   venueById
 } from '~/data/core';
+import { artistById } from '~/data/artists';
 import { loadSongData } from '~/data/songs';
 import { loadSetlists } from '~/data/setlists';
 import { loadAbbreviations } from '~/data/abbreviations';
