@@ -49,6 +49,9 @@ export default defineConfig({
     }) as PluginOption,
     ...(process.env.NODE_ENV !== 'test-preview' ? [vike()] : [])
   ],
+  worker: {
+    plugins: () => [pruneVenueInfo()]
+  },
   base: process.env.PUBLIC_ENV__BASE_URL,
   resolve: {
     alias: {

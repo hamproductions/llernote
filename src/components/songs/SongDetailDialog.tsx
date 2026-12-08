@@ -14,6 +14,7 @@ import { scopeMatches, type Scope } from '~/utils/attendance/witness';
 import { useArtistById } from '~/hooks/useArtists';
 import { daysFromToday } from '~/utils/event-filter';
 import { localizedName } from '~/utils/names';
+import { fullPerformanceLabel } from '~/utils/performance-label';
 import { clickable } from '~/utils/clickable';
 import type { Performance, Song } from '~/types';
 
@@ -32,7 +33,9 @@ function PerformanceRow({
   onSelect?: (performance: Performance) => void;
   accent?: boolean;
 }) {
-  const details = [p.concertName, p.performanceName, p.venue].filter(Boolean).join('・');
+  const details = [fullPerformanceLabel(p.concertName, p.performanceName), p.venue]
+    .filter(Boolean)
+    .join('・');
   return (
     <HStack
       {...(onSelect ? clickable(() => onSelect(p)) : {})}

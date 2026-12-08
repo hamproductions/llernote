@@ -1,4 +1,5 @@
 import { isGroupArtist, songArtistIds } from './mypick-options';
+import { fullPerformanceLabel } from './performance-label';
 import performanceCostumes from '../../data/performance-costumes.json';
 import type { Artist, Performance, Setlist, Song } from '~/types';
 import type {
@@ -198,7 +199,10 @@ export function liveHeader(performances: Performance[]): LiveHeader {
   const first = sorted[0]!;
   if (sorted.length === 1) {
     return {
-      name: [first.tourName, first.concertName?.trim(), first.performanceName?.trim()]
+      name: [
+        first.tourName,
+        fullPerformanceLabel(first.concertName?.trim(), first.performanceName?.trim())
+      ]
         .filter(Boolean)
         .join(' · '),
       dateLabel: first.date,
