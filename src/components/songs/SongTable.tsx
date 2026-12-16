@@ -36,6 +36,7 @@ export function SongTable({
   heardCount,
   watchedCount,
   performedCount,
+  lastPerformed,
   onSelect,
   sorting: controlledSorting,
   onSortingChange
@@ -46,6 +47,7 @@ export function SongTable({
   heardCount: (songId: string) => number;
   watchedCount?: (songId: string) => number;
   performedCount: (songId: string) => number;
+  lastPerformed: (songId: string) => string | undefined;
   onSelect: (song: Song) => void;
   sorting?: SortingState;
   onSortingChange?: (updater: SortingState | ((old: SortingState) => SortingState)) => void;
@@ -150,6 +152,19 @@ export function SongTable({
         )
       },
       {
+        id: 'last_performed',
+        header: t('songs.last_performed'),
+        accessorFn: (song) => lastPerformed(song.id),
+        sortDescFirst: true,
+        sortUndefined: 'last',
+        meta: { w: '28', hideBelow: 'md' } satisfies ColumnMeta,
+        cell: ({ row }) => (
+          <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums">
+            {lastPerformed(row.original.id) ?? '—'}
+          </Text>
+        )
+      },
+      {
         id: 'heard',
         header: t('songs.heard'),
         accessorFn: (song) => heardCount(song.id),
@@ -188,7 +203,7 @@ export function SongTable({
         }
       }
     ],
-    [t, i18n.language, artistById, heardCount, watchedCount, performedCount]
+    [t, i18n.language, artistById, heardCount, watchedCount, performedCount, lastPerformed]
   );
 
   const table = useReactTable({

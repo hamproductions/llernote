@@ -5,6 +5,7 @@ import { hasSongThumb } from '~/utils/song-thumbs';
 import { localizedName } from '~/utils/names';
 import { useArtistById } from '~/hooks/useArtists';
 import { clickable } from '~/utils/clickable';
+import { daysFromToday } from '~/utils/today';
 import { Text } from '~/components/ui/text';
 import { Badge } from '~/components/ui/badge';
 import { SeriesBadge } from '~/components/events/SeriesBadge';
@@ -19,6 +20,7 @@ export function SongCard({
   heardCount,
   watchedCount = 0,
   performedCount,
+  lastPerformed,
   onClick
 }: {
   song: Song;
@@ -26,6 +28,7 @@ export function SongCard({
   heardCount: number;
   watchedCount?: number;
   performedCount: number;
+  lastPerformed?: string;
   onClick: () => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -105,10 +108,19 @@ export function SongCard({
               {t(`songs.${secondary.key}`, { count: secondary.n })}
             </Badge>
           )}
-          {performedCount > 0 && (
-            <Text flexShrink={0} color="fg.subtle" fontSize="2xs">
-              {t('songs.performed_times', { count: performedCount })}
+          {lastPerformed ? (
+            <Text flexShrink={0} color="fg.subtle" fontSize="2xs" fontVariantNumeric="tabular-nums">
+              {t('songs.last_performed_on', {
+                date: lastPerformed,
+                count: -daysFromToday(lastPerformed)
+              })}
             </Text>
+          ) : (
+            performedCount > 0 && (
+              <Text flexShrink={0} color="fg.subtle" fontSize="2xs">
+                {t('songs.performed_times', { count: performedCount })}
+              </Text>
+            )
           )}
         </HStack>
       </Stack>

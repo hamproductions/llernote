@@ -440,6 +440,8 @@
     "first_seen": "初回",
     "total_witnessed": "{{ unique }}曲・のべ{{ total }}回",
     "no_results": "楽曲が見つかりません",
+    "last_performed": "最終披露",
+    "last_performed_on_other": "{{ date }}・{{ count }}日前",
     "release": "リリース",
     "sort_by": "並び替え",
     "sort_direction": "並び順",

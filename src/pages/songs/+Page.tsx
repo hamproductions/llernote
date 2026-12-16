@@ -67,6 +67,7 @@ export default function Page() {
   const heardCount = (id: string) => tallyById.get(id)?.count ?? 0;
   const watchedCount = (id: string) => watchedById.get(id)?.count ?? 0;
   const performedCount = (id: string) => allPerformanceTallyById.get(id)?.count ?? 0;
+  const lastPerformed = (id: string) => allPerformanceTallyById.get(id)?.performances[0]?.date;
   const sorted = useMemo(() => {
     const dir = sort.desc ? -1 : 1;
     return [...filtered].sort((a, b) => {
@@ -76,6 +77,12 @@ export default function Page() {
             (allPerformanceTallyById.get(b.id)?.count ?? 0)) *
           dir
         );
+      }
+      if (sort.id === 'last_performed') {
+        const aDate = allPerformanceTallyById.get(a.id)?.performances[0]?.date;
+        const bDate = allPerformanceTallyById.get(b.id)?.performances[0]?.date;
+        if (!aDate || !bDate) return Number(!aDate) - Number(!bDate);
+        return aDate.localeCompare(bDate) * dir;
       }
       if (sort.id === 'heard') {
         return ((tallyById.get(a.id)?.count ?? 0) - (tallyById.get(b.id)?.count ?? 0)) * dir;
@@ -147,12 +154,13 @@ export default function Page() {
                 value={sort.id}
                 options={[
                   { value: 'performed', label: t('songs.performed') },
+                  { value: 'last_performed', label: t('songs.last_performed') },
                   { value: 'heard', label: t('songs.heard') },
                   { value: 'release', label: t('songs.release') },
                   { value: 'name', label: t('songs.title') }
                 ]}
                 onChange={(id) => {
-                  setSorting([{ id, desc: id === 'performed' || id === 'heard' }]);
+                  setSorting([{ id, desc: id !== 'release' && id !== 'name' }]);
                   setPage(1);
                 }}
               />
@@ -193,6 +201,7 @@ export default function Page() {
             heardCount={heardCount}
             watchedCount={watchedCount}
             performedCount={performedCount}
+            lastPerformed={lastPerformed}
             onSelect={(s) => openSong(s.id)}
             sorting={sorting}
             onSortingChange={setSorting}
@@ -216,6 +225,7 @@ export default function Page() {
                 heardCount={heardCount(song.id)}
                 watchedCount={watchedCount(song.id)}
                 performedCount={performedCount(song.id)}
+                lastPerformed={sort.id === 'last_performed' ? lastPerformed(song.id) : undefined}
                 onClick={() => openSong(song.id)}
               />
             ))}
