@@ -523,7 +523,8 @@
     "copy": "Copy error",
     "reload": "Reload",
     "clear": "Clear data & reload",
-    "not_found": "Page not found"
+    "not_found": "Page not found",
+    "home": "Back to home"
   },
   "home": {
     "tagline": "Keep track of every LoveLive! event you've been to — setlists, songs, stats, all of it.",
