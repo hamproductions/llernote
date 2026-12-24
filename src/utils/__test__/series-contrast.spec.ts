@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SERIES_COLOR, colorBarBackground, seriesColors } from '../series-contrast';
+import seriesInfo from '../../../data/series-info.json';
+import {
+  DEFAULT_SERIES_COLOR,
+  colorBarBackground,
+  contrastRatio,
+  onSeriesColor,
+  seriesColors,
+  seriesTextColor
+} from '../series-contrast';
 
 const seriesById = new Map([
   ['1', { color: '#f1a2b3' }],
@@ -20,6 +28,27 @@ describe('seriesColors', () => {
     expect(seriesColors([], seriesById)).toEqual([DEFAULT_SERIES_COLOR]);
     expect(seriesColors(['nope'], seriesById)).toEqual([DEFAULT_SERIES_COLOR]);
   });
+});
+
+describe('onSeriesColor', () => {
+  it.each(Object.values(seriesInfo).map(({ name, color }) => [name, color]))(
+    'keeps text on %s readable',
+    (_name, color) => {
+      expect(contrastRatio(color!, onSeriesColor(color!))).toBeGreaterThanOrEqual(4.5);
+    }
+  );
+});
+
+describe('seriesTextColor', () => {
+  it.each(Object.values(seriesInfo).map(({ name, color }) => [name, color]))(
+    'keeps %s readable as text in both themes',
+    (_name, color) => {
+      expect(contrastRatio(seriesTextColor(color!, 'light'), '#ffffff')).toBeGreaterThanOrEqual(
+        4.5
+      );
+      expect(contrastRatio(seriesTextColor(color!, 'dark'), '#1a191b')).toBeGreaterThanOrEqual(4.5);
+    }
+  );
 });
 
 describe('colorBarBackground', () => {

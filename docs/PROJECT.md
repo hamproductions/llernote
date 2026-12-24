@@ -107,16 +107,17 @@ Assets in `public/assets/`: `character/{id}.webp` (83 portraits), `icons/{id}.we
 Gradient penlight hero (gradient text `#e4007f→#ff7a00→#00a0e0`), pill search → `/events?q=`, first-run CTA, 5 stat tiles (equal-width block links → /stats), 次の予定 (going-marked events pinned first, then nearest upcoming, 2 shown), 最近の参加イベント (3), 4 guide cards.
 
 ### Events `/events`
-- Filter bar: text search (kana-folded, matches tourName+venue+concertName+performanceName+tourType), **CastFilter** (ARIA combobox: type-ahead, arrow/enter/escape, avatar suggestions, removable chips), **year range** (two selects, auto-clamping from>to), labeled chip groups (series short-name chips in brand colors with light/dark contrast adjustment, category chips, attendance chips), clear; mobile collapses behind 絞り込み disclosure.
+- Filter bar: text search (kana-folded, matches tourName+venue+concertName+performanceName+tourType), **CastFilter** (ARIA combobox: type-ahead, arrow/enter/escape, avatar suggestions, removable chips), **year range** (two selects, auto-clamping from>to), labeled chip groups (series short-name chips in brand colors with light/dark contrast adjustment, category chips, attendance chips), clear (shown only while a filter is active); mobile collapses everything except search behind the 絞り込み disclosure, which shows the active count.
 - Card view: **row-major masonry** (`useColumnCount` 1/2/3 + round-robin), TourCards with real leg labels (`legLabel()` = concertName+performanceName, date-dupes filtered), per-leg icon-only attend buttons, setlist buttons, EventerNote link, category badge (raw tourType in ja, mapped EN strings in en), single-leg compact variant.
 - Table view (≥md only; mobile forces cards): global date sort asc/desc (sort BEFORE pagination slice), zebra, sticky header, leg column, venue 2-line, series chips capped +N, icon actions.
 - Pagination (Park UI, 24/page, responsive siblingCount), `?q=` param hydrated in effect.
+- Empty results always offer a way out through `EmptyState` (clear filters, or browse events when nothing is recorded).
 
 ### Event detail dialog
-Header (date, series, category, leg label, 開場/開演 times, note) → attend/going button → if attended: watchType select, 5★ rating (accent fill, aria-pressed), memo textarea (saved on blur, labeled) → share row (copy text, X intent, EventerNote search link — all `Button asChild <a>`) → setlist: sections, song numbering, **×N witness counts + 初 first-witness badges** (computed from user's other attended setlists), artist-display toggle (deduped, localized), copy-setlist text, MC/VTR rendered as outline chips.
+All detail dialogs (event, song, venue, costume) share `DetailDialog`: back, context and close stay pinned while the body scrolls. Header (date, leg label) → series, category, 開場/開演 times, note → attend/going button → if attended: watchType select, 5★ rating (accent fill, aria-pressed), memo textarea (saved 500 ms after typing stops, on blur, on close and on page hide) → share row (copy text, X intent, EventerNote search link — all `Button asChild <a>`) → setlist: sections, song numbering, **×N witness counts + 初 first-witness badges** (computed from user's other attended setlists), artist-display toggle (deduped, localized), copy-setlist text, MC/VTR rendered as outline chips.
 
-### Calendar `/calendar` (3 tabs)
-- Month grid: series-colored dots (max 5 + count badge for multi-event days), color legend below, today/selected highlights, prev/next/year-select/今日; side agenda panel always listing the month (or selected day) with icon attend buttons.
+### Calendar `/calendar` (3 tabs, `src/components/calendar/`)
+- Month grid with year and month selects: series-colored dots (max 5 + count badge for multi-event days), color legend below, today/selected highlights, prev/next/year-select/今日; side agenda panel always listing the month (or selected day) with icon attend buttons.
 - 今後のイベント: 2-col compact rows — date block (big day number on accent tint), title+leg (wrapping), series chip, venue, countdown (今日/明日/あとN日), going button.
 - タイムライン: centered 3xl rail; year in display type, dot nodes, date / wrapping title / series + venue + ★rating meta row / italic memo.
 
@@ -130,9 +131,13 @@ Collection tracker over all 884: progress bar + "N/884 聴取済み (x%)" scoped
 Full spec lives in this doc §7 + chat handoff. Summary: configurable grid (series/group/solo rows × pick-or-year columns), scoped visual pickers, min 1 row/col enforced, empty-state guard, in-grid ＋ affordances, solid series-color row pills, square art-first cells (portraits for cast), URL share (`?d=` lz-string → read-only view + CTA), PNG export (`exporting` prop: solid wordmark — gradient text doesn't rasterize — fit-content width, no edit affordances, no scrollbar artifacts), mobile shrink-to-fit (matches mypick.rurino.dev behavior).
 
 ### Cross-cutting
-- `clickable()` util (`src/utils/clickable.ts`): role=button + tabIndex + Enter/Space + focus ring — applied to every clickable card/row/cell. The keyboard-unreachable-dialog issue was the one critical finding of the 20-agent review.
+- Removing an attendance mark goes through `useRemoveAttendance()`, which shows an undo toast (8 s) that restores rating, memo and watch type. Anything typed after re-marking wins over the undone record. Never drop user data without a way back.
+- `clickable()` util (`src/utils/clickable.ts`): role=button + tabIndex + Enter/Space + focus ring; it ignores keys pressed on nested buttons and links — applied to every clickable card/row/cell. The keyboard-unreachable-dialog issue was the one critical finding of the 20-agent review.
 - EN localization: `localizedName(lang, name, englishName)` across songs/casts/artists/setlists; locale files `src/i18n/locales/{en,ja}.json` (key parity maintained); plurals via i18next `_one/_other`; tourType EN map in CategoryBadge.
-- Light mode fully supported; series-color contrast auto-adjusted per theme (`src/utils/series-contrast.ts`: darken-for-light / brighten-for-dark with luminance floors).
+- Light mode fully supported; series-color contrast auto-adjusted per theme (`src/utils/series-contrast.ts`: darken-for-light / brighten-for-dark with luminance floors). Text on a series colour uses `onSeriesColor()`, which picks white or dark ink so every series clears 4.5:1.
+- Smallest text token is `2xs` = 11 px (`src/theme/index.ts`). There is no `3xs`; an unknown token silently falls back to the inherited size. Colours behave the same way: there are no `green.*` or `orange.*` palettes, so they render as nothing. Use `fg.success` / `fg.error` and `bg.success` / `bg.error` for gains, losses and diffs.
+- Enter in a text field goes through `isEnter()` (`src/utils/keyboard.ts`), which ignores the Enter that confirms Japanese input. Type-ahead lists (cast filter, search palette, game guesses) are ARIA comboboxes.
+- Venue links open the venue in the detail stack, so list filters survive. `/calendar?tab=upcoming|timeline` links straight to a tab.
 - 404 localized; error boundary with copy/reload/clear actions.
 
 ## 7. MyPick functional spec (owner-approved wording)
@@ -180,7 +185,10 @@ src/
     songs/   SongCard SongTable SongDetailDialog SongThumb
     mypick/  MyPickGrid PickDialog
     stats/   StatsCard (export-only render)
-    layout/  SectionHeading Metadata Footer ColorModeToggle LanguageToggle
+    detail/  DetailStack DetailStackHost DetailDialog
+    filters/ FilterBar FilterChips YearRangeSelect (shared by events, songs, costumes, venues, sorter)
+    layout/  SectionHeading ListHeader CollectionProgress StatTiles EmptyState Metadata Footer
+             ColorModeToggle LanguageToggle
   hooks/    useData useAttendance useLocalStorage useColumnCount
   utils/    attendance/storage stats song-tally tour event-filter performance-cast
             clickable share mypick-share series-short series-contrast song-thumbs names assets

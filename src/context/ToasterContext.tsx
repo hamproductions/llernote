@@ -1,7 +1,9 @@
 import { createToaster } from '@ark-ui/react/toast';
 import type { ReactNode } from 'react';
 import { Suspense, createContext, useContext } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FaXmark } from 'react-icons/fa6';
+import { Button } from '~/components/ui/button';
 import { IconButton } from '~/components/ui/icon-button';
 import { Toast } from '~/components/ui/toast';
 
@@ -13,6 +15,7 @@ interface ToastOptions {
   description?: ToastContent;
   type?: 'info' | 'success' | 'warning' | 'error';
   duration?: number;
+  action?: { label: string; onClick: () => void };
   placement?: 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end';
   meta?: {
     backgroundImage?: string;
@@ -28,10 +31,17 @@ const ToasterContext = createContext<{ toast: (options: ToastOptions) => void }>
 const toaster = createToaster({
   placement: 'bottom-end',
   max: 5,
-  overlap: true
+  overlap: true,
+  offsets: {
+    top: '1rem',
+    right: '1rem',
+    bottom: 'calc(env(safe-area-inset-bottom) + 5rem)',
+    left: '1rem'
+  }
 });
 
 export function ToasterProvider({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
   return (
     <ToasterContext.Provider
       value={{
@@ -64,8 +74,15 @@ export function ToasterProvider({ children }: { children: ReactNode }) {
               >
                 {title && <Toast.Title>{title}</Toast.Title>}
                 {description && <Toast.Description>{description}</Toast.Description>}
+                {toast.action && (
+                  <Toast.ActionTrigger asChild>
+                    <Button size="sm" variant="outline">
+                      {toast.action.label}
+                    </Button>
+                  </Toast.ActionTrigger>
+                )}
                 <Toast.CloseTrigger asChild>
-                  <IconButton size="sm" variant="link">
+                  <IconButton aria-label={t('common.close')} size="sm" variant="link">
                     <FaXmark />
                   </IconButton>
                 </Toast.CloseTrigger>

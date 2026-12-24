@@ -5,6 +5,7 @@ import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
 import { f2, fesColor, fesSeriesName } from './fes-style';
 import type { FesDerived, FesSong } from '~/utils/fes-report';
+import { clickable } from '~/utils/clickable';
 import { getAliasScore } from '~/utils/abbreviations';
 import { useAbbreviations } from '~/hooks/useAbbreviations';
 
@@ -75,18 +76,22 @@ export function FesDataTable({
     <Box
       as="th"
       key={k}
-      onClick={() => {
-        setDir(key === k ? (dir === 1 ? -1 : 1) : -1);
-        setKey(k);
-      }}
-      cursor="pointer"
+      aria-sort={key === k ? (dir === 1 ? 'ascending' : 'descending') : undefined}
       p="2"
       color="fg.muted"
       fontWeight="normal"
       textAlign="left"
     >
-      {label}
-      {key === k ? (dir === 1 ? ' ▲' : ' ▼') : ''}
+      <Box
+        {...clickable(() => {
+          setDir(key === k ? (dir === 1 ? -1 : 1) : -1);
+          setKey(k);
+        })}
+        display="inline-block"
+      >
+        {label}
+        {key === k ? (dir === 1 ? ' ▲' : ' ▼') : ''}
+      </Box>
     </Box>
   );
   const switchTab = (next: Tab) => {
@@ -153,8 +158,7 @@ export function FesDataTable({
                   <Box
                     as="tr"
                     key={p.id}
-                    onClick={() => onPerformer(p.id)}
-                    cursor="pointer"
+                    {...clickable(() => onPerformer(p.id))}
                     borderColor="border.subtle"
                     borderTopWidth="1px"
                   >
@@ -189,8 +193,7 @@ export function FesDataTable({
                   <Box
                     as="tr"
                     key={s.key}
-                    onClick={() => onSong(s)}
-                    cursor="pointer"
+                    {...clickable(() => onSong(s))}
                     borderColor="border.subtle"
                     borderTopWidth="1px"
                   >

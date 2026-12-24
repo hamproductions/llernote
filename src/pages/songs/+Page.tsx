@@ -1,19 +1,20 @@
-import { useMemo, useState } from 'react';
-import { FaArrowDownLong, FaArrowUpLong, FaTableCellsLarge, FaTableList } from 'react-icons/fa6';
+import { useEffect, useMemo, useState } from 'react';
+import { FaArrowDownLong, FaArrowUpLong } from 'react-icons/fa6';
 import { useTranslation } from 'react-i18next';
 import type { SortingState } from '@tanstack/react-table';
-import { Box, Center, Grid, HStack, Stack } from 'styled-system/jsx';
-import { Text } from '~/components/ui/text';
-import { Pagination } from '~/components/ui/pagination';
+import { Grid, HStack, Stack } from 'styled-system/jsx';
+import { Button } from '~/components/ui/button';
 import { IconButton } from '~/components/ui/icon-button';
 import { Skeleton } from '~/components/ui/skeleton';
 import { NativeSelect } from '~/components/events/NativeSelect';
 import { SongCard } from '~/components/songs/SongCard';
 import { SongTable } from '~/components/songs/SongTable';
 import { SongFiltersBar } from '~/components/songs/SongFiltersBar';
-import { ScopeTabs } from '~/components/events/ScopeTabs';
+import { CollectionProgress } from '~/components/layout/CollectionProgress';
+import { EmptyState } from '~/components/layout/EmptyState';
+import { ListHeader } from '~/components/layout/ListHeader';
+import { ListPagination } from '~/components/layout/ListPagination';
 import { Metadata } from '~/components/layout/Metadata';
-import { SectionHeading } from '~/components/layout/SectionHeading';
 import { useAttendance } from '~/hooks/useAttendance';
 import { useAppSettings } from '~/hooks/useAppSettings';
 import { useSongs } from '~/hooks/useSongData';
@@ -28,11 +29,12 @@ const PAGE_SIZE = 48;
 export default function Page() {
   const { t } = useTranslation();
   const { records } = useAttendance();
-  const { scope, setAppSettings } = useAppSettings();
+  const { scope } = useAppSettings();
   const songs = useSongs();
   const { openSong } = useDetail();
   const [filters, setFilters] = useState<SongFilters>(EMPTY_SONG_FILTERS);
   const [page, setPage] = useState(1);
+  useEffect(() => setPage(1), [scope]);
   const columns = useColumnCount();
   const [view, setView] = useLocalStorage<'cards' | 'table'>('llernote-songs-view', 'cards');
   const effectiveView = columns === 1 ? 'cards' : view;
@@ -95,58 +97,22 @@ export default function Page() {
   }, [filtered, sort.id, sort.desc, tallyById, allPerformanceTallyById]);
   const pageItems = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
+  const updateFilters = (next: SongFilters) => {
+    setFilters(next);
+    setPage(1);
+  };
+
   return (
     <>
       <Metadata title={`${t('songs.title')} - LLerNote`} helmet />
       <Stack gap="3">
-        <HStack justifyContent="space-between" alignItems="baseline" flexWrap="wrap">
-          <HStack gap="3" alignItems="center">
-            <SectionHeading size="2xl">{t('songs.title')}</SectionHeading>
-            <HStack hideBelow="md" gap="1">
-              <IconButton
-                aria-label={t('common.card_view')}
-                variant={effectiveView === 'cards' ? 'subtle' : 'ghost'}
-                size="sm"
-                onClick={() => setView('cards')}
-              >
-                <FaTableCellsLarge />
-              </IconButton>
-              <IconButton
-                aria-label={t('common.table_view')}
-                variant={effectiveView === 'table' ? 'subtle' : 'ghost'}
-                size="sm"
-                onClick={() => setView('table')}
-              >
-                <FaTableList />
-              </IconButton>
-            </HStack>
-          </HStack>
-          <Text color="fg.muted" fontSize="sm">
-            {t('songs.progress', { heard: heardInScope, total: scopeTotal, percent })}
-          </Text>
-        </HStack>
-        <Box borderRadius="full" w="full" h="2" bgColor="bg.subtle" overflow="hidden">
-          <Box
-            style={{ width: `${percent}%` }}
-            borderRadius="full"
-            h="full"
-            bgColor="accent.default"
-          />
-        </Box>
-        <SongFiltersBar
-          filters={filters}
-          onChange={(next) => {
-            setFilters(next);
-            setPage(1);
-          }}
-        />
-        <HStack gap="2" justifyContent="space-between" alignItems="center" flexWrap="wrap">
-          <HStack gap="2" alignItems="center" flexWrap="wrap">
-            <Text color="fg.muted" fontSize="sm">
-              {t('songs.results_count', { count: filtered.length })}
-            </Text>
-            <ScopeTabs value={scope} onChange={(s) => setAppSettings({ scope: s })} size="xs" />
-          </HStack>
+        <ListHeader
+          title={t('songs.title')}
+          count={t('songs.results_count', { count: filtered.length })}
+          loading={derived.loading}
+          view={effectiveView ?? 'cards'}
+          onViewChange={setView}
+        >
           {effectiveView === 'cards' && (
             <HStack gap="1" alignItems="center">
               <NativeSelect
@@ -155,9 +121,9 @@ export default function Page() {
                 options={[
                   { value: 'performed', label: t('songs.performed') },
                   { value: 'last_performed', label: t('songs.last_performed') },
-                  { value: 'heard', label: t('songs.heard') },
-                  { value: 'release', label: t('songs.release') },
-                  { value: 'name', label: t('songs.title') }
+                  { value: 'heard', label: t('songs.sort_heard') },
+                  { value: 'release', label: t('songs.sort_release') },
+                  { value: 'name', label: t('songs.sort_name') }
                 ]}
                 onChange={(id) => {
                   setSorting([{ id, desc: id !== 'release' && id !== 'name' }]);
@@ -165,7 +131,8 @@ export default function Page() {
                 }}
               />
               <IconButton
-                aria-label={t('songs.sort_direction')}
+                aria-label={t(sort.desc ? 'songs.sort_descending' : 'songs.sort_ascending')}
+                title={t(sort.desc ? 'songs.sort_descending' : 'songs.sort_ascending')}
                 variant="ghost"
                 size="sm"
                 onClick={() => {
@@ -177,7 +144,12 @@ export default function Page() {
               </IconButton>
             </HStack>
           )}
-        </HStack>
+        </ListHeader>
+        <CollectionProgress
+          percent={percent}
+          label={t('songs.progress', { heard: heardInScope, total: scopeTotal, percent })}
+        />
+        <SongFiltersBar filters={filters} onChange={updateFilters} />
         {derived.loading ? (
           <Grid
             gap="2"
@@ -193,7 +165,15 @@ export default function Page() {
             ))}
           </Grid>
         ) : filtered.length === 0 ? (
-          <Text color="fg.muted">{t('songs.no_results')}</Text>
+          <EmptyState
+            action={
+              <Button variant="outline" onClick={() => updateFilters(EMPTY_SONG_FILTERS)}>
+                {t('common.clear_filters')}
+              </Button>
+            }
+          >
+            {t('songs.no_results')}
+          </EmptyState>
         ) : effectiveView === 'table' ? (
           <SongTable
             songs={filtered}
@@ -204,7 +184,10 @@ export default function Page() {
             lastPerformed={lastPerformed}
             onSelect={(s) => openSong(s.id)}
             sorting={sorting}
-            onSortingChange={setSorting}
+            onSortingChange={(updater) => {
+              setSorting(updater);
+              setPage(1);
+            }}
             page={page}
           />
         ) : (
@@ -231,20 +214,12 @@ export default function Page() {
             ))}
           </Grid>
         )}
-        {filtered.length > PAGE_SIZE && (
-          <Center>
-            <Pagination
-              count={filtered.length}
-              pageSize={PAGE_SIZE}
-              siblingCount={columns === 1 ? 0 : 1}
-              onPageChange={(details) => {
-                setPage(details.page);
-                window.scrollTo({ top: 0 });
-              }}
-              page={page}
-            />
-          </Center>
-        )}
+        <ListPagination
+          count={filtered.length}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+          page={page}
+        />
       </Stack>
     </>
   );

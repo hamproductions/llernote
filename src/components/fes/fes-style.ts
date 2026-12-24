@@ -24,6 +24,9 @@ export const TYPE_COLOR: Record<FesSongType, string> = {
   guest: '#9a8f94'
 };
 
+export const GAIN = 'var(--colors-fg-success)';
+export const LOSS = 'var(--colors-fg-error)';
+
 /** Franchises whose members are the "active" ones for the push check. */
 export const ACTIVE_SERIES = ['3', '4', '6', '8'];
 

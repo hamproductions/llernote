@@ -1,5 +1,6 @@
 'use client';
 import { forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from './button';
 import { IconButton } from './icon-button';
 import * as StyledPagination from './styled/pagination';
@@ -7,10 +8,20 @@ import * as StyledPagination from './styled/pagination';
 export type PaginationProps = StyledPagination.RootProps;
 
 export const Pagination = forwardRef<HTMLElement, PaginationProps>((props, ref) => {
+  const { t } = useTranslation();
   return (
-    <StyledPagination.Root ref={ref} {...props}>
+    <StyledPagination.Root
+      ref={ref}
+      translations={{
+        rootLabel: t('common.pagination'),
+        prevTriggerLabel: t('common.previous'),
+        nextTriggerLabel: t('common.next'),
+        itemLabel: ({ page, totalPages }) => t('common.page_of', { page, total: totalPages })
+      }}
+      {...props}
+    >
       <StyledPagination.PrevTrigger asChild>
-        <IconButton variant="ghost" aria-label="Previous Page">
+        <IconButton variant="ghost" aria-label={t('common.previous')}>
           <ChevronLeftIcon />
         </IconButton>
       </StyledPagination.PrevTrigger>
@@ -30,7 +41,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>((props, ref) 
         }
       </StyledPagination.Context>
       <StyledPagination.NextTrigger asChild>
-        <IconButton variant="ghost" aria-label="Next Page">
+        <IconButton variant="ghost" aria-label={t('common.next')}>
           <ChevronRightIcon />
         </IconButton>
       </StyledPagination.NextTrigger>
@@ -42,8 +53,7 @@ Pagination.displayName = 'Pagination';
 
 function ChevronLeftIcon() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-      <title>Chevron Left Icon</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="none"
         stroke="currentColor"
@@ -58,8 +68,7 @@ function ChevronLeftIcon() {
 
 function ChevronRightIcon() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-      <title>Chevron Right Icon</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="none"
         stroke="currentColor"

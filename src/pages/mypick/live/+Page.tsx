@@ -37,6 +37,7 @@ import { encodeMyPickLive, myPickLiveShareUrl } from '~/utils/mypick-live-share'
 import type { Performance, Song } from '~/types';
 import type { ShortNames } from '~/utils/abbreviations';
 import type { MyPickLiveState, MyPickValue } from '~/types/mypick-live';
+import { isEnter } from '~/utils/keyboard';
 
 type PickTarget =
   | { kind: 'award'; awardKey: string; slotKind: 'song' | 'costume'; label: string }
@@ -452,7 +453,7 @@ export default function Page() {
                 value={newAwardLabel}
                 onChange={(e) => setNewAwardLabel(e.target.value)}
                 onKeyDown={(e: React.KeyboardEvent) => {
-                  if (e.key === 'Enter') addCustomAward();
+                  if (isEnter(e)) addCustomAward();
                 }}
                 placeholder={t('mypick_live.add_award_placeholder')}
                 borderColor="mypick.border"

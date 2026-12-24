@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FaCalendarDays,
@@ -22,6 +22,7 @@ import { displayVenueLocation } from '~/utils/venues';
 import { getPicUrl } from '~/utils/assets';
 import { localizedName } from '~/utils/names';
 import { useAbbreviations } from '~/hooks/useAbbreviations';
+import { isComposing } from '~/utils/keyboard';
 
 type Kind = 'event' | 'song' | 'venue' | 'costume';
 type Result = {
@@ -100,6 +101,7 @@ export default function CommandPalette({
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
 
   const costumes = useMemo(
     () =>
@@ -237,6 +239,7 @@ export default function CommandPalette({
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (isComposing(e)) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setActive((a) => Math.min(a + 1, flat.length - 1));
@@ -260,6 +263,7 @@ export default function CommandPalette({
       <Dialog.Backdrop zIndex="70" bgColor="black.a7" backdropFilter="blur(4px)" />
       <Dialog.Positioner zIndex="71" alignItems="flex-start">
         <Dialog.Content
+          aria-label={t('search.label')}
           borderColor="border.default"
           borderRadius="l3"
           borderWidth="1px"
@@ -286,6 +290,12 @@ export default function CommandPalette({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={onKeyDown}
+              role="combobox"
+              aria-label={t('search.label')}
+              aria-autocomplete="list"
+              aria-expanded={flat.length > 0}
+              aria-controls={flat.length > 0 ? listId : undefined}
+              aria-activedescendant={flat.length > 0 ? `${listId}-${active}` : undefined}
               placeholder={t('search.placeholder', {
                 defaultValue: 'Search lives, songs, venues, costumes…'
               })}
@@ -300,7 +310,17 @@ export default function CommandPalette({
             <Kbd flexShrink={0}>esc</Kbd>
           </HStack>
 
-          <Box ref={listRef} maxH={{ base: '60vh', md: '420px' }} py="2" overflowY="auto">
+          <Box
+            ref={listRef}
+            {...(flat.length > 0 && {
+              id: listId,
+              role: 'listbox',
+              'aria-label': t('search.label')
+            })}
+            maxH={{ base: '60vh', md: '420px' }}
+            py="2"
+            overflowY="auto"
+          >
             {!query.trim() ? (
               <Center gap="2" flexDirection="column" py="10" px="4" color="fg.muted">
                 <Box color="accent.a8" fontSize="2xl">
@@ -320,8 +340,8 @@ export default function CommandPalette({
               </Center>
             ) : (
               groups.map((g) => (
-                <Box key={g.kind}>
-                  <HStack gap="1.5" px="4" pt="3" pb="1" color="fg.subtle">
+                <Box key={g.kind} role="group" aria-label={g.label}>
+                  <HStack role="presentation" gap="1.5" px="4" pt="3" pb="1" color="fg.subtle">
                     <Box fontSize="2xs">{ICON[g.kind]}</Box>
                     <Text
                       fontSize="2xs"
@@ -339,6 +359,9 @@ export default function CommandPalette({
                       return (
                         <HStack
                           key={r.key}
+                          id={`${listId}-${i}`}
+                          role="option"
+                          aria-selected={i === active}
                           data-idx={i}
                           onMouseMove={() => setActive(i)}
                           onClick={() => choose(r)}
@@ -363,7 +386,11 @@ export default function CommandPalette({
                               {r.title}
                             </Text>
                             {r.subtitle && (
-                              <Text color="fg.muted" fontSize="xs" lineClamp={1}>
+                              <Text
+                                color={i === active ? 'fg.default' : 'fg.muted'}
+                                fontSize="xs"
+                                lineClamp={1}
+                              >
                                 {r.subtitle}
                               </Text>
                             )}

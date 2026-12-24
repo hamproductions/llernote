@@ -19,10 +19,10 @@ const selectStyle = css({
   borderRadius: 'l2',
   borderWidth: '1px',
   maxW: 'full',
-  minH: '11',
+  minH: { base: '11', md: '10' },
   py: '2',
-  pl: '3',
-  pr: '10',
+  pl: { base: '2.5', md: '3' },
+  pr: { base: '7', md: '10' },
   color: 'fg.default',
   fontSize: 'sm',
   bgColor: 'bg.default',
@@ -59,7 +59,7 @@ export function NativeSelect({
         aria-hidden="true"
         position="absolute"
         top="50%"
-        right="3"
+        right={{ base: '2', md: '3' }}
         transform="translateY(-50%)"
         color="fg.muted"
         fontSize="xs"

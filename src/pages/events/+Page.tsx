@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Masonry from 'react-masonry-css';
-import { FaTableCellsLarge, FaTableList } from 'react-icons/fa6';
 import { css } from 'styled-system/css';
-import { Center, HStack, Stack } from 'styled-system/jsx';
-import { Text } from '~/components/ui/text';
-import { Pagination } from '~/components/ui/pagination';
-import { IconButton } from '~/components/ui/icon-button';
+import { Stack } from 'styled-system/jsx';
+import { Button } from '~/components/ui/button';
 import { Skeleton } from '~/components/ui/skeleton';
 import { TourCard } from '~/components/events/TourCard';
 import { EventTable } from '~/components/events/EventTable';
 import { EventFiltersBar } from '~/components/events/EventFiltersBar';
-import { ScopeTabs } from '~/components/events/ScopeTabs';
+import { EmptyState } from '~/components/layout/EmptyState';
+import { ListHeader } from '~/components/layout/ListHeader';
+import { ListPagination } from '~/components/layout/ListPagination';
 import { Metadata } from '~/components/layout/Metadata';
-import { SectionHeading } from '~/components/layout/SectionHeading';
 import { useDetail } from '~/components/detail/DetailStack';
 import { useAppSettings } from '~/hooks/useAppSettings';
 import { useAttendance } from '~/hooks/useAttendance';
@@ -26,7 +24,7 @@ const PAGE_SIZE = 24;
 
 export default function Page() {
   const { t } = useTranslation();
-  const { scope, setAppSettings } = useAppSettings();
+  const { scope } = useAppSettings();
   const { map } = useAttendance();
   const [filters, setFilters] = useState<EventFilters>(EMPTY_FILTERS);
 
@@ -36,6 +34,7 @@ export default function Page() {
   }, []);
   const { openEvent } = useDetail();
   const [page, setPage] = useState(1);
+  useEffect(() => setPage(1), [scope]);
   const [view, setView] = useLocalStorage<'cards' | 'table'>('llernote-events-view', 'cards');
   const columns = useColumnCount();
   const derived = useDerivedDataWorker('events', { filters, attendanceMap: map, scope }, [
@@ -50,50 +49,26 @@ export default function Page() {
   const totalCount = effectiveView === 'table' ? filtered.length : tours.length;
   const pageTours = tours.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
+  const updateFilters = (next: EventFilters) => {
+    setFilters(next);
+    setPage(1);
+  };
+
   return (
     <>
       <Metadata title={`${t('events.title')} - LLerNote`} helmet />
       <Stack gap="3">
-        <HStack justifyContent="space-between" alignItems="center" flexWrap="wrap">
-          <HStack gap="3" alignItems="baseline">
-            <SectionHeading size="2xl">{t('events.title')}</SectionHeading>
-            <Text color="fg.muted" fontSize="sm">
-              {t('events.results_count', { count: filtered.length })}
-            </Text>
-            <ScopeTabs value={scope} onChange={(s) => setAppSettings({ scope: s })} size="xs" />
-          </HStack>
-          <HStack hideBelow="md" gap="1">
-            <IconButton
-              aria-label={t('common.card_view')}
-              variant={view === 'cards' ? 'subtle' : 'ghost'}
-              size="sm"
-              onClick={() => {
-                setView('cards');
-                setPage(1);
-              }}
-            >
-              <FaTableCellsLarge />
-            </IconButton>
-            <IconButton
-              aria-label={t('common.table_view')}
-              variant={view === 'table' ? 'subtle' : 'ghost'}
-              size="sm"
-              onClick={() => {
-                setView('table');
-                setPage(1);
-              }}
-            >
-              <FaTableList />
-            </IconButton>
-          </HStack>
-        </HStack>
-        <EventFiltersBar
-          filters={filters}
-          onChange={(next) => {
-            setFilters(next);
+        <ListHeader
+          title={t('events.title')}
+          count={t('events.results_count', { count: filtered.length })}
+          loading={derived.loading}
+          view={effectiveView ?? 'cards'}
+          onViewChange={(next) => {
+            setView(next);
             setPage(1);
           }}
         />
+        <EventFiltersBar filters={filters} onChange={updateFilters} />
         {derived.loading ? (
           <Stack gap="3">
             {Array.from({ length: 8 }, (_, i) => (
@@ -101,12 +76,21 @@ export default function Page() {
             ))}
           </Stack>
         ) : totalCount === 0 ? (
-          <Text color="fg.muted">{t('events.no_results')}</Text>
+          <EmptyState
+            action={
+              <Button variant="outline" onClick={() => updateFilters(EMPTY_FILTERS)}>
+                {t('common.clear_filters')}
+              </Button>
+            }
+          >
+            {t('events.no_results')}
+          </EmptyState>
         ) : effectiveView === 'table' ? (
           <EventTable
             performances={filtered}
             pageSize={PAGE_SIZE}
             onSelect={(p) => openEvent(p.id)}
+            onSort={() => setPage(1)}
             page={page}
           />
         ) : (
@@ -130,20 +114,12 @@ export default function Page() {
             ))}
           </Masonry>
         )}
-        {totalCount > PAGE_SIZE && (
-          <Center>
-            <Pagination
-              count={totalCount}
-              pageSize={PAGE_SIZE}
-              siblingCount={columns === 1 ? 0 : 1}
-              onPageChange={(details) => {
-                setPage(details.page);
-                window.scrollTo({ top: 0 });
-              }}
-              page={page}
-            />
-          </Center>
-        )}
+        <ListPagination
+          count={totalCount}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+          page={page}
+        />
       </Stack>
     </>
   );

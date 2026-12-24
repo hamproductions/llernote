@@ -3,10 +3,12 @@ import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, HStack, Wrap } from 'styled-system/jsx';
 import { SectionHeading } from '~/components/layout/SectionHeading';
+import { useColorModeContext } from '~/context/ColorModeContext';
 import { useAnalysis } from '~/hooks/useAnalysis';
 import { useDetail } from '~/components/detail/DetailStack';
 import { useSongById } from '~/hooks/useSongData';
 import { localizedName } from '~/utils/names';
+import { seriesTextColor } from '~/utils/series-contrast';
 
 export const GROUP_LABEL: Record<string, { en: string; ja: string }> = {
   "μ's": { en: "μ's", ja: "μ's" },
@@ -181,7 +183,7 @@ export const gridX = (x0: number, x1: number, yTop: number, yBot: number) =>
           y={yBot + 14}
           textAnchor="middle"
           fill="currentColor"
-          opacity={0.55}
+          opacity={0.65}
           fontSize={11}
         >
           {Math.round(tk * 100)}%
@@ -189,6 +191,11 @@ export const gridX = (x0: number, x1: number, yTop: number, yBot: number) =>
       </g>
     );
   });
+
+export const useTextColor = () => {
+  const { colorMode } = useColorModeContext();
+  return (hex?: string) => hex && seriesTextColor(hex, colorMode);
+};
 
 export function GName({
   g,
@@ -204,12 +211,13 @@ export function GName({
   size?: number;
 }) {
   const { d, gLabel } = useInfo();
+  const textColor = useTextColor();
   return (
     <text
       x={x}
       y={y}
       textAnchor={anchor}
-      fill={d.groupColor[g]}
+      fill={textColor(d.groupColor[g])}
       fontSize={size}
       fontWeight={700}
       dominantBaseline="middle"

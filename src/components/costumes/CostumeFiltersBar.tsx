@@ -1,15 +1,8 @@
-import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, HStack, Stack, Wrap } from 'styled-system/jsx';
-import { FaChevronDown, FaChevronUp, FaFilter } from 'react-icons/fa6';
-import { Input } from '~/components/ui/input';
-import { Button } from '~/components/ui/button';
-import { Text } from '~/components/ui/text';
-import { useSeries } from '~/hooks/useData';
-import { getSeriesShortName } from '~/utils/series-short';
-import { seriesTextColor } from '~/utils/series-contrast';
-import { useColorModeContext } from '~/context/ColorModeContext';
+import { FilterBar } from '~/components/filters/FilterBar';
+import { FilterChip, FilterGroup, SeriesFilterChips } from '~/components/filters/FilterChips';
 import { SONG_CATEGORIES, type SongCategory } from '~/utils/song-filter';
+import { toggled } from '~/utils/toggle';
 
 export type WitnessFilter = 'witnessed' | 'unwitnessed';
 
@@ -28,23 +21,6 @@ export const EMPTY_COSTUME_FILTERS: CostumeFilters = {
 
 const WITNESS: WitnessFilter[] = ['witnessed', 'unwitnessed'];
 
-function FilterGroup({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <Stack gap="1">
-      <Text
-        color="fg.subtle"
-        fontSize="2xs"
-        fontWeight="bold"
-        letterSpacing="wider"
-        textTransform="uppercase"
-      >
-        {label}
-      </Text>
-      <Wrap gap="1">{children}</Wrap>
-    </Stack>
-  );
-}
-
 export function CostumeFiltersBar({
   filters,
   onChange
@@ -53,25 +29,6 @@ export function CostumeFiltersBar({
   onChange: (filters: CostumeFilters) => void;
 }) {
   const { t } = useTranslation();
-  const [expanded, setExpanded] = useState(false);
-  const { colorMode } = useColorModeContext();
-  const series = useSeries();
-
-  const toggleSeries = (id: string) =>
-    onChange({
-      ...filters,
-      seriesIds: filters.seriesIds.includes(id)
-        ? filters.seriesIds.filter((v) => v !== id)
-        : [...filters.seriesIds, id]
-    });
-
-  const toggleCategory = (category: SongCategory) =>
-    onChange({
-      ...filters,
-      categories: filters.categories.includes(category)
-        ? filters.categories.filter((v) => v !== category)
-        : [...filters.categories, category]
-    });
 
   const categoryLabel: Record<SongCategory, string> = {
     group: t('mypick.row_group'),
@@ -81,93 +38,48 @@ export function CostumeFiltersBar({
   };
 
   return (
-    <Box borderColor="border.subtle" borderRadius="l2" borderWidth="1px" p="3" bgColor="bg.subtle">
-      <HStack gap="2" alignItems="flex-start" flexWrap="wrap">
-        <Box flex="2" minW="56">
-          <Input
-            size="sm"
-            value={filters.search}
-            placeholder={t('costumes.search_placeholder')}
-            onChange={(e) => onChange({ ...filters, search: e.target.value })}
-          />
-        </Box>
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => setExpanded((v) => !v)}
-          aria-expanded={expanded}
-          hideFrom="md"
-        >
-          <FaFilter />
-          {t('events.filters')}
-          {expanded ? <FaChevronUp /> : <FaChevronDown />}
-        </Button>
-        <Button size="xs" variant="ghost" onClick={() => onChange(EMPTY_COSTUME_FILTERS)}>
-          {t('common.clear')}
-        </Button>
-      </HStack>
-
-      <HStack
-        display={{ base: expanded ? 'flex' : 'none', md: 'flex' }}
-        gap="5"
-        alignItems="flex-start"
-        mt="3"
-        flexWrap="wrap"
-      >
-        <FilterGroup label={t('events.series')}>
-          {series.map((s) => {
-            const active = filters.seriesIds.includes(s.id);
-            return (
-              <Button
-                key={s.id}
-                size="xs"
-                variant={active ? 'solid' : 'outline'}
-                style={
-                  active
-                    ? { backgroundColor: s.color, color: 'white', borderColor: s.color }
-                    : { color: seriesTextColor(s.color, colorMode) }
-                }
-                title={s.name}
-                onClick={() => toggleSeries(s.id)}
-                borderRadius="full"
-              >
-                {getSeriesShortName(s.id, s.name)}
-              </Button>
-            );
-          })}
-        </FilterGroup>
-
-        <FilterGroup label={t('events.category')}>
-          {SONG_CATEGORIES.map((category) => (
-            <Button
-              key={category}
-              size="xs"
-              variant={filters.categories.includes(category) ? 'solid' : 'outline'}
-              onClick={() => toggleCategory(category)}
-              borderRadius="full"
+    <FilterBar
+      search={filters.search}
+      placeholder={t('costumes.search_placeholder')}
+      onSearch={(search) => onChange({ ...filters, search })}
+      activeCount={
+        filters.seriesIds.length + filters.categories.length + (filters.witnessed ? 1 : 0)
+      }
+      onClear={() => onChange(EMPTY_COSTUME_FILTERS)}
+    >
+      <FilterGroup label={t('events.series')}>
+        <SeriesFilterChips
+          selectedIds={filters.seriesIds}
+          onToggle={(id) => onChange({ ...filters, seriesIds: toggled(filters.seriesIds, id) })}
+        />
+      </FilterGroup>
+      <FilterGroup label={t('events.category')}>
+        {SONG_CATEGORIES.map((category) => (
+          <FilterChip
+            key={category}
+            active={filters.categories.includes(category)}
+            onClick={() =>
+              onChange({ ...filters, categories: toggled(filters.categories, category) })
+            }
+          >
+            {categoryLabel[category]}
+          </FilterChip>
+        ))}
+      </FilterGroup>
+      <FilterGroup label={t('costumes.witness_filter')}>
+        {WITNESS.map((status) => {
+          const active = filters.witnessed === status;
+          return (
+            <FilterChip
+              key={status}
+              active={active}
+              onClick={() => onChange({ ...filters, witnessed: active ? undefined : status })}
             >
-              {categoryLabel[category]}
-            </Button>
-          ))}
-        </FilterGroup>
-
-        <FilterGroup label={t('costumes.witness_filter')}>
-          {WITNESS.map((status) => {
-            const active = filters.witnessed === status;
-            return (
-              <Button
-                key={status}
-                size="xs"
-                variant={active ? 'solid' : 'outline'}
-                onClick={() => onChange({ ...filters, witnessed: active ? undefined : status })}
-                borderRadius="full"
-              >
-                {t(`costumes.${status}`)}
-              </Button>
-            );
-          })}
-        </FilterGroup>
-      </HStack>
-    </Box>
+              {t(`costumes.${status}`)}
+            </FilterChip>
+          );
+        })}
+      </FilterGroup>
+    </FilterBar>
   );
 }

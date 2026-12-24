@@ -41,8 +41,8 @@ import {
 import type { Performance, Setlist, SetlistItem } from '~/types';
 
 const TILE: Record<Cmp, { bg: string; fg: string }> = {
-  hit: { bg: '#16a34a', fg: '#ffffff' },
-  partial: { bg: '#d4870b', fg: '#ffffff' },
+  hit: { bg: '#15803d', fg: '#ffffff' },
+  partial: { bg: '#a16207', fg: '#ffffff' },
   miss: { bg: '#3f3f46', fg: '#d4d4d8' }
 };
 const GLYPH: Record<Cmp, string> = { hit: '✓', partial: '~', miss: '✕' };
@@ -339,7 +339,7 @@ export function SetlistdleGame() {
           <Badge
             size="sm"
             variant="solid"
-            colorPalette={round.mode === 'practice' ? 'amber' : 'pink'}
+            colorPalette={round.mode === 'practice' ? 'amber' : 'accent'}
           >
             {round.mode === 'practice' ? t('setlistdle.practice') : `#${day}`}
           </Badge>

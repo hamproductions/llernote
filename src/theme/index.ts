@@ -21,6 +21,9 @@ export const theme: PartialTheme = {
     }
   },
   tokens: {
+    fontSizes: {
+      '2xs': { value: '0.6875rem' }
+    },
     colors: {
       ll: {
         1: { value: '#170e11' },
@@ -104,6 +107,15 @@ export const theme: PartialTheme = {
   },
   semanticTokens: {
     colors: {
+      fg: {
+        subtle: { value: { _light: '#6a6873', _dark: '#918f9a' } },
+        error: { value: { _light: '#ce2c31', _dark: '#ff9592' } },
+        success: { value: { _light: '#1b7549', _dark: '#3dd68c' } }
+      },
+      bg: {
+        error: { value: { _light: '#feebec', _dark: '#3b1219' } },
+        success: { value: { _light: '#e6f6eb', _dark: '#132d21' } }
+      },
       accent: {
         1: { value: '{colors.ll.1}' },
         2: { value: '{colors.ll.2}' },
@@ -139,8 +151,12 @@ export const theme: PartialTheme = {
           value: '{colors.white}'
         },
         text: {
-          value: '{colors.ll.a11}'
+          value: { _light: '{colors.ll.10}', _dark: '{colors.ll.a11}' }
         }
+      },
+      red: {
+        default: { value: '#ce2c31' },
+        emphasized: { value: '#b4252a' }
       },
       blue: {
         1: { value: '{colors.blueScale.1}' },
@@ -167,10 +183,10 @@ export const theme: PartialTheme = {
         a10: { value: '{colors.blueScale.a10}' },
         a11: { value: '{colors.blueScale.a11}' },
         a12: { value: '{colors.blueScale.a12}' },
-        default: { value: '{colors.blueScale.9}' },
-        emphasized: { value: '{colors.blueScale.10}' },
+        default: { value: '#0b68cb' },
+        emphasized: { value: '#0a5cb4' },
         fg: { value: '{colors.white}' },
-        text: { value: '{colors.blueScale.11}' }
+        text: { value: { base: '#0b68cb', _dark: '{colors.blueScale.11}' } }
       },
       amber: {
         1: { value: '{colors.amberScale.1}' },
@@ -191,7 +207,7 @@ export const theme: PartialTheme = {
         a4: { value: '{colors.amberScale.a4}' },
         a5: { value: '{colors.amberScale.a5}' },
         a6: { value: '{colors.amberScale.a6}' },
-        a7: { value: '{colors.amberScale.a7}' },
+        a7: { value: { base: '#dc9b009d', _dark: '{colors.amberScale.a7}' } },
         a8: { value: '{colors.amberScale.a8}' },
         a9: { value: '{colors.amberScale.a9}' },
         a10: { value: '{colors.amberScale.a10}' },
@@ -200,7 +216,7 @@ export const theme: PartialTheme = {
         default: { value: '{colors.amberScale.9}' },
         emphasized: { value: '{colors.amberScale.10}' },
         fg: { value: '{colors.amberScale.1}' },
-        text: { value: '{colors.amberScale.11}' }
+        text: { value: { base: '#9a5a00', _dark: '{colors.amberScale.11}' } }
       },
       mypick: {
         canvas: {
@@ -231,7 +247,7 @@ export const theme: PartialTheme = {
           value: { base: '#191821', _dark: '#fff7fb' }
         },
         muted: {
-          value: { base: '#7d7482', _dark: '#cbbec8' }
+          value: { base: '#756c7a', _dark: '#cbbec8' }
         },
         subtle: {
           value: { base: '#9a92a0', _dark: '#9f929e' }
@@ -263,5 +279,12 @@ export const theme: PartialTheme = {
       '100%': { backgroundPosition: '0% 50%' }
     }
   },
-  recipes: {}
+  recipes: {},
+  slotRecipes: {
+    dialog: {
+      base: {
+        content: { minW: '0' }
+      }
+    }
+  }
 };

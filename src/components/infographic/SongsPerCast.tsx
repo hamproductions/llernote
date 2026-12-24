@@ -46,10 +46,10 @@ function CastRow({ row, includeGuests }: { row: SongsPerCastRow; includeGuests: 
               borderRadius="full"
               py="0.5"
               px="2"
-              color="orange.11"
+              color="amber.text"
               fontSize="2xs"
               fontWeight="semibold"
-              bg="orange.3"
+              bg="amber.a3"
             >
               {t('infographic.cast_guest_badge', { count: row.guestShows })}
             </Box>
@@ -181,21 +181,25 @@ export function SongsPerCast() {
 
       <Panel>
         {rows.length ? (
-          <Box role="list" aria-label={t('infographic.cast_title')}>
-            {rows.slice(0, 20).map((row) => (
-              <CastRow key={row.cast} row={row} includeGuests={includeGuests} />
-            ))}
+          <>
+            <Box role="list" aria-label={t('infographic.cast_title')}>
+              {rows.slice(0, 20).map((row) => (
+                <CastRow key={row.cast} row={row} includeGuests={includeGuests} />
+              ))}
+            </Box>
             {rows.length > 20 && (
               <Box as="details">
                 <Box as="summary" cursor="pointer" py="3" color="fg.muted" fontSize="sm">
                   {t('infographic.cast_show_all', { count: rows.length - 20 })}
                 </Box>
-                {rows.slice(20).map((row) => (
-                  <CastRow key={row.cast} row={row} includeGuests={includeGuests} />
-                ))}
+                <Box role="list" aria-label={t('infographic.cast_title')}>
+                  {rows.slice(20).map((row) => (
+                    <CastRow key={row.cast} row={row} includeGuests={includeGuests} />
+                  ))}
+                </Box>
               </Box>
             )}
-          </Box>
+          </>
         ) : (
           <Text py="8" color="fg.muted" textAlign="center">
             {t('infographic.cast_empty')}

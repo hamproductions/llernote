@@ -1,5 +1,3 @@
-const DARKENED: Record<string, string> = {};
-
 const hexToRgb = (hex: string): [number, number, number] => {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -8,17 +6,37 @@ const hexToRgb = (hex: string): [number, number, number] => {
 const rgbToHex = (r: number, g: number, b: number) =>
   `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
 
+const SERIES_INK = '#1a1016';
+
+const relativeLuminance = (hex: string) => {
+  const [r, g, b] = hexToRgb(hex).map((channel) => {
+    const c = channel / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+};
+
+export const contrastRatio = (a: string, b: string) => {
+  const [light, dark] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
+  return (light! + 0.05) / (dark! + 0.05);
+};
+
+export const onSeriesColor = (hex: string) =>
+  contrastRatio(hex, '#ffffff') >= contrastRatio(hex, SERIES_INK) ? '#ffffff' : SERIES_INK;
+
+const MIN_TEXT_CONTRAST = 4.5;
+const LIGHT_SURFACE = '#f4f2f5';
+const DARKENED: Record<string, string> = {};
+
 export const darkenForLight = (hex: string): string => {
   if (DARKENED[hex]) return DARKENED[hex];
-  let [r, g, b] = hexToRgb(hex);
-  const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  if (luminance > 0.45) {
-    const factor = 0.45 / luminance;
-    r *= factor;
-    g *= factor;
-    b *= factor;
+  const [r, g, b] = hexToRgb(hex);
+  let factor = 1;
+  let result = hex;
+  while (contrastRatio(result, LIGHT_SURFACE) < MIN_TEXT_CONTRAST && factor > 0) {
+    factor -= 0.02;
+    result = rgbToHex(r * factor, g * factor, b * factor);
   }
-  const result = rgbToHex(r, g, b);
   DARKENED[hex] = result;
   return result;
 };

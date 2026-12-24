@@ -23,7 +23,7 @@ export const ComparisonInfo = ({
         {t('sort.comparison_no', { n: `${isEstimatedCount ? '~' : ''}${comparisonsCount}` })}
       </Text>
       <Tooltip.Root>
-        <Tooltip.Trigger>
+        <Tooltip.Trigger aria-label={t('sort.estimate_disclaimer')}>
           <FaCircleInfo />
         </Tooltip.Trigger>
         <Tooltip.Positioner>

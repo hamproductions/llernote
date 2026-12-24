@@ -1,3 +1,5 @@
+import type { Performance } from '~/types';
+
 const places = [
   '北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山',
   '石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根',
@@ -81,4 +83,17 @@ export const shortPerformanceLabel = (
     .replace(/ (?=（)/g, '')
     .replace(cityBeforeDay, '$1')
     .replace(/(D\d+) (?=[昼夜])/g, '$1');
+};
+
+export const legLabel = ({
+  date,
+  concertName,
+  performanceName
+}: Pick<Performance, 'date' | 'concertName' | 'performanceName'>) => {
+  const [, month, day] = date.split('-');
+  const dateLike = `${Number(month)}/${Number(day)}`;
+  const [concert, show] = [concertName, performanceName].map((part) =>
+    part === dateLike ? undefined : part
+  );
+  return fullPerformanceLabel(concert, show);
 };

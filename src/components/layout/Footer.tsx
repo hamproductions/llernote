@@ -16,23 +16,23 @@ export function Footer() {
 
   return (
     <Stack
+      as="footer"
       gap="1"
       justifyContent="center"
       w="full"
+      py="4"
       px="4"
-      pt="4"
-      pb={{ base: 'calc(env(safe-area-inset-bottom) + 4.5rem)', md: '4' }}
       textAlign="center"
       bgColor="bg.muted"
     >
-      <Wrap justifyContent="center" w="full">
+      <Wrap columnGap="4" rowGap="1" justifyContent="center" w="full">
         <Text>
           {t('footer.created_by')}{' '}
           <Link href="https://ham-san.net/namecard" target="_blank">
             ハムP
           </Link>
-        </Text>{' '}
-        | <Text>{t('footer.footer_text')}</Text>
+        </Text>
+        <Text>{t('footer.footer_text')}</Text>
       </Wrap>
       <Wrap gap="1" justifyContent="center" alignItems="center" w="full">
         <Text>{t('footer.source_code')}</Text>

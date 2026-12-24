@@ -10,6 +10,7 @@ import { Text } from '~/components/ui/text';
 import { useMyPickSlots } from '~/hooks/useAttendance';
 import { useToaster } from '~/context/ToasterContext';
 import type { MyPickSnapshot } from '~/utils/attendance/storage';
+import { isEnter } from '~/utils/keyboard';
 
 interface MyPickSlotsDialogProps {
   open: boolean;
@@ -91,7 +92,7 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
                 placeholder={t('mypick.slots.name_placeholder')}
                 onChange={(e) => setNewName(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter') handleSave();
+                  if (isEnter(e)) handleSave();
                 }}
               />
               <Button onClick={handleSave} gap="2" flexShrink="0">
@@ -128,7 +129,7 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
                           autoFocus
                           onChange={(e) => setRenameValue(e.target.value)}
                           onKeyDown={(e) => {
-                            if (e.key === 'Enter') handleRename(slot.id);
+                            if (isEnter(e)) handleRename(slot.id);
                             if (e.key === 'Escape') setRenamingId(null);
                           }}
                         />

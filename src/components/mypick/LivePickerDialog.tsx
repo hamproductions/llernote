@@ -8,7 +8,6 @@ import { IconButton } from '~/components/ui/icon-button';
 import { Input } from '~/components/ui/input';
 import { Button } from '~/components/ui/button';
 import { Text } from '~/components/ui/text';
-import { legLabel } from '~/components/events/TourCard';
 import { usePerformances } from '~/hooks/useData';
 import { useSetlists } from '~/hooks/useSetlists';
 import { useSongById } from '~/hooks/useSongData';
@@ -16,6 +15,7 @@ import { groupByTour } from '~/utils/tour';
 import { localizedName } from '~/utils/names';
 import { getLiveSongEntriesForPerformances } from '~/utils/mypick-live';
 import { getAliasScore } from '~/utils/abbreviations';
+import { legLabel } from '~/utils/performance-label';
 import { useAbbreviations } from '~/hooks/useAbbreviations';
 import type { Performance } from '~/types';
 

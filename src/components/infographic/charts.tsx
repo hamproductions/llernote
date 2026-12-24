@@ -1,3 +1,4 @@
+import { onSeriesColor } from '~/utils/series-contrast';
 import { ANY, DAYS, GName, LEGS, TYPE, gridX, pct, useInfo } from './shared';
 
 export function ChangeChart() {
@@ -48,7 +49,7 @@ export function ChangeChart() {
                       y={y + bh / 2}
                       dominantBaseline="central"
                       fill="currentColor"
-                      opacity={0.5}
+                      opacity={0.65}
                       fontSize={10.5}
                       fontStyle="italic"
                     >
@@ -99,7 +100,7 @@ export function ChangeChart() {
 }
 
 export function CompChart() {
-  const { d, groups, gLabel, typeLabel, hover } = useInfo();
+  const { d, t, groups, gLabel, typeLabel, hover } = useInfo();
   const types: ['group' | 'subunit' | 'solo' | 'collab', string][] = [
     ['group', TYPE.group],
     ['subunit', TYPE.subunit],
@@ -155,7 +156,7 @@ export function CompChart() {
                     height={bh}
                     fill={col}
                     {...hover(
-                      `${gLabel(g)} · ${typeLabel(k)}: ${comp[k].toFixed(1)} / live (${Math.round((comp[k] / total) * 100)}%)`,
+                      `${gLabel(g)} · ${typeLabel(k)}: ${t('infographic.per_live', { value: comp[k].toFixed(1) })} (${Math.round((comp[k] / total) * 100)}%)`,
                       col
                     )}
                   />
@@ -166,7 +167,7 @@ export function CompChart() {
                       textAnchor="middle"
                       dominantBaseline="central"
                       fontSize={11}
-                      fill="#ffffff"
+                      fill={onSeriesColor(col)}
                       fontWeight={700}
                     >
                       {comp[k].toFixed(1)}
@@ -185,7 +186,7 @@ export function CompChart() {
 }
 
 export function Donut() {
-  const { d, typeLabel, hover } = useInfo();
+  const { d, t, typeLabel, hover } = useInfo();
   const cen = d.songCensus;
   const types: [string, string][] = [
     ['group', TYPE.group],
@@ -217,7 +218,10 @@ export function Donut() {
           key={k}
           d={`M${x1o} ${y1o} A${R} ${R} 0 ${large} 1 ${x2o} ${y2o} L${x2i} ${y2i} A${r} ${r} 0 ${large} 0 ${x1i} ${y1i} Z`}
           fill={col}
-          {...hover(`${typeLabel(k)}: ${cen[k]} songs (${Math.round(frac * 100)}%)`, col)}
+          {...hover(
+            `${typeLabel(k)}: ${t('infographic.songs_count', { count: cen[k] })} (${Math.round(frac * 100)}%)`,
+            col
+          )}
         />
       );
     })
@@ -235,8 +239,8 @@ export function Donut() {
       >
         {total}
       </text>
-      <text x={cx} y={cy + 16} textAnchor="middle" fill="currentColor" opacity={0.6} fontSize={11}>
-        songs
+      <text x={cx} y={cy + 16} textAnchor="middle" fill="currentColor" opacity={0.65} fontSize={11}>
+        {t('infographic.col_songs')}
       </text>
     </svg>
   );
@@ -303,7 +307,10 @@ export function StructChart() {
                     height={bh}
                     fill={col}
                     rx={3}
-                    {...hover(`${gLabel(s.g)} · ${lbl}: ${v.toFixed(1)} / show`, col)}
+                    {...hover(
+                      `${gLabel(s.g)} · ${lbl}: ${t('infographic.per_show', { value: v.toFixed(1) })}`,
+                      col
+                    )}
                   />
                   <text
                     x={x0 + w + 6}

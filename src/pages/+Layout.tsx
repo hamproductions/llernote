@@ -18,6 +18,7 @@ import {
   FaTicket,
   FaTrophy
 } from 'react-icons/fa6';
+import { css } from 'styled-system/css';
 import { Box, Container, HStack, Stack } from 'styled-system/jsx';
 import { DetailStackProvider } from '~/components/detail/DetailStack';
 import { CommandPaletteProvider } from '~/components/search/CommandPaletteProvider';
@@ -33,6 +34,23 @@ import { Button } from '~/components/ui/styled/button';
 import { getAssetUrl } from '~/utils/assets';
 import { isActiveRoute, toAppUrl } from '~/utils/url';
 import { usePageContext } from 'vike-react/usePageContext';
+
+const MAIN_ID = 'main-content';
+
+const skipLinkStyle = css({
+  zIndex: '100',
+  position: 'fixed',
+  top: '2',
+  left: '2',
+  transform: 'translateY(-200%)',
+  borderRadius: 'l2',
+  py: '2',
+  px: '4',
+  color: 'accent.fg',
+  fontWeight: 'semibold',
+  bgColor: 'accent.default',
+  _focusVisible: { transform: 'none' }
+});
 
 const NavDrawer = lazy(() =>
   import('~/components/layout/NavDrawer').then((module) => ({ default: module.NavDrawer }))
@@ -117,10 +135,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
               key={path}
               href={toAppUrl(path)}
               aria-label={t(key)}
+              title={t(key)}
               aria-current={isActive ? 'page' : undefined}
               data-active={isActive ? true : undefined}
               display="flex"
-              gap="1"
+              gap="1.5"
               alignItems="center"
               borderRadius="md"
               py="1.5"
@@ -134,7 +153,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               _hover={{ bgColor: isActive ? 'accent.subtle' : 'bg.subtle', textDecoration: 'none' }}
             >
               <Icon size={15} />
-              <Text as="span" hideBelow="2xl">
+              <Text as="span" hideBelow="xl">
                 {t(key)}
               </Text>
             </Link>
@@ -259,6 +278,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   function MobileBottomNav() {
     return (
       <Stack
+        as="nav"
+        aria-label={t('common.main_navigation')}
         hideFrom="lg"
         zIndex="30"
         position="fixed"
@@ -269,37 +290,49 @@ export function Layout({ children }: { children: React.ReactNode }) {
         borderColor="border.default"
         borderTopWidth="1px"
         w="full"
-        px="4"
-        pt="2"
-        pb="calc(env(safe-area-inset-bottom) + 0.5rem)"
+        px="2"
+        pt="1"
+        pb="calc(env(safe-area-inset-bottom) + 0.25rem)"
         bgColor="bg.default"
       >
-        <HStack justifyContent="space-evenly" w="full">
+        <HStack gap="1" justifyContent="space-evenly" w="full">
           {MOBILE_PRIMARY_NAV_ITEMS.map(({ path, key, exact, icon: Icon }) => {
             const isActive = isActiveRoute(path, currentPath, exact);
             return (
               <Link
                 key={path}
                 href={toAppUrl(path)}
-                aria-label={t(key)}
                 aria-current={isActive ? 'page' : undefined}
                 data-active={isActive ? true : undefined}
                 display="flex"
                 flex="1"
+                gap="1"
+                flexDirection="column"
                 justifyContent="center"
                 alignItems="center"
                 rounded="md"
-                py="2"
-                color={isActive ? 'accent.default' : 'fg.muted'}
-                bgColor={isActive ? 'bg.emphasized' : 'transparent'}
+                minW="0"
+                py="1.5"
+                color={isActive ? 'accent.text' : 'fg.muted'}
+                bgColor={isActive ? 'accent.subtle' : 'transparent'}
                 _hover={{ bgColor: 'bg.emphasized', textDecoration: 'none' }}
               >
                 <Icon size={20} />
+                <Text
+                  as="span"
+                  color="inherit"
+                  fontSize="2xs"
+                  fontWeight={isActive ? 'semibold' : 'medium'}
+                  lineHeight="1"
+                  whiteSpace="nowrap"
+                >
+                  {t(key)}
+                </Text>
               </Link>
             );
           })}
           <Button
-            aria-label={t('common.open_menu')}
+            aria-haspopup="dialog"
             aria-expanded={isDrawerOpen}
             variant="ghost"
             onClick={() => {
@@ -308,18 +341,31 @@ export function Layout({ children }: { children: React.ReactNode }) {
             }}
             display="flex"
             flex="1"
+            gap="1"
+            flexDirection="column"
             justifyContent="center"
             alignItems="center"
             rounded="md"
             w="full"
             minW="0"
             h="auto"
-            py="2"
-            color={isDrawerOpen ? 'accent.default' : 'fg.muted'}
-            bgColor={isDrawerOpen ? 'bg.emphasized' : 'transparent'}
+            py="1.5"
+            px="0"
+            color={isDrawerOpen ? 'accent.text' : 'fg.muted'}
+            bgColor={isDrawerOpen ? 'accent.subtle' : 'transparent'}
             _hover={{ bgColor: 'bg.emphasized' }}
           >
             <FaEllipsis size={20} />
+            <Text
+              as="span"
+              color="inherit"
+              fontSize="2xs"
+              fontWeight="medium"
+              lineHeight="1"
+              whiteSpace="nowrap"
+            >
+              {t('common.menu')}
+            </Text>
           </Button>
         </HStack>
       </Stack>
@@ -336,16 +382,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
           pb={{ base: 'calc(env(safe-area-inset-bottom) + 64px)', lg: '0' }}
           bgColor="bg.default"
         >
+          <a href={`#${MAIN_ID}`} className={skipLinkStyle}>
+            {t('common.skip_to_content')}
+          </a>
           <Container zIndex="1" position="relative" flex={1} w="full" px={4} pt={4} pb="4">
-            <Stack>
-              <HStack justifyContent="space-between" alignItems="center" w="full">
+            <Stack gap="3">
+              <HStack as="header" justifyContent="space-between" alignItems="center" w="full">
                 <HStack gap="4" alignItems="center">
                   <Link href={toAppUrl('/')} _hover={{ textDecoration: 'none' }}>
                     <Text color="accent.default" fontSize="lg" fontWeight="bold">
                       LLerNote
                     </Text>
                   </Link>
-                  <HStack hideBelow="lg" gap="0.5">
+                  <HStack
+                    as="nav"
+                    aria-label={t('common.main_navigation')}
+                    hideBelow="lg"
+                    gap="0.5"
+                  >
                     <HeaderNav />
                   </HStack>
                 </HStack>
@@ -359,7 +413,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </HStack>
                 </HStack>
               </HStack>
-              {children}
+              <Box as="main" id={MAIN_ID} tabIndex={-1} outline="none" minW="0">
+                {children}
+              </Box>
             </Stack>
           </Container>
           <Footer />

@@ -5,7 +5,7 @@ type Seg = { px: number; c: string; op: number };
 const MARKER_W = 0.8;
 
 export function Strip({ g, mode }: { g: string; mode: string }) {
-  const { d, gLabel, openEvent, hover } = useInfo();
+  const { d, t, gLabel, openEvent, hover } = useInfo();
   const perfs = (d.flagPerfByGroup[g] ?? []) as any[];
   const unitsOf = (p: any) =>
     mode === 'flow'
@@ -68,6 +68,9 @@ export function Strip({ g, mode }: { g: string; mode: string }) {
     ];
   };
 
+  const counts = (pairs: (readonly [string, number])[]) =>
+    pairs.map(([key, count]) => `${t(`infographic.${key}`)} ${count}`).join(' · ');
+
   const tipOf = (p: any) => {
     const head = `${gLabel(g)} ${p.liveLabel} · ${p.name} (${p.date})\n`;
     if (mode === 'flow') {
@@ -75,19 +78,42 @@ export function Strip({ g, mode }: { g: string; mode: string }) {
       const vtr = p.flow.filter((r: any) => r.k === 'vtr').length;
       return (
         head +
-        `${p.main} main · ${p.encore} encore` +
-        (mc ? ` · ${mc} MC` : '') +
-        (vtr ? ` · ${vtr} VTR` : '')
+        counts([
+          ['struct_main', p.main],
+          ['struct_encore', p.encore],
+          ...(mc ? [['struct_mc', mc] as const] : []),
+          ...(vtr ? [['struct_vtr', vtr] as const] : [])
+        ])
       );
     }
     if (mode === 'core')
       return (
         head +
-        `${p.core} core · ${p.venueU} venue · ${p.dayU} day · ${p.perfU} perf · ${p.rotating} rotating`
+        counts([
+          ['core_core', p.core],
+          ['core_venue', p.venueU],
+          ['core_day', p.dayU],
+          ['core_perf', p.perfU],
+          ['core_rotating', p.rotating]
+        ])
       );
     if (mode === 'dna')
-      return head + `${p.comp.group} group · ${p.comp.subunit} unit · ${p.comp.solo} solo`;
-    return head + `${p.new} new · ${p.returnee} returnee · ${p.regular} regular`;
+      return (
+        head +
+        counts([
+          ['type_group', p.comp.group],
+          ['type_subunit', p.comp.subunit],
+          ['type_solo', p.comp.solo]
+        ])
+      );
+    return (
+      head +
+      counts([
+        ['cat_new', p.new],
+        ['cat_returnee', p.returnee],
+        ['cat_regular', p.regular]
+      ])
+    );
   };
 
   return (
@@ -102,7 +128,7 @@ export function Strip({ g, mode }: { g: string; mode: string }) {
               y={y + 3}
               textAnchor="end"
               fill="currentColor"
-              opacity={0.55}
+              opacity={0.65}
               fontSize={10}
             >
               {Math.round(maxP * tk)}
@@ -155,7 +181,7 @@ export function Strip({ g, mode }: { g: string; mode: string }) {
                   y={padT + plotH + 27}
                   textAnchor="middle"
                   fill="currentColor"
-                  opacity={0.55}
+                  opacity={0.65}
                   fontSize={10}
                 >
                   &apos;{perfs[a].date.slice(2, 4)}

@@ -81,6 +81,7 @@ export default function Page() {
   const performances = usePerformances();
   const exportNames = useAbbreviatedExport();
   const [picking, setPicking] = useState<{ row: MyPickRow; column: MyPickColumn }>();
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [addingRow, setAddingRow] = useState(false);
   const [addingColumn, setAddingColumn] = useState(false);
   const [resettingValues, setResettingValues] = useState(false);
@@ -121,7 +122,6 @@ export default function Page() {
         : DEFAULT_CONFIG
   );
 
-  const songCount = songs.length;
   const hasValues = Object.values(myPick?.cells ?? {}).some((value) => value != null);
   const columnsChanged =
     config.columns.map(columnKey).join('|') !== DEFAULT_CONFIG.columns.map(columnKey).join('|');
@@ -338,9 +338,7 @@ export default function Page() {
               {t('mypick.title')}
             </Text>
             <Text color="mypick.muted" fontSize="sm">
-              {t('mypick.database_ready', {
-                count: songCount
-              })}
+              {t('mypick.description')}
             </Text>
           </Stack>
           <HStack gap="3" flexWrap="wrap">
@@ -694,7 +692,10 @@ export default function Page() {
           rows={config.rows}
           editable={!shared && editing}
           pickable={!shared}
-          onPickCell={(row, column) => setPicking({ row, column })}
+          onPickCell={(row, column) => {
+            setPicking({ row, column });
+            setPickerOpen(true);
+          }}
           onClearCell={(key) => setMyPickCell(key, null)}
           onRemoveRow={(row) =>
             updateConfig({ rows: config.rows.filter((r) => rowKey(r) !== rowKey(row)) })
@@ -743,12 +744,12 @@ export default function Page() {
           items={dialogItems}
           selectedIds={pickedId ? [pickedId] : []}
           max={1}
-          open={picking !== undefined}
-          onClose={() => setPicking(undefined)}
+          open={pickerOpen}
+          onClose={() => setPickerOpen(false)}
           onChange={(ids) => {
             if (picking) {
               setMyPickCell(cellKey(picking.row, picking.column), ids[ids.length - 1] ?? null);
-              setPicking(undefined);
+              setPickerOpen(false);
             }
           }}
           categories={

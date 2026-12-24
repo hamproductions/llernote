@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaMusic } from 'react-icons/fa6';
 import { Box, Center, Stack } from 'styled-system/jsx';
@@ -53,6 +53,38 @@ function CellImage({
   );
 }
 
+function Caption({
+  exporting,
+  lang,
+  children
+}: {
+  exporting: boolean;
+  lang?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Box
+      insetX="0"
+      position="absolute"
+      bottom="0"
+      p={exporting ? '2' : { base: '1', md: '2' }}
+      bgColor="black.a8"
+    >
+      <Text
+        lang={lang}
+        color="white"
+        fontSize={exporting ? 'xs' : '2xs'}
+        fontWeight="bold"
+        textAlign="center"
+        lineClamp={exporting ? 2 : 1}
+        css={exporting ? undefined : { '@media (min-width: 360px)': { lineClamp: 2 } }}
+      >
+        {children}
+      </Text>
+    </Box>
+  );
+}
+
 export function CellContent({
   column,
   pickedId,
@@ -76,17 +108,7 @@ export function CellContent({
     return (
       <>
         <CellImage src={getPicUrl(character.id, 'character')} top />
-        <Box insetX="0" position="absolute" bottom="0" p="2" bgColor="black.a8">
-          <Text
-            color="white"
-            fontSize={exporting ? 'xs' : '2xs'}
-            fontWeight="bold"
-            textAlign="center"
-            lineClamp={2}
-          >
-            {short?.name(character.fullName, name) ?? name}
-          </Text>
-        </Box>
+        <Caption exporting={exporting}>{short?.name(character.fullName, name) ?? name}</Caption>
       </>
     );
   }
@@ -100,17 +122,7 @@ export function CellContent({
     return (
       <>
         <CellImage src={getPicUrl(song.id, 'thumbnail')} />
-        <Box insetX="0" position="absolute" bottom="0" p="2" bgColor="black.a8">
-          <Text
-            color="white"
-            fontSize={exporting ? 'xs' : '2xs'}
-            fontWeight="bold"
-            textAlign="center"
-            lineClamp={2}
-          >
-            {short?.song(song) ?? name}
-          </Text>
-        </Box>
+        <Caption exporting={exporting}>{short?.song(song) ?? name}</Caption>
       </>
     );
   }
@@ -122,18 +134,9 @@ export function CellContent({
     return (
       <>
         <CellImage src={thumb.image} />
-        <Box insetX="0" position="absolute" bottom="0" p="2" bgColor="black.a8">
-          <Text
-            lang="ja"
-            color="white"
-            fontSize={exporting ? 'xs' : '2xs'}
-            fontWeight="bold"
-            textAlign="center"
-            lineClamp={2}
-          >
-            {tourName}
-          </Text>
-        </Box>
+        <Caption exporting={exporting} lang="ja">
+          {tourName}
+        </Caption>
       </>
     );
   }
@@ -142,10 +145,11 @@ export function CellContent({
       style={exporting ? { backgroundColor: EXPORT_THEME.tile, color: '#232c4a' } : undefined}
       inset="0"
       position="absolute"
-      gap="2"
-      justifyContent="center"
+      gap={exporting ? '2' : { base: '1', md: '2' }}
+      justifyContent={exporting ? 'center' : { base: 'flex-end', md: 'center' }}
       alignItems="center"
-      p="3"
+      p={exporting ? '3' : { base: '1', md: '3' }}
+      pt={exporting ? '3' : { base: '6', md: '3' }}
       color={exporting ? undefined : 'mypick.text'}
       textAlign="center"
       bgColor={exporting ? undefined : 'mypick.tile'}
@@ -159,15 +163,17 @@ export function CellContent({
         minW="0"
         maxW="full"
         color={exporting ? undefined : 'mypick.text'}
-        fontSize={exporting ? 'sm' : 'xs'}
+        fontSize={exporting ? 'sm' : { base: '2xs', md: 'xs' }}
         fontWeight="bold"
-        lineHeight="1.25"
-        lineClamp={4}
+        lineHeight={exporting ? '1.25' : { base: '1.15', md: '1.25' }}
+        lineClamp={exporting ? 4 : { base: 2, md: 4 }}
         overflowWrap="anywhere"
+        css={exporting ? undefined : { '@media (min-width: 380px)': { lineClamp: 3 } }}
       >
         {tourName}
       </Text>
       <Text
+        display={exporting ? undefined : { base: 'none', md: 'block' }}
         color="accent.default"
         fontSize={exporting ? 'xs' : '2xs'}
         fontWeight="semibold"

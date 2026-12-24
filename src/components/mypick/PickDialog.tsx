@@ -6,6 +6,7 @@ import { Dialog } from '~/components/ui/dialog';
 import { IconButton } from '~/components/ui/icon-button';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
+import { clickable } from '~/utils/clickable';
 import { fuzzySearch, getSearchScore, type SearchableItem } from '~/utils/search';
 
 export interface PickItem {
@@ -67,8 +68,9 @@ function TileImage({ src }: { src?: string }) {
 function Tile({ item, active, onClick }: { item: PickItem; active: boolean; onClick: () => void }) {
   return (
     <Stack
-      onClick={item.disabled ? undefined : onClick}
+      {...(!item.disabled && clickable(onClick))}
       aria-disabled={item.disabled}
+      aria-pressed={item.disabled ? undefined : active}
       cursor={item.disabled ? 'not-allowed' : 'pointer'}
       position="relative"
       gap="2"
@@ -113,8 +115,9 @@ function Tile({ item, active, onClick }: { item: PickItem; active: boolean; onCl
 function Row({ item, active, onClick }: { item: PickItem; active: boolean; onClick: () => void }) {
   return (
     <HStack
-      onClick={item.disabled ? undefined : onClick}
+      {...(!item.disabled && clickable(onClick))}
       aria-disabled={item.disabled}
+      aria-pressed={item.disabled ? undefined : active}
       cursor={item.disabled ? 'not-allowed' : 'pointer'}
       gap="2"
       borderColor={active ? 'mypick.borderStrong' : 'mypick.border'}
@@ -232,7 +235,7 @@ export function PickDialog({
   };
 
   return (
-    <Dialog.Root open={open} onOpenChange={(e) => !e.open && onClose()}>
+    <Dialog.Root open={open} onOpenChange={(e) => !e.open && onClose()} lazyMount unmountOnExit>
       <Dialog.Backdrop />
       <Dialog.Positioner>
         <Dialog.Content

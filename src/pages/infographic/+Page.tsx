@@ -19,7 +19,8 @@ import {
   RET,
   TYPE,
   pct,
-  useInfo
+  useInfo,
+  useTextColor
 } from '~/components/infographic/shared';
 import { ChangeChart, CompChart, Donut, StructChart } from '~/components/infographic/charts';
 import { Strip } from '~/components/infographic/Strip';
@@ -38,6 +39,7 @@ export default function Page() {
 
 function Body() {
   const { d, t, groups, gLabel, typeLabel, cats, toggleCat, liveCats } = useInfo();
+  const textColor = useTextColor();
   const [stripMode, setStripMode] = useState<StripMode>('flow');
   const m = d.meta;
   const perfsOf = (g: string) => (d.flagPerfByGroup[g] ?? []) as any[];
@@ -132,7 +134,7 @@ function Body() {
                 {t('fes.infographic_link_text')}
               </Text>
             </Stack>
-            <Text color="accent.default" fontSize="sm" fontWeight="semibold" whiteSpace="nowrap">
+            <Text color="accent.text" fontSize="sm" fontWeight="semibold" whiteSpace="nowrap">
               {t('fes.infographic_link_cta')} →
             </Text>
           </HStack>
@@ -508,7 +510,7 @@ function Body() {
                           </Box>
                           <Box
                             as="td"
-                            style={{ color: d.groupColor[r.headliner ?? ''] || undefined }}
+                            style={{ color: textColor(d.groupColor[r.headliner ?? '']) }}
                             borderColor="border.subtle"
                             borderBottomWidth="1px"
                             py="1.5"

@@ -9,7 +9,7 @@ import {
   type ColumnDef,
   type SortingState
 } from '@tanstack/react-table';
-import { Box, HStack } from 'styled-system/jsx';
+import { Box, HStack, styled } from 'styled-system/jsx';
 import { Table } from '~/components/ui/table';
 import { Text } from '~/components/ui/text';
 import { Badge } from '~/components/ui/badge';
@@ -74,7 +74,7 @@ export function SongTable({
     () => [
       {
         id: 'thumb',
-        header: '',
+        header: () => <styled.span srOnly>{t('songs.artwork')}</styled.span>,
         enableSorting: false,
         meta: { w: '12' } satisfies ColumnMeta,
         cell: ({ row }) =>

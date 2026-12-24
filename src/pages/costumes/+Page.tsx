@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ColumnDef, SortingState } from '@tanstack/react-table';
-import { FaTableCellsLarge, FaTableList } from 'react-icons/fa6';
-import { Box, Center, Grid, HStack, Stack } from 'styled-system/jsx';
+import { Grid, HStack, Stack } from 'styled-system/jsx';
+import { Button } from '~/components/ui/button';
 import { DataTable } from '~/components/ui/data-table';
-import { Pagination } from '~/components/ui/pagination';
 import { Text } from '~/components/ui/text';
-import { IconButton } from '~/components/ui/icon-button';
 import { NativeSelect } from '~/components/events/NativeSelect';
 import { SongThumb } from '~/components/songs/SongThumb';
 import { CostumeCard } from '~/components/costumes/CostumeCard';
@@ -15,11 +13,13 @@ import {
   EMPTY_COSTUME_FILTERS,
   type CostumeFilters
 } from '~/components/costumes/CostumeFiltersBar';
+import { CollectionProgress } from '~/components/layout/CollectionProgress';
+import { EmptyState } from '~/components/layout/EmptyState';
+import { ListHeader } from '~/components/layout/ListHeader';
+import { ListPagination } from '~/components/layout/ListPagination';
 import { Metadata } from '~/components/layout/Metadata';
-import { SectionHeading } from '~/components/layout/SectionHeading';
 import { useArtistById } from '~/hooks/useArtists';
 import { performanceById } from '~/data/core';
-import { ScopeTabs } from '~/components/events/ScopeTabs';
 import { useSongById, useSongByName } from '~/hooks/useSongData';
 import { useSetlists } from '~/hooks/useSetlists';
 import { useAttendance } from '~/hooks/useAttendance';
@@ -48,7 +48,7 @@ type SortKey = 'lives' | 'witnessed' | 'songs' | 'latest' | 'first' | 'name';
 
 export default function Page() {
   const { t, i18n } = useTranslation();
-  const { scope, setAppSettings } = useAppSettings();
+  const { scope } = useAppSettings();
   const { openCostume } = useDetail();
   const songById = useSongById();
   const { songAliases } = useAbbreviations();
@@ -59,6 +59,7 @@ export default function Page() {
   const [filters, setFilters] = useState<CostumeFilters>(EMPTY_COSTUME_FILTERS);
   const [sort, setSort] = useState<SortKey>('lives');
   const [page, setPage] = useState(1);
+  useEffect(() => setPage(1), [scope]);
   const [tableSorting, setTableSorting] = useState<SortingState>([{ id: 'lives', desc: true }]);
   const columns = useColumnCount();
   const [view, setView] = useLocalStorage<'cards' | 'table'>('llernote-costumes-view', 'cards');
@@ -271,32 +272,12 @@ export default function Page() {
     <>
       <Metadata title={`${t('costumes.title')} - LLerNote`} helmet />
       <Stack gap="4">
-        <HStack justifyContent="space-between" alignItems="baseline" flexWrap="wrap">
-          <HStack gap="3" alignItems="center">
-            <SectionHeading size="2xl">{t('costumes.title')}</SectionHeading>
-            <HStack hideBelow="md" gap="1">
-              <IconButton
-                aria-label={t('common.card_view')}
-                variant={effectiveView === 'cards' ? 'subtle' : 'ghost'}
-                size="sm"
-                onClick={() => setView('cards')}
-              >
-                <FaTableCellsLarge />
-              </IconButton>
-              <IconButton
-                aria-label={t('common.table_view')}
-                variant={effectiveView === 'table' ? 'subtle' : 'ghost'}
-                size="sm"
-                onClick={() => setView('table')}
-              >
-                <FaTableList />
-              </IconButton>
-            </HStack>
-            <Text color="fg.muted" fontSize="sm">
-              {t('costumes.results_count', { count: filtered.length })}
-            </Text>
-            <ScopeTabs value={scope} onChange={(s) => setAppSettings({ scope: s })} size="xs" />
-          </HStack>
+        <ListHeader
+          title={t('costumes.title')}
+          count={t('costumes.results_count', { count: filtered.length })}
+          view={effectiveView ?? 'cards'}
+          onViewChange={setView}
+        >
           {effectiveView !== 'table' && (
             <NativeSelect
               aria-label={t('costumes.sort')}
@@ -309,33 +290,29 @@ export default function Page() {
                 { value: 'first', label: t('costumes.sort_first') },
                 { value: 'name', label: t('costumes.sort_name') }
               ]}
-              onChange={(value) => setSort(value as SortKey)}
+              onChange={(value) => {
+                setSort(value as SortKey);
+                setPage(1);
+              }}
             />
           )}
-        </HStack>
+        </ListHeader>
 
-        <Box borderRadius="full" w="full" h="2" bgColor="bg.subtle" overflow="hidden">
-          <Box
-            style={{ width: `${percent}%` }}
-            borderRadius="full"
-            h="full"
-            bgColor="accent.default"
-          />
-        </Box>
-
-        <Grid gap="2" gridTemplateColumns={{ base: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' }}>
-          <StatTile label={t('costumes.total')} value={costumes.length} />
-          <StatTile label={t('costumes.seen')} value={seenCount} />
-          <StatTile label={t('costumes.coverage')} value={`${percent}%`} />
-        </Grid>
+        <CollectionProgress
+          percent={percent}
+          label={t('costumes.progress', { seen: seenCount, total: costumes.length, percent })}
+        />
 
         <CostumeFiltersBar filters={filters} onChange={updateFilters} />
 
-        {effectiveView === 'table' ? (
+        {filtered.length === 0 ? null : effectiveView === 'table' ? (
           <DataTable
             data={filtered}
             sorting={tableSorting}
-            onSortingChange={setTableSorting}
+            onSortingChange={(next) => {
+              setTableSorting(next);
+              setPage(1);
+            }}
             pageSize={PAGE_SIZE}
             onRowClick={(costume) => openCostume(costume.id)}
             minW="2xl"
@@ -364,48 +341,24 @@ export default function Page() {
           </Grid>
         )}
 
-        {filtered.length === 0 && <Text color="fg.muted">{t('common.no_results')}</Text>}
-        {filtered.length > PAGE_SIZE && (
-          <Center>
-            <Pagination
-              count={filtered.length}
-              pageSize={PAGE_SIZE}
-              siblingCount={1}
-              onPageChange={(details) => {
-                setPage(details.page);
-                window.scrollTo({ top: 0 });
-              }}
-              page={page}
-            />
-          </Center>
+        {filtered.length === 0 && (
+          <EmptyState
+            action={
+              <Button variant="outline" onClick={() => updateFilters(EMPTY_COSTUME_FILTERS)}>
+                {t('common.clear_filters')}
+              </Button>
+            }
+          >
+            {t('costumes.no_results')}
+          </EmptyState>
         )}
+        <ListPagination
+          count={filtered.length}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+          page={page}
+        />
       </Stack>
     </>
-  );
-}
-
-function StatTile({ label, value }: { label: string; value: number | string }) {
-  return (
-    <Stack
-      gap="0"
-      borderColor="accent.a5"
-      borderRadius="l3"
-      borderWidth="1px"
-      p="4"
-      bgColor="accent.a2"
-    >
-      <Text
-        textStyle="display"
-        color="accent.default"
-        fontSize="3xl"
-        fontWeight="bold"
-        lineHeight="1.1"
-      >
-        {value}
-      </Text>
-      <Text color="fg.muted" fontSize="xs">
-        {label}
-      </Text>
-    </Stack>
   );
 }

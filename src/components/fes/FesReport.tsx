@@ -17,9 +17,10 @@ import {
   type BumpView
 } from './FesCharts';
 import { FesDataTable } from './FesDataTable';
-import { ACTIVE_SERIES, f1, f2, fesColor, fesSeriesName, pctText } from './fes-style';
+import { ACTIVE_SERIES, GAIN, LOSS, f1, f2, fesColor, fesSeriesName, pctText } from './fes-style';
 import { fesCharacterById, type FesEvent } from '~/hooks/useFesReport';
 import { deriveFes, diffFesDays, type FesDay, type FesSong } from '~/utils/fes-report';
+import { clickable } from '~/utils/clickable';
 import { localizedName } from '~/utils/names';
 
 const Card = ({
@@ -266,8 +267,7 @@ export function FesReport({ days }: { event: FesEvent; days: FesDay[] }) {
           .map((p) => (
             <Box
               key={p.id}
-              onClick={() => setDetail({ kind: 'performer', id: p.id })}
-              cursor="pointer"
+              {...clickable(() => setDetail({ kind: 'performer', id: p.id }))}
               borderColor="border.subtle"
               borderBottomWidth="1px"
               py="1.5"
@@ -437,8 +437,7 @@ export function FesReport({ days }: { event: FesEvent; days: FesDay[] }) {
                     <Box
                       as="tr"
                       key={r.series}
-                      onClick={() => setDetail({ kind: 'series', series: r.series })}
-                      cursor="pointer"
+                      {...clickable(() => setDetail({ kind: 'series', series: r.series }))}
                       borderColor="border.subtle"
                       borderTopWidth="1px"
                     >
@@ -467,7 +466,7 @@ export function FesReport({ days }: { event: FesEvent; days: FesDay[] }) {
                       <Box
                         as="td"
                         style={{
-                          color: r.vsAvg > 0.1 ? '#16a34a' : r.vsAvg < -0.1 ? '#dc2626' : undefined
+                          color: r.vsAvg > 0.1 ? GAIN : r.vsAvg < -0.1 ? LOSS : undefined
                         }}
                         p="2"
                       >
@@ -532,8 +531,8 @@ export function FesReport({ days }: { event: FesEvent; days: FesDay[] }) {
             ].map(([v, big, label, sub], i) => (
               <Box
                 key={i}
-                onClick={() => setBump(v as BumpView)}
-                cursor="pointer"
+                {...clickable(() => setBump(v as BumpView))}
+                aria-pressed={bump === v}
                 borderColor={bump === v ? 'accent.default' : 'border.subtle'}
                 borderRadius="l2"
                 borderWidth="1px"

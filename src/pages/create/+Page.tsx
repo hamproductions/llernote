@@ -14,6 +14,7 @@ import { Text } from '~/components/ui/text';
 import { Link } from '~/components/ui/link';
 import { useDetail } from '~/components/detail/DetailStack';
 import { useAttendance } from '~/hooks/useAttendance';
+import { useRemoveAttendance } from '~/hooks/useRemoveAttendance';
 import { useAbbreviatedExport, useAbbreviations } from '~/hooks/useAbbreviations';
 import { performanceById, series, sortedPerformances } from '~/data/core';
 import { loadSongData } from '~/data/songs';
@@ -43,7 +44,8 @@ const SongDetailDialog = lazy(() =>
 
 export default function Page() {
   const { t, i18n } = useTranslation();
-  const { map, get, setAttendance, removeAttendance } = useAttendance();
+  const { map, get, setAttendance } = useAttendance();
+  const removeAttendance = useRemoveAttendance();
   const { openEvent, openSong } = useDetail();
   const [data, setData] = useState<{ songs: Song[]; setlists: Record<string, Setlist> }>();
   const [loadError, setLoadError] = useState(false);
@@ -549,9 +551,6 @@ export default function Page() {
                                   minW="11"
                                   minH="11"
                                   px="3"
-                                  color={selected ? 'white' : 'fg.default'}
-                                  bgColor={selected ? 'accent.10' : undefined}
-                                  _hover={{ bgColor: selected ? 'accent.9' : 'bg.subtle' }}
                                 >
                                   {selected ? <FaCheck /> : <FaPlus />}
                                 </Button>

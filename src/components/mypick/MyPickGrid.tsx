@@ -16,6 +16,7 @@ import { IconButton } from '~/components/ui/icon-button';
 import { Menu } from '~/components/ui/menu';
 import { useSeriesById } from '~/hooks/useData';
 import { useArtistById } from '~/hooks/useArtists';
+import { ClearPickButton } from './ClearPickButton';
 import { CellContent } from './MyPickCellContent';
 import { EXPORT_THEME } from './mypick-theme';
 import type { ShortNames } from '~/utils/abbreviations';
@@ -195,7 +196,7 @@ export const MyPickGrid = forwardRef<
   const labelTrack = 'minmax(0, 1.25fr)';
   const cellTrack = 'minmax(0, 1fr)';
   const panelMaxWidth = `${12 + columns.length * 10}rem`;
-  const minContentWidth = `${8 + columns.length * 6.5}rem`;
+  const minContentWidth = `${3.5 + columns.length * 4.25}rem`;
   const exportWidth =
     exportLabelWidth +
     columns.length * exportColumnWidth +
@@ -437,7 +438,7 @@ export const MyPickGrid = forwardRef<
                     flex="0 1 auto"
                     minW="0"
                     color="mypick.text"
-                    fontSize={{ base: '3xs', sm: 'xs', md: 'sm' }}
+                    fontSize={{ base: '2xs', sm: 'xs', md: 'sm' }}
                     fontWeight="bold"
                     lineHeight="1.1"
                     textAlign="center"
@@ -652,7 +653,7 @@ export const MyPickGrid = forwardRef<
                               <FaPlus size={exporting ? 28 : 18} />
                             )}
                             <Text
-                              fontSize={exporting ? 'xs' : { base: '3xs', md: '2xs' }}
+                              fontSize={exporting ? 'xs' : '2xs'}
                               fontWeight="semibold"
                               letterSpacing="0.08em"
                               lineHeight="1.15"
@@ -672,23 +673,10 @@ export const MyPickGrid = forwardRef<
                         </Center>
                       )}
                       {pickable && !exporting && pickedId && (
-                        <Box
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onClearCell?.(key);
-                          }}
-                          cursor="pointer"
-                          position="absolute"
-                          top="1"
-                          right="1"
-                          borderRadius="full"
-                          p="1"
-                          color="white"
-                          bgColor="black.a7"
-                          _hover={{ bgColor: 'black.a9' }}
-                        >
-                          <FaXmark size={10} />
-                        </Box>
+                        <ClearPickButton
+                          label={`${meta.label} ${columnLabel(col)}`}
+                          onClear={() => onClearCell?.(key)}
+                        />
                       )}
                     </Box>
                   );

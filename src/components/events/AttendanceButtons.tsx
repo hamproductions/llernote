@@ -3,6 +3,7 @@ import { FaCheck, FaEye, FaPlus, FaStar } from 'react-icons/fa6';
 import { Button } from '~/components/ui/button';
 import { IconButton } from '~/components/ui/icon-button';
 import { useAttendance } from '~/hooks/useAttendance';
+import { useRemoveAttendance } from '~/hooks/useRemoveAttendance';
 import type { EventCategory } from '~/types';
 
 export function AttendanceButtons({
@@ -19,7 +20,8 @@ export function AttendanceButtons({
   iconOnly?: boolean;
 }) {
   const { t } = useTranslation();
-  const { get, setAttendance, removeAttendance } = useAttendance();
+  const { get, setAttendance } = useAttendance();
+  const removeAttendance = useRemoveAttendance();
   const record = get(performanceId);
   const remote = category !== 'live';
 

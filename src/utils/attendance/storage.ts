@@ -105,10 +105,10 @@ export const updateAttendance = (
   });
 };
 
-export const removeAttendance = (performanceId: string) => {
+export const removeAttendance = (performanceId: string): AttendanceRecord | undefined => {
   const map = attendanceStore.get();
   const prev = map[performanceId];
-  if (!prev) return;
+  if (!prev || prev.deleted) return;
   attendanceStore.set({
     ...map,
     [performanceId]: {
@@ -116,6 +116,22 @@ export const removeAttendance = (performanceId: string) => {
       status: prev.status,
       deleted: true,
       createdAt: prev.createdAt,
+      updatedAt: new Date().toISOString()
+    }
+  });
+  return prev;
+};
+
+export const restoreAttendance = (record: AttendanceRecord) => {
+  const map = attendanceStore.get();
+  const current = map[record.performanceId];
+  const newer = current && !current.deleted ? current : undefined;
+  attendanceStore.set({
+    ...map,
+    [record.performanceId]: {
+      ...record,
+      rating: newer?.rating ?? record.rating,
+      memo: newer?.memo ?? record.memo,
       updatedAt: new Date().toISOString()
     }
   });

@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Box, HStack, Stack } from 'styled-system/jsx';
 import { Text } from '~/components/ui/text';
 import { Input } from '~/components/ui/input';
 import { fuzzySearch, getSearchScore, type SearchableItem } from '~/utils/search';
+import { isComposing } from '~/utils/keyboard';
 
 export type GuessItem = SearchableItem & {
   id: string;
@@ -32,6 +33,8 @@ export function GuessInput({
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+  const optionId = (index: number) => `${listId}-${index}`;
 
   const matches = useMemo(() => {
     const q = query.trim();
@@ -59,13 +62,26 @@ export function GuessInput({
     setOpen(false);
   };
 
+  const moveTo = (index: number) => {
+    const next = Math.max(0, Math.min(index, matches.length - 1));
+    setActive(next);
+    document.getElementById(optionId(next))?.scrollIntoView({ block: 'nearest' });
+  };
+
+  const expanded = open && query.trim() !== '';
+
   return (
     <Box ref={boxRef} position="relative" w="full">
       <Input
         size="lg"
         value={query}
         placeholder={placeholder}
+        role="combobox"
         aria-label={placeholder}
+        aria-autocomplete="list"
+        aria-expanded={expanded}
+        aria-controls={expanded ? listId : undefined}
+        aria-activedescendant={expanded && matches.length > 0 ? optionId(active) : undefined}
         autoFocus={autoFocus}
         onChange={(e) => {
           setQuery(e.target.value);
@@ -73,16 +89,18 @@ export function GuessInput({
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={(e) => {
-          if (e.nativeEvent.isComposing) return;
+          if (isComposing(e)) return;
           if (e.key === 'ArrowDown') {
             e.preventDefault();
-            setActive((a) => Math.min(a + 1, matches.length - 1));
+            moveTo(active + 1);
           } else if (e.key === 'ArrowUp') {
             e.preventDefault();
-            setActive((a) => Math.max(a - 1, 0));
+            moveTo(active - 1);
           } else if (e.key === 'Enter') {
             e.preventDefault();
             choose(matches[active]?.id);
+          } else if (e.key === 'Escape') {
+            setOpen(false);
           }
         }}
         lang={lang}
@@ -91,8 +109,11 @@ export function GuessInput({
         fontSize="md"
         boxShadow="0 0 22px rgba(228,0,127,0.16)"
       />
-      {open && query.trim() && (
+      {expanded && (
         <Stack
+          id={listId}
+          role="listbox"
+          aria-label={placeholder}
           zIndex="20"
           position="absolute"
           gap="0"
@@ -114,6 +135,9 @@ export function GuessInput({
             matches.map((m, i) => (
               <HStack
                 key={m.id}
+                id={optionId(i)}
+                role="option"
+                aria-selected={i === active}
                 onMouseMove={() => setActive(i)}
                 onClick={() => choose(m.id)}
                 cursor="pointer"
@@ -126,12 +150,20 @@ export function GuessInput({
                   <Text fontSize="sm" fontWeight="medium" lineClamp={1}>
                     {m.label ?? m.name}
                   </Text>
-                  <Text color="fg.muted" fontSize="2xs" lineClamp={1}>
+                  <Text
+                    color={i === active ? 'fg.default' : 'fg.muted'}
+                    fontSize="2xs"
+                    lineClamp={1}
+                  >
                     {m.sub}
                   </Text>
                 </Stack>
                 {m.tag && (
-                  <Text flexShrink={0} color="fg.subtle" fontSize="2xs">
+                  <Text
+                    flexShrink={0}
+                    color={i === active ? 'fg.default' : 'fg.subtle'}
+                    fontSize="2xs"
+                  >
                     {m.tag}
                   </Text>
                 )}

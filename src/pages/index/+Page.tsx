@@ -10,17 +10,17 @@ import {
   FaMusic,
   FaTableCellsLarge
 } from 'react-icons/fa6';
-import { Grid, HStack, Stack, Wrap } from 'styled-system/jsx';
+import { Grid, HStack, Stack } from 'styled-system/jsx';
 import { Heading } from '~/components/ui/heading';
 import { Text } from '~/components/ui/text';
 import { Input } from '~/components/ui/input';
 import { Button } from '~/components/ui/button';
-import { Badge } from '~/components/ui/badge';
 import { Card } from '~/components/ui/card';
 import { Link } from '~/components/ui/link';
 import { EventCard } from '~/components/events/EventCard';
 import { Metadata } from '~/components/layout/Metadata';
 import { SectionHeading } from '~/components/layout/SectionHeading';
+import { StatTiles } from '~/components/layout/StatTiles';
 import { usePerformances } from '~/hooks/useData';
 import { useAppSettings } from '~/hooks/useAppSettings';
 import { useAttendance } from '~/hooks/useAttendance';
@@ -30,6 +30,7 @@ import { useCommandPalette } from '~/components/search/CommandPaletteProvider';
 import { todayString } from '~/utils/today';
 import type { AttendanceRecord } from '~/types/attendance';
 import type { Scope } from '~/utils/attendance/witness';
+import { isEnter } from '~/utils/keyboard';
 
 const href = (path: string) => join(import.meta.env.BASE_URL, path);
 const EventernoteImportDialog = lazy(() =>
@@ -81,54 +82,19 @@ function HomeStats({ records, scope }: { records: AttendanceRecord[]; scope: Sco
     { records, year: '', seriesId: '', category: '', multiSeries: false, scope },
     [records, scope]
   );
-  if (!stats) return null;
   return (
-    <Grid gap="2" gridTemplateColumns={{ base: 'repeat(2, 1fr)', md: 'repeat(5, 1fr)' }}>
-      {(
+    <StatTiles
+      href={href('/stats')}
+      stats={(
         [
-          ['witnessed', stats.witnessedCount],
-          ['watched', stats.watchedCount],
-          ['songs_witnessed', stats.songsWitnessed],
-          ['venues_visited', stats.venuesVisited],
-          ['total_interested', stats.interestedCount]
+          ['witnessed', stats?.witnessedCount],
+          ['watched', stats?.watchedCount],
+          ['songs_witnessed', stats?.songsWitnessed],
+          ['venues_visited', stats?.venuesVisited],
+          ['total_interested', stats?.interestedCount]
         ] as const
-      ).map(([key, value]) => (
-        <Link
-          key={key}
-          href={href('/stats')}
-          display="block"
-          w="full"
-          _hover={{ textDecoration: 'none' }}
-        >
-          <Stack
-            cursor="pointer"
-            gap="0"
-            alignItems="center"
-            borderColor="accent.a5"
-            borderRadius="l3"
-            borderWidth="1px"
-            w="full"
-            p="4"
-            bgColor="accent.a2"
-            transition="all"
-            _hover={{ borderColor: 'accent.8', transform: 'translateY(-2px)' }}
-          >
-            <Text
-              textStyle="display"
-              color="accent.default"
-              fontSize="3xl"
-              fontWeight="bold"
-              lineHeight="1.2"
-            >
-              {value}
-            </Text>
-            <Text color="fg.muted" fontSize="xs">
-              {t(`stats.${key}`)}
-            </Text>
-          </Stack>
-        </Link>
-      ))}
-    </Grid>
+      ).map(([key, value]) => ({ key, label: t(`stats.${key}`), value: value ?? '-' }))}
+    />
   );
 }
 
@@ -202,7 +168,13 @@ export default function Page() {
           >
             LLerNote
           </Heading>
-          <Text maxW="md" color="fg.muted" fontSize={{ base: 'sm', md: 'md' }}>
+          <Text
+            maxW="lg"
+            color="fg.muted"
+            textWrap="balance"
+            fontSize={{ base: 'sm', md: 'md' }}
+            wordBreak="auto-phrase"
+          >
             {t('home.tagline')}
           </Text>
           <HStack gap="2" w="full" maxW="lg">
@@ -212,7 +184,7 @@ export default function Page() {
               aria-label={t('common.search')}
               placeholder={t('search.placeholder')}
               onChange={(e) => setSearch(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && submitSearch()}
+              onKeyDown={(e) => isEnter(e) && submitSearch()}
               borderRadius="full"
               px="5"
               boxShadow="0 0 24px rgba(228,0,127,0.18)"
@@ -261,9 +233,9 @@ export default function Page() {
           <Stack gap="2">
             <HStack justifyContent="space-between" alignItems="baseline">
               <SectionHeading>{t('home.next_up')}</SectionHeading>
-              <Link href={href('/calendar')}>
-                <Text color="accent.default" fontSize="sm">
-                  {t('home.view_all')} →
+              <Link href={`${href('/calendar')}?tab=upcoming`}>
+                <Text color="accent.text" fontSize="sm">
+                  {t('home.view_all')}
                 </Text>
               </Link>
             </HStack>
@@ -273,16 +245,7 @@ export default function Page() {
               gridTemplateColumns={{ base: '1fr', lg: 'repeat(2, 1fr)' }}
             >
               {nextUp.map((p) => (
-                <Stack key={p.id} gap="1">
-                  {goingIds.has(p.id) && (
-                    <Wrap>
-                      <Badge size="sm" variant="solid" colorPalette="amber">
-                        {t('events.status_going')}
-                      </Badge>
-                    </Wrap>
-                  )}
-                  <EventCard performance={p} onClick={() => openEvent(p.id)} />
-                </Stack>
+                <EventCard key={p.id} performance={p} onClick={() => openEvent(p.id)} />
               ))}
             </Grid>
           </Stack>
@@ -292,9 +255,9 @@ export default function Page() {
           <Stack gap="2">
             <HStack justifyContent="space-between" alignItems="baseline">
               <SectionHeading>{t('home.recent')}</SectionHeading>
-              <Link href={href('/calendar')}>
-                <Text color="accent.default" fontSize="sm">
-                  {t('home.view_all')} →
+              <Link href={`${href('/calendar')}?tab=timeline`}>
+                <Text color="accent.text" fontSize="sm">
+                  {t('home.view_all')}
                 </Text>
               </Link>
             </HStack>

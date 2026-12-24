@@ -1,5 +1,6 @@
 import { Badge } from '~/components/ui/badge';
 import { useSeriesById } from '~/hooks/useData';
+import { onSeriesColor } from '~/utils/series-contrast';
 import { getSeriesShortName } from '~/utils/series-short';
 
 export function SeriesBadge({ seriesId, size = 'sm' }: { seriesId: string; size?: 'sm' | 'md' }) {
@@ -9,7 +10,7 @@ export function SeriesBadge({ seriesId, size = 'sm' }: { seriesId: string; size?
 
   return (
     <Badge
-      style={{ backgroundColor: series.color, color: 'white' }}
+      style={{ backgroundColor: series.color, color: onSeriesColor(series.color) }}
       size={size}
       title={series.name}
     >

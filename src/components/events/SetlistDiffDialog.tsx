@@ -171,9 +171,9 @@ export function SetlistDiffDialog({
                   px="3"
                   bgColor={
                     row.type === 'added'
-                      ? 'green.950/35'
+                      ? 'bg.success'
                       : row.type === 'removed'
-                        ? 'red.950/35'
+                        ? 'bg.error'
                         : 'transparent'
                   }
                 >
@@ -181,9 +181,9 @@ export function SetlistDiffDialog({
                     minW="4"
                     color={
                       row.type === 'added'
-                        ? 'green.300'
+                        ? 'fg.success'
                         : row.type === 'removed'
-                          ? 'red.300'
+                          ? 'fg.error'
                           : 'fg.subtle'
                     }
                     fontFamily="mono"

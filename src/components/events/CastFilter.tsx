@@ -5,11 +5,14 @@ import { Box, HStack, Stack, Wrap } from 'styled-system/jsx';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
 import { Badge } from '~/components/ui/badge';
+import { useColorModeContext } from '~/context/ColorModeContext';
 import { useCharacters } from '~/hooks/useCharacterData';
 import { foldKana } from '~/utils/event-filter';
 import { getPicUrl } from '~/utils/assets';
 import { castName, localizedName } from '~/utils/names';
+import { seriesTextColor } from '~/utils/series-contrast';
 import { getSeriesShortName } from '~/utils/series-short';
+import { isComposing } from '~/utils/keyboard';
 
 export function CastFilter({
   selectedIds,
@@ -19,6 +22,7 @@ export function CastFilter({
   onChange: (ids: string[]) => void;
 }) {
   const { t, i18n } = useTranslation();
+  const { colorMode } = useColorModeContext();
   const characters = useCharacters();
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
@@ -54,10 +58,11 @@ export function CastFilter({
   };
 
   return (
-    <Stack position="relative" flex="1" gap="1" minW="48" maxW="72">
+    <Stack position="relative" flex="1" gap="1" minW="48" maxW={{ base: 'full', md: '72' }}>
       <Input
         size="sm"
         value={query}
+        aria-label={t('events.cast_placeholder')}
         placeholder={t('events.cast_placeholder')}
         role="combobox"
         aria-expanded={open}
@@ -69,7 +74,7 @@ export function CastFilter({
           setHighlighted(0);
         }}
         onKeyDown={(e) => {
-          if (!open) return;
+          if (!open || isComposing(e)) return;
           if (e.key === 'ArrowDown') {
             e.preventDefault();
             setHighlighted((h) => Math.min(h + 1, suggestions.length - 1));
@@ -117,7 +122,7 @@ export function CastFilter({
               {c.seriesId !== suggestions[i - 1]?.seriesId && (
                 <Text
                   role="presentation"
-                  style={{ color: c.seriesColor }}
+                  style={{ color: seriesTextColor(c.seriesColor, colorMode) }}
                   borderColor="border.subtle"
                   borderTopWidth={i > 0 ? '1px' : undefined}
                   py="1"

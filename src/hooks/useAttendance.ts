@@ -6,7 +6,6 @@ import {
   myPickSlotsStore,
   myPickStore,
   overwriteMyPickSlot,
-  removeAttendance,
   renameMyPickSlot,
   saveMyPickSlot,
   setActiveMyPickSlot,
@@ -35,8 +34,7 @@ export const useAttendance = () => {
       return record && !record.deleted ? record : undefined;
     },
     setAttendance,
-    updateAttendance,
-    removeAttendance
+    updateAttendance
   };
 };
 

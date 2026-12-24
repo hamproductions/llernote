@@ -83,6 +83,8 @@
     "pershow_sub_flow": "各公演を進行順（下から上）で表示 — 本編・MC・VTR・アンコール。バーをクリックで公演を開く。",
     "lives_count": "{{count}}公演",
     "songs_count": "{{count}}曲",
+    "per_live": "1ライブあたり{{value}}曲",
+    "per_show": "1公演あたり{{value}}",
     "avg_of_shows": "{{count}}公演の平均",
     "include_spinoff": "スピンオフ公演を含む",
     "cat_filter_label": "ライブ種別",
@@ -136,11 +138,20 @@
     "today": "今日",
     "previous": "前へ",
     "next": "次へ",
-    "open_menu": "メニューを開く",
+    "pagination": "ページ切り替え",
+    "page_of": "{{page}} / {{total}}ページ",
     "card_view": "カード表示",
     "table_view": "テーブル表示",
     "no_results": "該当なし",
-    "back": "戻る"
+    "back": "戻る",
+    "undo": "元に戻す",
+    "clear_filters": "条件をクリア",
+    "skip_to_content": "本文へスキップ",
+    "main_navigation": "メインメニュー",
+    "use_light_mode": "ライトモードに切り替え",
+    "use_dark_mode": "ダークモードに切り替え",
+    "expand": "開く",
+    "collapse": "閉じる"
   },
   "events": {
     "title": "イベント",
@@ -222,16 +233,21 @@
     "days_until": "あと{{ count }}日",
     "days_ago": "{{ count }}日前",
     "song_days_since_witness_one": "前回鑑賞から{{count}}日",
-    "song_days_since_witness_other": "前回鑑賞から{{count}}日"
+    "song_days_since_witness_other": "前回鑑賞から{{count}}日",
+    "unmarked": "登録を解除しました"
   },
   "calendar": {
     "title": "カレンダー",
     "prev_month": "前の月",
-    "next_month": "次の月"
+    "next_month": "次の月",
+    "month": "月",
+    "month_view": "月表示",
+    "no_events": "この期間のイベントはありません",
+    "no_series_match": "選んだシリーズのイベントはありません"
   },
   "timeline": {
     "title": "タイムライン",
-    "empty": "参加したイベントがありません。イベントを参加したにしましょう！"
+    "empty": "まだ参加記録がありません。イベントの「参戦を記録」を押すとここに並びます。"
   },
   "upcoming": {
     "title": "今後のイベント",
@@ -257,14 +273,15 @@
     "by_series": "シリーズ別",
     "by_venue": "会場トップ",
     "by_type": "イベント種別",
-    "empty": "データがありません。イベントを参加したにすると統計が表示されます！",
+    "empty": "まだ参加記録がありません。イベントの「参戦を記録」を押すと統計が表示されます。",
     "share_title": "私のラブライブ！統計",
     "generated_by": "LLerNoteで作成",
     "heatmap": "活動ヒートマップ",
     "events_by_month": "月別イベント",
     "attendance": "参加率",
     "events_total": "イベント",
-    "by_city": "都道府県・地域トップ"
+    "by_city": "都道府県・地域トップ",
+    "no_match": "条件に合う参加記録がありません"
   },
   "mypick": {
     "title": "MyPick",
@@ -320,7 +337,6 @@
     "column_slot_sub": "ピック列",
     "column_year_sub": "年別の列",
     "already_added": "追加済み",
-    "database_ready": "{{ count }}件の候補を読み込み済み",
     "pick_columns": "ピック列",
     "year_columns": "年別の列",
     "column_year_optional": "年",
@@ -414,6 +430,7 @@
   },
   "songs": {
     "title": "楽曲",
+    "artwork": "ジャケット",
     "subtitle": "ライブで聴いたすべての楽曲",
     "search_placeholder": "楽曲を検索...",
     "heard_filter": "聴取状況",
@@ -444,12 +461,16 @@
     "last_performed_on_other": "{{ date }}・{{ count }}日前",
     "release": "リリース",
     "sort_by": "並び替え",
-    "sort_direction": "並び順",
     "song_history": "楽曲履歴",
     "debut_performance": "初披露",
     "first_witness_performance": "初めて見た公演",
     "latest_performance": "最新披露",
-    "last_witness_performance": "最後に見た公演"
+    "last_witness_performance": "最後に見た公演",
+    "sort_heard": "現地回数",
+    "sort_release": "リリース日",
+    "sort_name": "曲名",
+    "sort_ascending": "昇順",
+    "sort_descending": "降順"
   },
   "share": {
     "share": "シェア",
@@ -514,8 +535,7 @@
   "venues": {
     "title": "会場",
     "results_count": "{{ count }}件の会場",
-    "search_placeholder": "会場・住所・都道府県・地域を検索...",
-    "total": "登録会場",
+    "search_placeholder": "会場・地域を検索...",
     "visited": "訪問済み",
     "with_location": "位置情報あり",
     "cities": "都道府県・地域",
@@ -539,17 +559,17 @@
     "col_venue": "会場",
     "col_region": "都道府県・地域",
     "col_performances": "公演数",
-    "col_attended": "参加"
+    "col_attended": "参加",
+    "website": "ウェブサイト",
+    "progress": "{{ visited }} / {{ total }}会場 訪問済み（{{ percent }}%）",
+    "no_results": "会場が見つかりません"
   },
   "costumes": {
     "title": "衣装",
     "results_count": "{{ count }}件の衣装",
     "search_placeholder": "衣装・楽曲を検索...",
-    "total": "衣装数",
-    "seen": "観賞数",
     "witnessed": "観賞した",
     "unwitnessed": "未観賞",
-    "coverage": "観賞率",
     "witness_filter": "観賞状況",
     "sort": "並び替え",
     "sort_lives": "登場ライブ数順",
@@ -583,7 +603,9 @@
     "stat_venues": "会場",
     "songs_worn_for": "着用楽曲 {{ count }}曲",
     "worn_in_lives": "登場ライブ {{ count }}件",
-    "worn_count": "{{count}}公演"
+    "worn_count": "{{count}}公演",
+    "progress": "{{ seen }} / {{ total }}着 観賞済み（{{ percent }}%）",
+    "no_results": "衣装が見つかりません"
   },
   "eventernote": {
     "title": "イベンターノートインポート",

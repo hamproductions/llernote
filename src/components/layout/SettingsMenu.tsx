@@ -16,6 +16,7 @@ export function SettingsMenu() {
     <>
       <IconButton
         aria-label={t('settings.title')}
+        title={t('settings.title')}
         variant="ghost"
         size="sm"
         onClick={() => {

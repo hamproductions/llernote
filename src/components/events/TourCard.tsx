@@ -9,23 +9,14 @@ import { CategoryBadge } from './CategoryBadge';
 import { AttendanceButtons } from './AttendanceButtons';
 import { EventThumb } from './EventThumb';
 import { VenueText } from './VenueText';
+import { CardButton } from '~/components/layout/CardButton';
 import { useAttendance } from '~/hooks/useAttendance';
 import { isFutureEvent } from '~/utils/event-filter';
 import { isWatched, isWitnessed } from '~/utils/attendance/witness';
 import { eventernoteSearchUrl } from '~/utils/share';
-import { clickable } from '~/utils/clickable';
-import { fullPerformanceLabel } from '~/utils/performance-label';
+import { legLabel } from '~/utils/performance-label';
 import type { TourGroup } from '~/utils/tour';
 import type { Performance } from '~/types';
-
-export const legLabel = (performance: Performance) => {
-  const [, month, day] = performance.date.split('-');
-  const dateLike = `${Number(month)}/${Number(day)}`;
-  const [concertName, performanceName] = [performance.concertName, performance.performanceName].map(
-    (part) => (part === dateLike ? undefined : part)
-  );
-  return fullPerformanceLabel(concertName, performanceName);
-};
 
 function LegRow({
   performance,
@@ -59,14 +50,14 @@ function LegRow({
       pl="2.5"
       _hover={{ bgColor: 'bg.subtle' }}
     >
-      <Stack
-        {...clickable(() => onSelect(performance))}
-        cursor="pointer"
-        flex="1"
-        gap="0.5"
-        minW="0"
-      >
-        <HStack gap="1.5" alignItems="flex-start">
+      <Stack position="relative" flex="1" gap="0.5" minW="0">
+        <CardButton
+          type="button"
+          onClick={() => onSelect(performance)}
+          display="flex"
+          gap="1.5"
+          alignItems="flex-start"
+        >
           <Text
             flexShrink={0}
             color="fg.muted"
@@ -88,7 +79,7 @@ function LegRow({
               </Text>
             )}
           </Stack>
-        </HStack>
+        </CardButton>
         <Text color="fg.muted" fontSize="xs" lineClamp={1}>
           <VenueText performance={performance} compact />
         </Text>
@@ -116,7 +107,7 @@ function LegRow({
   );
 }
 
-function CardHeader({ tour }: { tour: TourGroup }) {
+function CardHeader({ tour, onSelect }: { tour: TourGroup; onSelect: () => void }) {
   const { t } = useTranslation();
   const first = tour.legs[0]!;
   const dateRange =
@@ -135,20 +126,19 @@ function CardHeader({ tour }: { tour: TourGroup }) {
             title={t('share.eventernote')}
             variant="ghost"
             size="xs"
+            zIndex="1"
+            position="relative"
             color="fg.muted"
           >
-            <a
-              href={eventernoteSearchUrl(first)}
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-            >
+            <a href={eventernoteSearchUrl(first)} target="_blank" rel="noreferrer">
               <FaArrowUpRightFromSquare />
             </a>
           </IconButton>
         </HStack>
         <Text fontSize="sm" fontWeight="semibold" lineHeight="tight">
-          {tour.tourName}
+          <CardButton type="button" onClick={onSelect}>
+            {tour.tourName}
+          </CardButton>
         </Text>
         <Wrap gap="1">
           {tour.seriesIds.map((id) => (
@@ -179,8 +169,7 @@ export function TourCard({
     const watched = isWatched(record, first);
     return (
       <Card.Root
-        {...clickable(() => onSelect(first))}
-        cursor="pointer"
+        position="relative"
         borderLeftWidth="3px"
         borderLeftColor={
           witnessed
@@ -195,13 +184,13 @@ export function TourCard({
         _hover={{ borderColor: 'accent.8' }}
       >
         <Card.Body gap="2" p="3">
-          <CardHeader tour={tour} />
+          <CardHeader tour={tour} onSelect={() => onSelect(first)} />
           <HStack gap="2" justifyContent="space-between">
             <Text color="fg.muted" fontSize="xs" lineClamp={1}>
               <VenueText performance={first} compact />
               {first.startTime ? `・${first.startTime}〜` : ''}
             </Text>
-            <HStack onClick={(e) => e.stopPropagation()} gap="1" flexShrink={0}>
+            <HStack zIndex="1" position="relative" gap="1" flexShrink={0}>
               <AttendanceButtons
                 performanceId={first.id}
                 category={first.category}
@@ -217,8 +206,8 @@ export function TourCard({
   return (
     <Card.Root>
       <Card.Body gap="2" p="3">
-        <Box {...clickable(() => onSelect(first))} cursor="pointer">
-          <CardHeader tour={tour} />
+        <Box position="relative">
+          <CardHeader tour={tour} onSelect={() => onSelect(first)} />
         </Box>
         <Stack gap="1">
           {tour.legs.map((leg) => (

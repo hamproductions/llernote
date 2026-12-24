@@ -25,9 +25,9 @@ export function NavDrawer({
         <Drawer.Content>
           <Drawer.Header>
             <HStack justifyContent="space-between" alignItems="center" w="full">
-              <Drawer.Title>{t('common.menu', { defaultValue: 'Menu' })}</Drawer.Title>
+              <Drawer.Title>{t('common.menu')}</Drawer.Title>
               <Drawer.CloseTrigger asChild>
-                <IconButton variant="ghost" size="sm">
+                <IconButton aria-label={t('common.close')} variant="ghost" size="sm">
                   <BiX size={24} />
                 </IconButton>
               </Drawer.CloseTrigger>

@@ -21,6 +21,12 @@ const config = defineConfig({
     })
   ],
 
+  globalCss: {
+    extend: {
+      html: { colorPalette: 'accent' }
+    }
+  },
+
   // Where to look for your css declarations
   include: ['./src/**/*.{js,jsx,ts,tsx,astro}'],
 

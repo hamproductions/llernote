@@ -34,6 +34,7 @@ import {
 } from '~/utils/eventernote';
 import { eventernoteSearchUrl } from '~/utils/share';
 import type { Performance } from '~/types';
+import { isEnter } from '~/utils/keyboard';
 
 type MatchKind = 'matched' | 'ambiguous' | 'unmatched';
 type KindFilter = '' | MatchKind;
@@ -178,7 +179,7 @@ export function EventernoteImportDialog({ open, onClose }: { open: boolean; onCl
                   placeholder={t('eventernote.user_id_placeholder')}
                   onChange={(event) => setUserId(event.target.value)}
                   onKeyDown={(event) => {
-                    if (event.key === 'Enter') void load();
+                    if (isEnter(event)) void load();
                   }}
                 />
               </Box>

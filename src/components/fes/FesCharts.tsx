@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Box } from 'styled-system/jsx';
-import { TYPE_COLOR, f1, f2, fesColor, fesSeriesName } from './fes-style';
+import { GAIN, LOSS, TYPE_COLOR, f1, f2, fesColor, fesSeriesName } from './fes-style';
 import { SONG_TYPES, type FesDerived, type FesDiff, type FesSong } from '~/utils/fes-report';
 
 const SVG = { width: '100%', height: 'auto', display: 'block', overflow: 'visible' } as const;
@@ -21,7 +21,12 @@ export function SongTimeStack({ d, click }: { d: FesDerived; click: Click }) {
   const max = Math.max(1, ...d.songTime.map((r) => r.weight));
   const bw = W - lw - 70;
   return (
-    <svg viewBox={`0 0 ${W} ${d.songTime.length * rowH + 4}`} style={SVG} role="img">
+    <svg
+      viewBox={`0 0 ${W} ${d.songTime.length * rowH + 4}`}
+      style={SVG}
+      role="img"
+      aria-label={t('fes.h_stack')}
+    >
       {d.songTime.map((r, i) => {
         let x = lw;
         return (
@@ -90,12 +95,13 @@ export function TypeLegend() {
 }
 
 export function FlowStrip({ songs, click }: { songs: FesSong[]; click: Click }) {
+  const { t } = useTranslation();
   const H = 84;
   const W = 900;
   const gap = songs.length > 60 ? 1 : 2;
   const bw = (W - gap * (songs.length - 1)) / Math.max(songs.length, 1);
   return (
-    <svg viewBox={`0 0 ${W} ${H + 14}`} style={SVG} role="img">
+    <svg viewBox={`0 0 ${W} ${H + 14}`} style={SVG} role="img" aria-label={t('fes.h_flow')}>
       {songs.map((s, i) => {
         const h =
           s.weight === 1 ? H : s.weight >= 0.75 ? H * 0.8 : s.weight >= 0.5 ? H * 0.55 : H * 0.35;
@@ -139,7 +145,7 @@ export function FranchiseDots({ d, click }: { d: FesDerived; click: Click }) {
   const X = (v: number) => lw + (v / mx) * (W - lw - 60);
   const H = rows.length * 34 + 22;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={SVG} role="img">
+    <svg viewBox={`0 0 ${W} ${H}`} style={SVG} role="img" aria-label={t('fes.h_dots')}>
       {Array.from({ length: mx / 2 + 1 }, (_, i) => i * 2).map((v) => (
         <g key={v}>
           <line x1={X(v)} x2={X(v)} y1={0} y2={H - 18} stroke="currentColor" opacity={0.12} />
@@ -190,7 +196,12 @@ export function CollabBars({ d, click }: { d: FesDerived; click: Click }) {
   const lw = 130;
   const bw = W - lw - 70;
   return (
-    <svg viewBox={`0 0 ${W} ${rows.length * 28 + 4}`} style={SVG} role="img">
+    <svg
+      viewBox={`0 0 ${W} ${rows.length * 28 + 4}`}
+      style={SVG}
+      role="img"
+      aria-label={t('fes.h_collab')}
+    >
       {rows.map((r, i) => (
         <g key={r.series} style={{ cursor: 'pointer' }} onClick={() => click.onSeries(r.series)}>
           <title>{`${fesSeriesName(r.series, t('fes.others'))}: ${Math.round(r.collabShare * 100)}%`}</title>
@@ -236,13 +247,19 @@ export function PerformerBars({
   nameOf: (id: string) => string;
   click: Click;
 }) {
+  const { t } = useTranslation();
   const rows = d.performers.slice(0, limit);
   const W = 900;
   const lw = 160;
   const bw = W - lw - 70;
   const max = Math.max(1, ...d.performers.map((p) => p.weight));
   return (
-    <svg viewBox={`0 0 ${W} ${rows.length * 26 + 4}`} style={SVG} role="img">
+    <svg
+      viewBox={`0 0 ${W} ${rows.length * 26 + 4}`}
+      style={SVG}
+      role="img"
+      aria-label={t('fes.h_performers')}
+    >
       {rows.map((p, i) => {
         const w = Math.max(2, (p.weight / max) * bw);
         const cw = (p.collab / max) * bw;
@@ -285,13 +302,13 @@ export function ShiftChart({ a, b }: { a: FesDerived; b: FesDerived }) {
   const X = (v: number) => lw + (v / mx) * (W - lw - 110);
   const H = series.length * 32 + 24;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={SVG} role="img">
+    <svg viewBox={`0 0 ${W} ${H}`} style={SVG} role="img" aria-label={t('fes.h_shift')}>
       {series.map((s, i) => {
         const y = i * 32 + 14;
         const v1 = at(a, s);
         const v2 = at(b, s);
         const up = v2 > v1;
-        const col = v2 === v1 ? 'currentColor' : up ? '#16a34a' : '#dc2626';
+        const col = v2 === v1 ? 'currentColor' : up ? GAIN : LOSS;
         return (
           <g key={s}>
             <title>{`${fesSeriesName(s, t('fes.others'))}: ${f2(v1)} → ${f2(v2)}`}</title>
@@ -338,6 +355,7 @@ export function BumpChart({
   focus?: string;
   onOpen: (songId: string) => void;
 }) {
+  const { t } = useTranslation();
   const RH = 17;
   const top = 22;
   const repeatedIds = new Set(diff.repeated.map((r) => r.from.songId));
@@ -358,7 +376,12 @@ export function BumpChart({
   const dim = (s: FesSong) => (focus ? s.billed !== focus : false);
   const label = (s: FesSong) => `${s.no}. ${s.name}`.slice(0, 34);
   return (
-    <svg viewBox={`0 0 ${W} ${top + n * RH + 10}`} style={SVG} role="img">
+    <svg
+      viewBox={`0 0 ${W} ${top + n * RH + 10}`}
+      style={SVG}
+      role="img"
+      aria-label={t('fes.h_bump')}
+    >
       <text x={xl - 8} y={12} textAnchor="end" fill="currentColor" fontSize={12} fontWeight={600}>
         {from[0] ? `Day ${from[0].day + 1}` : ''}
       </text>
@@ -390,12 +413,12 @@ export function BumpChart({
             onClick={() => onOpen(s.songId)}
           >
             <title>{s.name}</title>
-            <circle cx={xl} cy={y} r={3.6} fill={gone ? '#dc2626' : fesColor(s.billed)} />
+            <circle cx={xl} cy={y} r={3.6} fill={gone ? LOSS : fesColor(s.billed)} />
             <text
               x={xl - 12}
               y={y + 4}
               textAnchor="end"
-              fill={gone ? '#dc2626' : 'currentColor'}
+              fill={gone ? LOSS : 'currentColor'}
               fontSize={12}
               fontWeight={gone ? 600 : 400}
             >
@@ -415,11 +438,11 @@ export function BumpChart({
             onClick={() => onOpen(s.songId)}
           >
             <title>{s.name}</title>
-            <circle cx={xr} cy={y} r={3.6} fill={fresh ? '#16a34a' : fesColor(s.billed)} />
+            <circle cx={xr} cy={y} r={3.6} fill={fresh ? GAIN : fesColor(s.billed)} />
             <text
               x={xr + 12}
               y={y + 4}
-              fill={fresh ? '#16a34a' : 'currentColor'}
+              fill={fresh ? GAIN : 'currentColor'}
               fontSize={12}
               fontWeight={fresh ? 600 : 400}
             >

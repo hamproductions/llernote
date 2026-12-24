@@ -470,12 +470,7 @@ export function Page() {
       >
         {withMini && miniGrid}
         <Stack flex="1" gap="1" minW="0">
-          <Text
-            style={{ color: 'var(--bingo-accent)' }}
-            fontSize="2xs"
-            fontWeight="bold"
-            letterSpacing="0.14em"
-          >
+          <Text color="fg.muted" fontSize="2xs" fontWeight="bold" letterSpacing="0.14em">
             {t('bingo.pick_slot', { number: active + 1 })}
           </Text>
           <Text fontSize="sm" fontWeight="semibold" lineClamp="2">
@@ -787,7 +782,7 @@ export function Page() {
   ];
 
   return (
-    <Stack as="main" style={themeStyle} gap="4" py={{ base: '4', md: '6' }}>
+    <Stack style={themeStyle} gap="4" py={{ base: '4', md: '6' }}>
       <Text
         as="h1"
         color="fg.default"

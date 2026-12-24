@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaArrowDown, FaArrowUp, FaArrowUpRightFromSquare, FaListUl } from 'react-icons/fa6';
+import { css, cx } from 'styled-system/css';
 import { Box, HStack } from 'styled-system/jsx';
 import { Table } from '~/components/ui/table';
 import { IconButton } from '~/components/ui/icon-button';
@@ -8,22 +9,24 @@ import { Text } from '~/components/ui/text';
 import { SeriesBadge } from './SeriesBadge';
 import { AttendanceButtons } from './AttendanceButtons';
 import { VenueText } from './VenueText';
-import { legLabel } from './TourCard';
 import { daysFromToday, isFutureEvent } from '~/utils/event-filter';
 import { eventernoteSearchUrl } from '~/utils/share';
-import { clickable } from '~/utils/clickable';
+import { clickable, focusRing } from '~/utils/clickable';
+import { legLabel } from '~/utils/performance-label';
 import type { Performance } from '~/types';
 
 export function EventTable({
   performances,
   page,
   pageSize,
-  onSelect
+  onSelect,
+  onSort
 }: {
   performances: Performance[];
   page: number;
   pageSize: number;
   onSelect: (p: Performance) => void;
+  onSort?: () => void;
 }) {
   const { t } = useTranslation();
   const [asc, setAsc] = useState(false);
@@ -37,11 +40,14 @@ export function EventTable({
       <Table.Root size="sm">
         <Table.Head zIndex="1" position="sticky" top="0" bgColor="bg.default">
           <Table.Row>
-            <Table.Header w="28">
+            <Table.Header aria-sort={asc ? 'ascending' : 'descending'} w="28">
               <HStack
-                onClick={() => setAsc((v) => !v)}
-                aria-sort={asc ? 'ascending' : 'descending'}
+                {...clickable(() => {
+                  setAsc((v) => !v);
+                  onSort?.();
+                })}
                 cursor="pointer"
+                display="inline-flex"
                 gap="1"
               >
                 {t('events.date')}
@@ -63,7 +69,7 @@ export function EventTable({
           {rows.map((p, i) => (
             <Table.Row
               key={p.id}
-              {...clickable(() => onSelect(p))}
+              onClick={() => onSelect(p)}
               cursor="pointer"
               bgColor={i % 2 === 1 ? 'bg.subtle' : undefined}
               _hover={{ bgColor: 'accent.a2' }}
@@ -82,7 +88,16 @@ export function EventTable({
               </Table.Cell>
               <Table.Cell maxW="md">
                 <Text fontSize="sm" fontWeight="medium">
-                  {p.tourName}
+                  <button
+                    type="button"
+                    className={cx(focusRing, css({ cursor: 'pointer', textAlign: 'left' }))}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelect(p);
+                    }}
+                  >
+                    {p.tourName}
+                  </button>
                 </Text>
               </Table.Cell>
               <Table.Cell hideBelow="lg">

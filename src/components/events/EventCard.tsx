@@ -8,10 +8,11 @@ import { SeriesBadge } from './SeriesBadge';
 import { AttendanceButtons } from './AttendanceButtons';
 import { EventThumb } from './EventThumb';
 import { VenueText } from './VenueText';
+import { CardButton } from '~/components/layout/CardButton';
 import { useAttendance } from '~/hooks/useAttendance';
 import { daysFromToday, isFutureEvent } from '~/utils/today';
 import { isWatched, isWitnessed } from '~/utils/attendance/witness';
-import { clickable } from '~/utils/clickable';
+import { legLabel } from '~/utils/performance-label';
 import type { Performance } from '~/types';
 
 export function EventCard({
@@ -27,6 +28,7 @@ export function EventCard({
   const witnessed = isWitnessed(record, performance);
   const watched = isWatched(record, performance);
   const future = isFutureEvent(performance);
+  const label = legLabel(performance);
   const days = daysFromToday(performance.date);
   const relativeDate =
     days === 0
@@ -37,8 +39,7 @@ export function EventCard({
 
   return (
     <Card.Root
-      {...(onClick ? clickable(onClick) : {})}
-      cursor={onClick ? 'pointer' : undefined}
+      position="relative"
       borderLeftWidth="4px"
       borderLeftColor={
         witnessed
@@ -68,6 +69,7 @@ export function EventCard({
               <HStack gap="2" flexWrap="wrap">
                 <Text color="fg.muted" fontSize="sm" fontVariantNumeric="tabular-nums">
                   {performance.date}
+                  {performance.startTime ? ` ${performance.startTime}〜` : ''}
                 </Text>
                 <Text color="fg.subtle" fontSize="xs">
                   {relativeDate}
@@ -81,7 +83,20 @@ export function EventCard({
                   </Badge>
                 )}
               </HStack>
-              <Text fontWeight="semibold">{performance.tourName}</Text>
+              <Text fontWeight="semibold">
+                {onClick ? (
+                  <CardButton type="button" onClick={onClick}>
+                    {performance.tourName}
+                  </CardButton>
+                ) : (
+                  performance.tourName
+                )}
+              </Text>
+              {label && (
+                <Text fontSize="sm" fontWeight="medium">
+                  {label}
+                </Text>
+              )}
               <Text color="fg.muted" fontSize="sm" lineClamp={1}>
                 <VenueText performance={performance} compact />
               </Text>
@@ -100,7 +115,7 @@ export function EventCard({
             </Stack>
             <EventThumb performance={performance} />
           </HStack>
-          <Wrap gap="2" mt="auto">
+          <Wrap zIndex="1" position="relative" gap="2" alignSelf="flex-start" mt="auto">
             <AttendanceButtons
               performanceId={performance.id}
               category={performance.category}

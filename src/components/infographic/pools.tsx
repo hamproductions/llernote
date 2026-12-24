@@ -1,6 +1,7 @@
 import { Box, HStack, Stack, Wrap } from 'styled-system/jsx';
 import { Text } from '~/components/ui/text';
-import { TYPE, useInfo } from './shared';
+import { clickable } from '~/utils/clickable';
+import { TYPE, useInfo, useTextColor } from './shared';
 
 export function SongChip({ s }: { s: any }) {
   const { songName, openSong } = useInfo();
@@ -26,10 +27,11 @@ export function SongChip({ s }: { s: any }) {
 
 export function Cat({ label, col, arr }: { label: string; col: string; arr: any[] }) {
   const { songName, lang } = useInfo();
+  const textColor = useTextColor();
   return (
     <Stack gap="1.5">
       <Text
-        style={{ color: col }}
+        style={{ color: textColor(col) }}
         fontSize="2xs"
         fontWeight="semibold"
         letterSpacing="wide"
@@ -56,8 +58,7 @@ export function PoolRow({ r }: { r: any }) {
   const { t, songName, openSong } = useInfo();
   return (
     <HStack
-      onClick={r.id ? () => openSong(r.id) : undefined}
-      cursor={r.id ? 'pointer' : 'default'}
+      {...(r.id && clickable(() => openSong(r.id)))}
       gap="2"
       borderRadius="sm"
       py="0.5"

@@ -3,6 +3,7 @@ import { HStack, Stack } from 'styled-system/jsx';
 import { FaLocationDot } from 'react-icons/fa6';
 import { Link } from '~/components/ui/link';
 import { Text } from '~/components/ui/text';
+import { useDetail } from '~/components/detail/DetailStack';
 import { useVenueById } from '~/hooks/useData';
 import { displayVenueLocation } from '~/utils/venues';
 import type { Performance } from '~/types';
@@ -17,14 +18,23 @@ export function VenueText({
   compact?: boolean;
 }) {
   const venueById = useVenueById();
-  const venue = performance.venueId ? venueById.get(performance.venueId) : undefined;
+  const { openVenue } = useDetail();
+  const { venueId } = performance;
+  const venue = venueId ? venueById.get(venueId) : undefined;
   const location = displayVenueLocation(venue);
   if (!performance.venue) return null;
 
-  const name = performance.venueId ? (
+  const name = venueId ? (
     <Link
-      href={href(`/venues?venue=${encodeURIComponent(performance.venueId)}`)}
-      onClick={(event) => event.stopPropagation()}
+      href={href(`/venues?venue=${encodeURIComponent(venueId)}`)}
+      onClick={(event) => {
+        event.stopPropagation();
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        openVenue(venueId);
+      }}
+      zIndex="1"
+      position="relative"
     >
       {performance.venue}
     </Link>

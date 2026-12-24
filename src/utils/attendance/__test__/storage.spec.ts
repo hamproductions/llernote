@@ -9,6 +9,7 @@ import {
   overwriteMyPickSlot,
   removeAttendance,
   renameMyPickSlot,
+  restoreAttendance,
   saveMyPickSlot,
   setActiveMyPickSlot,
   setAttendance,
@@ -41,6 +42,29 @@ describe('attendance storage', () => {
     removeAttendance('1');
     expect(getActiveRecords(attendanceStore.get())).toHaveLength(0);
     expect(attendanceStore.get()['1']?.deleted).toBe(true);
+  });
+
+  it('restores the memo, rating and watch type of a removed record', () => {
+    setAttendance('1', 'attended', { watchType: 'stream', rating: 5, memo: 'seat A1' });
+    const removed = removeAttendance('1');
+    restoreAttendance(removed!);
+    expect(getActiveRecords(attendanceStore.get())).toMatchObject([
+      { performanceId: '1', status: 'attended', watchType: 'stream', rating: 5, memo: 'seat A1' }
+    ]);
+  });
+
+  it('keeps input made after re-marking when an older removal is undone', () => {
+    setAttendance('1', 'attended', { watchType: 'stream', rating: 5, memo: 'old memo' });
+    const removed = removeAttendance('1');
+    setAttendance('1', 'attended');
+    updateAttendance('1', { memo: 'new memo' });
+    restoreAttendance(removed!);
+    expect(attendanceStore.get()['1']).toMatchObject({
+      deleted: false,
+      watchType: 'stream',
+      rating: 5,
+      memo: 'new memo'
+    });
   });
 
   it('re-marking after removal resets createdAt', () => {
