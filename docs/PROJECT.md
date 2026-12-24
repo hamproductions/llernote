@@ -47,7 +47,7 @@ Built 2026-06-11→12 in ~20 commits. Origin mandate: *"yank everything from ../
 - **Bun** (scripts, install), **Vite 7 + Vike** (SSR prerender, file-based routes in `src/pages/*/+Page.tsx`), **React 19** + React Compiler babel plugin
 - **Panda CSS** (`panda.config.ts`; `hash: { className: true, cssVar: false }` — cssVar hashing was ON originally and **silently broke every Park UI focus ring and any raw `var(--colors-*)`**; it is now OFF, keep it off)
 - **Park UI** components generated into `src/components/ui/` (do not hand-edit; `bun codegen:components`)
-- **i18next** ja/en — init is `lng: 'ja'` with NO language detector (detector caused SSR hydration mismatches); saved language (`i18nextLng` in localStorage) is applied in a `+Wrapper.tsx` effect post-mount, and persisted via `languageChanged` listener
+- **i18next** ja/en — NO language detector (it caused SSR hydration mismatches). `src/i18n/index.ts` picks the language when it loads: `i18nextLng` from localStorage, else the browser language. HTML is always prerendered in Japanese, so each English page load logs React hydration error #418 once. That is accepted: switching after mount raced on hard loads and left the header and nav untranslated. `+Wrapper.tsx` persists later changes via the `languageChanged` listener
 - **modern-screenshot** (`domToBlob`) for PNG share images, **lz-string** for share URLs, **file-saver** (must stay in `vite.config.ts` `cjsInterop.dependencies` — removing it breaks SSR with "Named export 'saveAs' not found")
 - Fonts: `Zen Maru Gothic` (display, weight 900, via Google Fonts link in `+Head.tsx`) exposed as `textStyle="display"`; Outfit secondary
 - Service worker `public/sw.js` (cache `llernote-v2`): cache-first for `/assets/`, network-first with cache fallback for the rest, navigation fallback to `/`; registered in PROD only from `+Wrapper.tsx`. PWA manifest `public/manifest.webmanifest`
@@ -60,7 +60,7 @@ bun dev                 # dev server (project convention: port 5199 during this 
 bun run build           # tsc + vite build (client + server)
 bun run type-check      # tsc
 bun lint / bun lint:fix # oxlint + eslint (prettier rules; @pandacss/no-dynamic-styling is OFF by design — series colors are data-driven)
-bunx vitest run         # 25 unit tests
+bunx vitest run --maxWorkers=2   # full suite; faster: --shard=1/3, 2/3 and 3/3 side by side, each with --maxWorkers=1
 bunx panda codegen      # REQUIRED after adding new style props/tokens
 bun scripts/build-event-extra.ts   # regenerate data/event-extra.json from ../the-sorter raw data
 ```
@@ -135,10 +135,10 @@ Full spec lives in this doc §7 + chat handoff. Summary: configurable grid (seri
 - `clickable()` util (`src/utils/clickable.ts`): role=button + tabIndex + Enter/Space + focus ring; it ignores keys pressed on nested buttons and links — applied to every clickable card/row/cell. The keyboard-unreachable-dialog issue was the one critical finding of the 20-agent review.
 - EN localization: `localizedName(lang, name, englishName)` across songs/casts/artists/setlists; locale files `src/i18n/locales/{en,ja}.json` (key parity maintained); plurals via i18next `_one/_other`; tourType EN map in CategoryBadge.
 - Light mode fully supported; series-color contrast auto-adjusted per theme (`src/utils/series-contrast.ts`: darken-for-light / brighten-for-dark with luminance floors). Text on a series colour uses `onSeriesColor()`, which picks white or dark ink so every series clears 4.5:1.
-- Smallest text token is `2xs` = 11 px (`src/theme/index.ts`). There is no `3xs`; an unknown token silently falls back to the inherited size. Colours behave the same way: there are no `green.*` or `orange.*` palettes, so they render as nothing. Use `fg.success` / `fg.error` and `bg.success` / `bg.error` for gains, losses and diffs.
+- Smallest text token is `2xs` = 11 px (`src/theme/index.ts`). There is no `3xs`; an unknown token silently falls back to the inherited size. Colours behave the same way: there are no `green.*` or `orange.*` palettes, so they render as nothing. Use `fg.success` / `fg.error` and `bg.success` / `bg.error` for gains, losses and diffs. To override a colour the Park UI preset already defines, set both `_light` and `_dark`: a `base` value loses to the preset's `_light`.
 - Enter in a text field goes through `isEnter()` (`src/utils/keyboard.ts`), which ignores the Enter that confirms Japanese input. Type-ahead lists (cast filter, search palette, game guesses) are ARIA comboboxes.
 - Venue links open the venue in the detail stack, so list filters survive. `/calendar?tab=upcoming|timeline` links straight to a tab.
-- 404 localized; error boundary with copy/reload/clear actions.
+- The 404 and error pages are localized and always offer a next step: a home button on 404, an explanation and a reload button on errors. The error boundary has copy, reload and clear actions.
 
 ## 7. MyPick functional spec (owner-approved wording)
 
@@ -159,7 +159,7 @@ Rows: series (8) or group/unit/solo (232), no duplicates, min 1. Columns: pick c
 **Accepted/parked:**
 - `Song.seriesIds` is number[] vs string everywhere else (per-call-site String(); normalize someday).
 - ~2MB catalog JSON in one eager chunk (fine for offline-first; route-split someday).
-- Server first paint is always ja (deterministic by design); language applies post-mount.
+- Prerendered HTML is always ja (deterministic by design), so English pages log React error #418 once per load (see §2).
 - Two upstream data oddities reported by review agents (南條愛乃 listed at New Year LoveLive! 2013 via cast-derivation; venue shown under renamed 2025 name for old events) — LLFans data, not ours.
 - the-sorter goodies inventoried but not ported: multi save-slots, CSV import with wanakana fuzzy matching, CharacterInfoDialog (birthdays/units), deploy.yml + data-update automation, release-it. See git history "Mine the-sorter" agent output.
 
@@ -167,7 +167,7 @@ Rows: series (8) or group/unit/solo (232), no duplicates, min 1. Columns: pick c
 
 ~40 rounds of feedback across one marathon session. Major arcs: scaffold→features→“everything is dogshit” design rounds (masonry, real legs, categories, configurable MyPick, home dashboard, inline filters)→**20-subagent review** (10 browser personas + 10 code auditors → 111 findings, all fixed: keyboard access everywhere, storage hardening, light-mode contrast, SW fixes, hydration)→fresh-agent QA (11 findings: theme persistence race, page-slice sort bug, dup keys, import feedback, mobile overflows)→visual overhaul ("live venue at night" identity)→two critic waves (12+6 findings, converged)→MyPick degenerate-state meltdown→**design fired, handed off**. Every commit message names the feedback it answers — `git log --oneline` is the audit trail.
 
-Verification protocol that survived: after every change — panda codegen, lint/type/test/build gates, `agent-browser` screenshots at 1440+375 in dark+light and ja+en, **actually look at the screenshots**, reproduce the owner's exact state (edge configs, missing art, EN, light), open exported PNGs (export-only bugs: gradient text, scrollbars, clipping). The owner always screenshots the state you didn't check. Console must be 0 errors in both locales.
+Verification protocol that survived: after every change — panda codegen, lint/type/test/build gates, `agent-browser` screenshots at 1440+375 in dark+light and ja+en, **actually look at the screenshots**, reproduce the owner's exact state (edge configs, missing art, EN, light), open exported PNGs (export-only bugs: gradient text, scrollbars, clipping). The owner always screenshots the state you didn't check. Console must be 0 errors in Japanese, and nothing but the known #418 in English (§2).
 
 ## 11. File map
 
@@ -213,7 +213,7 @@ Lint 0 errors / 0 warnings · tsc clean · 25/25 tests · client+server builds g
 3. **Theme never persisted:** ColorModeProvider's mount effect ran before useLocalStorage's hydration effect, saw `undefined`, wrote the OS-preference theme over the user's saved choice. Fix: provider reads `new LocalStorage('color-mode').value` directly before defaulting.
 4. **useLocalStorage was triply broken:** (a) storage-event cleanup removed a different closure → listener leak per mount; (b) `JSON.parse(event.newValue ?? '')` threw on cross-tab key removal; (c) setter only guarded `!== null` so `undefined` was persisted as literal string `"undefined"`, corrupting first-visit color-mode (the inline bootstrap script then misread it). All fixed in the rewrite.
 5. **Cross-tab clobbering:** SyncedStore cached forever; another tab's writes were invisible and got overwritten. Fix: constructor subscribes to `storage` events for its key, refreshes cache, notifies.
-6. **EN hydration error (1/page):** i18next-browser-languagedetector made server (fallback en, but `i18n.language` semantics differ) and client first paint disagree (visible via LanguageToggle `data-active`). Fix: no detector; `lng:'ja'` fixed first paint; saved lang applied in +Wrapper effect; persisted via `languageChanged` listener writing `i18nextLng`.
+6. **EN hydration error (1/page):** i18next-browser-languagedetector made server (fallback en, but `i18n.language` semantics differ) and client first paint disagree (visible via LanguageToggle `data-active`). Fix: no detector; `lng:'ja'` fixed first paint; saved lang applied in +Wrapper effect; persisted via `languageChanged` listener writing `i18nextLng`. **Superseded on 2026-06-12:** the late switch left layout chrome untranslated on hard loads, so the saved language is read at init again and the English #418 is accepted (see §2).
 7. **Other hydration mismatches:** `useState(() => localStorage/location.search reads)` in events (?q) and mypick (?d) → moved to effects; `Version` title used `toLocaleString()` of build timestamp (server/client locale differ) → suppressed + static title; footer date suppressHydrationWarning; nav active state now from `usePageContext().urlPathname` instead of window.location-in-effect.
 8. **Table sort sorted only the current page:** events page sliced before EventTable sorted. Fix: table receives full filtered list + page/pageSize, sorts globally then slices.
 9. **React duplicate keys:** season-split tours share tourName → key is now `tourName|startDate`.
@@ -254,6 +254,10 @@ Desktop: rows = unit logo block on tinted row bg + 3 generation columns (103期/
 - Witness markers in setlist: count map built from ALL the user's attended setlists; 初 shows when this event's date equals the song's earliest witnessed date.
 - Events count header counts performances (761), not tours — owner noted it once (low), left as-is.
 - agent-browser quirks learned: `eval` (not `evaluate`), one shared session per name, refs go stale after DOM churn (re-snapshot), `[role=dialog]` matches closed dialogs (scope with `[data-state=open]`), clipboard.readText denied headless, downloads land in ~/Downloads, fish shell breaks `S() {}` aliases (use `bash /tmp/x.sh`).
+- Checking a production build locally: it expects the base path `/llernote`, so serve `dist/client` there and answer unknown paths with `404.html`, as GitHub Pages does.
+- Production builds load Google Analytics, on localhost too. In an automated browser, abort requests to `googletagmanager.com` before opening the live site or a local build, or test visits get counted.
+- To see the error page for real, copy `dist/client`, put a `throw` at the top of one `assets/entries/src_pages_*.js` in the copy, and open that page through a link inside the app.
+- axe skips SVG text, so measure the contrast of chart labels separately.
 - python heredoc patch scripts: ALWAYS assert each replacement and write only after all match — silent `.replace` no-ops caused three "fixed but not really" incidents; prettier reformats targets between batches.
 
 ## G. Owner feedback log (chronological, condensed — the requirements as actually stated)
