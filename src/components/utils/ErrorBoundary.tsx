@@ -9,9 +9,10 @@ import { Text } from '../ui/text';
 import { SentryContext } from './SentryContext';
 import { Center, Stack, Wrap } from 'styled-system/jsx';
 import { trackException } from '~/utils/analytics';
+import { clearLocalData, downloadRawBackup } from '~/utils/local-data';
 class ErrorBoundaryInner extends React.Component<
   WithTranslation & { children: React.ReactNode },
-  { error?: Error; info?: ErrorInfo }
+  { error?: Error; info?: ErrorInfo; confirmClear?: boolean }
 > {
   static contextType = SentryContext;
 
@@ -70,12 +71,16 @@ class ErrorBoundaryInner extends React.Component<
               <Button
                 variant="subtle"
                 onClick={() => {
-                  localStorage.clear();
-                  window.location.reload();
+                  if (!this.state.confirmClear) return this.setState({ confirmClear: true });
+                  downloadRawBackup();
+                  clearLocalData();
+                  setTimeout(() => window.location.reload(), 1000);
                 }}
               >
                 <FaTrash />
-                {this.props.t('error_page.clear')}
+                {this.props.t(
+                  this.state.confirmClear ? 'error_page.clear_confirm' : 'error_page.clear'
+                )}
               </Button>
             </Wrap>
           </Stack>

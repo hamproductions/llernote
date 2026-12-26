@@ -1,5 +1,6 @@
 import { SyncedStore } from './attendance/storage';
 import type { Scope } from './attendance/witness';
+import { clearLocalData } from './local-data';
 
 export interface AppSettings {
   scope: Scope;
@@ -25,7 +26,6 @@ export const setAppSettings = (patch: Partial<AppSettings>) => {
 };
 
 export const deleteAllLocalData = () => {
-  const keys = Object.keys(localStorage).filter((key) => key.startsWith('llernote-'));
-  keys.forEach((key) => localStorage.removeItem(key));
+  clearLocalData();
   window.location.reload();
 };

@@ -522,7 +522,8 @@
     "text": "An unexpected error occurred. Try reloading the page.",
     "copy": "Copy error",
     "reload": "Reload",
-    "clear": "Clear data & reload",
+    "clear": "Clear data…",
+    "clear_confirm": "Save a copy and delete all records",
     "not_found": "Page not found",
     "home": "Back to home"
   },

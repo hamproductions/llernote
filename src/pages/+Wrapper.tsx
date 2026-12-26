@@ -7,12 +7,14 @@ import { ToasterProvider } from '~/context/ToasterContext';
 import { getAssetUrl } from '~/utils/assets';
 import { loadAnalytics } from '~/utils/analytics';
 import { whenIdle } from '~/utils/idle';
+import { reloadOnMissingFile } from '~/utils/stale-files';
 
 import i18n from '../i18n';
 
 import '../index.css';
 
 export function Wrapper({ children }: { children: React.ReactNode }) {
+  useEffect(reloadOnMissingFile, []);
   useEffect(() => {
     if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       void navigator.serviceWorker.register(getAssetUrl('/sw.js'));

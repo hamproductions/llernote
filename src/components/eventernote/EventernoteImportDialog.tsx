@@ -35,6 +35,7 @@ import {
 import { eventernoteSearchUrl } from '~/utils/share';
 import type { Performance } from '~/types';
 import { isEnter } from '~/utils/keyboard';
+import { isFutureEvent } from '~/utils/today';
 
 type MatchKind = 'matched' | 'ambiguous' | 'unmatched';
 type KindFilter = '' | MatchKind;
@@ -46,6 +47,9 @@ const performanceLabel = (performance: Performance) =>
   performance.performanceName
     ? `${performance.tourName} ${performance.performanceName}`
     : performance.tourName;
+
+const importStatus = (performance: Performance) =>
+  isFutureEvent(performance) ? 'interested' : 'attended';
 
 export function EventernoteImportDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation();
@@ -76,7 +80,7 @@ export function EventernoteImportDialog({ open, onClose }: { open: boolean; onCl
       const result = matchEventernoteEvents(events, performances, performanceByEventernoteId);
       const defaults: Record<string, string> = {};
       for (const match of result) {
-        if (match.best && attendance.get(match.best.id)?.status !== 'attended') {
+        if (match.best && attendance.get(match.best.id)?.status !== importStatus(match.best)) {
           defaults[match.event.href] = match.best.id;
         }
       }
@@ -148,10 +152,13 @@ export function EventernoteImportDialog({ open, onClose }: { open: boolean; onCl
     const ids = Object.values(selected);
     for (const id of ids) {
       const performance = allPerformanceById.get(id);
+      const status = performance ? importStatus(performance) : 'attended';
       attendance.setAttendance(
         id,
-        'attended',
-        performance && performance.category !== 'live' ? { watchType: 'stream' } : {}
+        status,
+        status === 'attended' && performance && performance.category !== 'live'
+          ? { watchType: 'stream' }
+          : {}
       );
     }
     setSelected({});

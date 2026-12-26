@@ -86,6 +86,18 @@ describe('computeStats', () => {
     ]);
   });
 
+  it('does not count a show that has not happened yet as attended', () => {
+    const upcoming = performance('9', '2999-12-31');
+    const stats = computeStats(
+      [record('1', 'attended'), record('9', 'attended')],
+      new Map([...performanceById, ['9', upcoming]]),
+      setlists
+    );
+    expect(stats.attendedCount).toBe(1);
+    expect(stats.venuesVisited).toBe(1);
+    expect(stats.latestEvent?.id).toBe('1');
+  });
+
   it('computes city stats from enriched venue data', () => {
     const stats = computeStats(
       [record('1', 'attended'), record('2', 'attended'), record('3', 'attended')],

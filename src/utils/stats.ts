@@ -49,6 +49,7 @@ export const computeStats = (
     .filter((r) => r.status === 'attended' && !r.deleted)
     .map((r) => ({ record: r, performance: performanceById.get(r.performanceId) }))
     .filter((x): x is { record: AttendanceRecord; performance: Performance } => !!x.performance)
+    .filter(({ performance }) => performance.date <= today)
     .sort((a, b) => a.performance.date.localeCompare(b.performance.date));
 
   const interestedCount = activeRecords.filter(
