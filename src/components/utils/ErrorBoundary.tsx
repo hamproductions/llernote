@@ -50,16 +50,23 @@ class ErrorBoundaryInner extends React.Component<
     if (this.state.error) {
       return (
         <Center w="100vw" minH="100vh" px="4">
-          <Stack alignItems="center">
+          <Stack alignItems="center" w="full" maxW="full" textAlign="center">
             <Text fontSize="2xl">{this.props.t('error_page.title')}</Text>
             <Text>{this.props.t('error_page.text')}</Text>
-            <Code p="4" whiteSpace="pre-wrap">
+            <Code
+              display="block"
+              maxW="full"
+              p="4"
+              textAlign="left"
+              overflowWrap="anywhere"
+              whiteSpace="pre-wrap"
+            >
               {this.state.error.stack}
             </Code>
             {/* <Code p="4" whiteSpace="pre-wrap">
               {this.state.info?.componentStack}
             </Code> */}
-            <Wrap>
+            <Wrap justifyContent="center">
               <Button variant="ghost" onClick={() => this.copyMessage()}>
                 <FaCopy />
                 {this.props.t('error_page.copy')}
