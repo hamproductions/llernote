@@ -3,6 +3,7 @@ import { LIVE_SORT_PREFIX } from './live-sort';
 const OWN_PREFIXES = [
   'llernote-',
   'llernote:',
+  'personal-sync:llernote',
   ...Object.values(LIVE_SORT_PREFIX).map((prefix) => `${prefix}-`)
 ];
 const OWN_KEYS = ['mypick-live-state'];

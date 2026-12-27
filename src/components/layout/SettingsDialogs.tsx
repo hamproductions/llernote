@@ -10,6 +10,7 @@ import { Heading } from '~/components/ui/heading';
 import { Text } from '~/components/ui/text';
 import { ScopeTabs } from '~/components/events/ScopeTabs';
 import { useAppSettings } from '~/hooks/useAppSettings';
+import { AccountButton } from '~/personal/AccountButton';
 import { useToaster } from '~/context/ToasterContext';
 import { deleteAllLocalData } from '~/utils/app-settings';
 import { exportBackup, importBackup } from '~/utils/attendance/storage';
@@ -70,6 +71,7 @@ export function SettingsDialogs({
                 <Heading as="h3" color="fg.muted" fontSize="sm">
                   {t('settings.data_management')}
                 </Heading>
+                <AccountButton />
                 <Button
                   size="sm"
                   variant="outline"

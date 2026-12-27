@@ -501,6 +501,7 @@
     "import_success": "Data imported",
     "import_error": "Invalid backup file",
     "data_management": "Data Management",
+    "sync_account": "Sync with my account",
     "copy_history": "Copy attendance history",
     "copy_history_short": "Copy attendance history (abbreviated)",
     "display": "Display",

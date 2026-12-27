@@ -496,6 +496,7 @@
     "import_success": "インポートしました",
     "import_error": "無効なバックアップファイルです",
     "data_management": "データ管理",
+    "sync_account": "アカウントと同期",
     "copy_history": "参加履歴をコピー",
     "copy_history_short": "略称で参加履歴をコピー",
     "display": "表示",
