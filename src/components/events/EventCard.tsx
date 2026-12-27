@@ -10,6 +10,7 @@ import { EventThumb } from './EventThumb';
 import { VenueText } from './VenueText';
 import { CardButton } from '~/components/layout/CardButton';
 import { useAttendance } from '~/hooks/useAttendance';
+import { useToday } from '~/hooks/useToday';
 import { daysFromToday, isFutureEvent } from '~/utils/today';
 import { isWatched, isWitnessed } from '~/utils/attendance/witness';
 import { legLabel } from '~/utils/performance-label';
@@ -27,9 +28,10 @@ export function EventCard({
   const record = get(performance.id);
   const witnessed = isWitnessed(record, performance);
   const watched = isWatched(record, performance);
-  const future = isFutureEvent(performance);
+  const today = useToday();
+  const future = isFutureEvent(performance, today);
   const label = legLabel(performance);
-  const days = daysFromToday(performance.date);
+  const days = daysFromToday(performance.date, today);
   const relativeDate =
     days === 0
       ? t('events.today')

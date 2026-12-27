@@ -8,6 +8,7 @@ import { CardButton } from '~/components/layout/CardButton';
 import { EmptyState } from '~/components/layout/EmptyState';
 import { Text } from '~/components/ui/text';
 import { usePerformances } from '~/hooks/useData';
+import { useToday } from '~/hooks/useToday';
 import { daysFromToday, isFutureEvent } from '~/utils/event-filter';
 import { legLabel } from '~/utils/performance-label';
 import { NoSeriesMatch } from './NoSeriesMatch';
@@ -16,14 +17,15 @@ import { matchesSeriesFilter, type CalendarViewProps } from './series-filter';
 export function UpcomingList({ onSelect, onClearFilter, seriesFilter }: CalendarViewProps) {
   const { t } = useTranslation();
   const performances = usePerformances();
+  const today = useToday();
 
   const upcoming = useMemo(
     () =>
       performances
-        .filter((p) => daysFromToday(p.date) >= 0)
+        .filter((p) => daysFromToday(p.date, today) >= 0)
         .filter((p) => matchesSeriesFilter(p, seriesFilter))
         .sort((a, b) => a.date.localeCompare(b.date)),
-    [performances, seriesFilter]
+    [performances, seriesFilter, today]
   );
 
   if (upcoming.length === 0) {
@@ -34,7 +36,7 @@ export function UpcomingList({ onSelect, onClearFilter, seriesFilter }: Calendar
   return (
     <Grid gap="2" alignItems="start" gridTemplateColumns={{ base: '1fr', lg: 'repeat(2, 1fr)' }}>
       {upcoming.map((p) => {
-        const days = daysFromToday(p.date);
+        const days = daysFromToday(p.date, today);
         const label = legLabel(p);
         return (
           <HStack
@@ -94,7 +96,7 @@ export function UpcomingList({ onSelect, onClearFilter, seriesFilter }: Calendar
               <AttendanceButtons
                 performanceId={p.id}
                 category={p.category}
-                future={isFutureEvent(p)}
+                future={isFutureEvent(p, today)}
                 iconOnly
               />
             </Stack>

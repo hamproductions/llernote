@@ -25,9 +25,9 @@ import { usePerformances } from '~/hooks/useData';
 import { useAppSettings } from '~/hooks/useAppSettings';
 import { useAttendance } from '~/hooks/useAttendance';
 import { useDerivedDataWorker } from '~/hooks/useDerivedDataWorker';
+import { useToday } from '~/hooks/useToday';
 import { useDetail } from '~/components/detail/DetailStack';
 import { useCommandPalette } from '~/components/search/CommandPaletteProvider';
-import { todayString } from '~/utils/today';
 import type { AttendanceRecord } from '~/types/attendance';
 import type { Scope } from '~/utils/attendance/witness';
 import { isEnter } from '~/utils/keyboard';
@@ -103,6 +103,7 @@ export default function Page() {
   const performances = usePerformances();
   const { scope } = useAppSettings();
   const { records } = useAttendance();
+  const today = useToday();
   const { openEvent } = useDetail();
   const { open: openSearch } = useCommandPalette();
   const [search, setSearch] = useState('');
@@ -120,20 +121,18 @@ export default function Page() {
   );
 
   const nextUp = useMemo(() => {
-    const today = todayString();
     const upcoming = performances
       .filter((p) => p.date >= today)
       .sort((a, b) => a.date.localeCompare(b.date));
     const going = upcoming.filter((p) => goingIds.has(p.id));
     const rest = upcoming.filter((p) => !goingIds.has(p.id));
     return [...going, ...rest].slice(0, 2);
-  }, [performances, goingIds]);
+  }, [performances, goingIds, today]);
 
   const recentAttended = useMemo(() => {
-    const today = todayString();
     const ids = new Set(records.filter((r) => r.status === 'attended').map((r) => r.performanceId));
     return performances.filter((p) => ids.has(p.id) && p.date <= today).slice(0, 3);
-  }, [performances, records]);
+  }, [performances, records, today]);
 
   const hasData = useMemo(() => records.some((r) => r.status === 'attended'), [records]);
 

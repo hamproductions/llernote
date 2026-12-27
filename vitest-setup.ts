@@ -3,6 +3,7 @@ import 'vitest-localstorage-mock';
 import { cleanup, configure, screen } from '@testing-library/react';
 import { vi } from 'vitest';
 import './src/index.css';
+import i18n from './src/i18n';
 import { afterEach, beforeAll, beforeEach, onTestFailed } from 'vitest';
 
 beforeAll(() => {
@@ -11,6 +12,7 @@ beforeAll(() => {
   // });
 });
 beforeEach(async () => {
+  await i18n.changeLanguage('en');
   //@ts-expect-error will do later zzz
   window.PointerEvent = MouseEvent;
   //@ts-expect-error will do later zzz

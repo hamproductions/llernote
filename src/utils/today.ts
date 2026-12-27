@@ -5,11 +5,13 @@ export const todayString = () => {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 };
 
-export const isFutureEvent = (performance: Performance) => performance.date > todayString();
+export const isFutureEvent = (performance: Performance, today = todayString()) =>
+  performance.date > today;
 
-export const daysFromToday = (date: string) => {
-  const now = new Date();
-  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+const toUtc = (date: string) => {
   const [year, month, day] = date.split('-').map(Number);
-  return Math.round((Date.UTC(year!, month! - 1, day!) - todayUtc) / 86400000);
+  return Date.UTC(year!, month! - 1, day!);
 };
+
+export const daysFromToday = (date: string, today = todayString()) =>
+  Math.round((toUtc(date) - toUtc(today)) / 86400000);

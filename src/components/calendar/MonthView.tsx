@@ -12,6 +12,7 @@ import { Button } from '~/components/ui/button';
 import { IconButton } from '~/components/ui/icon-button';
 import { Text } from '~/components/ui/text';
 import { useAttendance } from '~/hooks/useAttendance';
+import { useToday } from '~/hooks/useToday';
 import { usePerformances, useSeriesById } from '~/hooks/useData';
 import { isWatched, isWitnessed } from '~/utils/attendance/witness';
 import { clickable } from '~/utils/clickable';
@@ -28,13 +29,13 @@ export function MonthView({ onSelect, seriesFilter }: CalendarViewProps) {
   const performances = usePerformances();
   const seriesById = useSeriesById();
   const { get } = useAttendance();
-  const today = new Date();
-  const todayStr = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
-  const [year, setYear] = useState(today.getFullYear());
-  const [month, setMonth] = useState(today.getMonth());
+  const today = useToday();
+  const [selectedMonth, setSelectedMonth] = useState<string>();
   const [selectedDay, setSelectedDay] = useState<string>();
 
-  const monthPrefix = `${year}-${pad(month + 1)}`;
+  const monthPrefix = selectedMonth ?? today.slice(0, 7);
+  const year = Number(monthPrefix.slice(0, 4));
+  const month = Number(monthPrefix.slice(5)) - 1;
   const monthEvents = useMemo(
     () =>
       performances
@@ -81,8 +82,7 @@ export function MonthView({ onSelect, seriesFilter }: CalendarViewProps) {
     label: new Date(2024, index, 1).toLocaleDateString(i18n.language, { month: 'short' })
   }));
   const goTo = (nextYear: number, nextMonth: number) => {
-    setYear(nextYear);
-    setMonth(nextMonth);
+    setSelectedMonth(`${nextYear}-${pad(nextMonth + 1)}`);
     setSelectedDay(undefined);
   };
   const yearSelect = (
@@ -121,7 +121,7 @@ export function MonthView({ onSelect, seriesFilter }: CalendarViewProps) {
             <Button
               size="sm"
               variant="outline"
-              onClick={() => goTo(today.getFullYear(), today.getMonth())}
+              onClick={() => goTo(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1)}
               px={{ base: '2', md: '3.5' }}
             >
               {t('common.today')}
@@ -144,7 +144,7 @@ export function MonthView({ onSelect, seriesFilter }: CalendarViewProps) {
           ))}
           {cells.map((day, i) => {
             const events = day ? (eventsByDay.get(day) ?? []) : [];
-            const isToday = day === todayStr;
+            const isToday = day === today;
             const isSelected = day === selectedDay;
             return (
               <Box
@@ -291,7 +291,7 @@ export function MonthView({ onSelect, seriesFilter }: CalendarViewProps) {
                   <AttendanceButtons
                     performanceId={p.id}
                     category={p.category}
-                    future={isFutureEvent(p)}
+                    future={isFutureEvent(p, today)}
                     iconOnly
                   />
                 </HStack>

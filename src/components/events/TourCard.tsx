@@ -11,6 +11,7 @@ import { EventThumb } from './EventThumb';
 import { VenueText } from './VenueText';
 import { CardButton } from '~/components/layout/CardButton';
 import { useAttendance } from '~/hooks/useAttendance';
+import { useToday } from '~/hooks/useToday';
 import { isFutureEvent } from '~/utils/event-filter';
 import { isWatched, isWitnessed } from '~/utils/attendance/witness';
 import { eventernoteSearchUrl } from '~/utils/share';
@@ -27,6 +28,7 @@ function LegRow({
 }) {
   const { t } = useTranslation();
   const { get } = useAttendance();
+  const today = useToday();
   const record = get(performance.id);
   const witnessed = isWitnessed(record, performance);
   const watched = isWatched(record, performance);
@@ -88,7 +90,7 @@ function LegRow({
         <AttendanceButtons
           performanceId={performance.id}
           category={performance.category}
-          future={isFutureEvent(performance)}
+          future={isFutureEvent(performance, today)}
           iconOnly
         />
         {performance.hasSetlist && (
@@ -160,6 +162,7 @@ export function TourCard({
   onSelect: (p: Performance) => void;
 }) {
   const { get } = useAttendance();
+  const today = useToday();
   const single = tour.legs.length === 1;
   const first = tour.legs[0]!;
 
@@ -194,7 +197,7 @@ export function TourCard({
               <AttendanceButtons
                 performanceId={first.id}
                 category={first.category}
-                future={isFutureEvent(first)}
+                future={isFutureEvent(first, today)}
               />
             </HStack>
           </HStack>
