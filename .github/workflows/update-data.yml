@@ -92,6 +92,9 @@ jobs:
 
       - name: Commit and push data updates
         run: |
+          if git diff --quiet -- data/performance-info.json data/performance-setlists.json; then
+            git checkout -- data/build-info.json
+          fi
           if [ -z "$(git status --porcelain -- data public/assets/songs/thumbnails)" ]; then
             echo "No data updates in LLerNote repo"
             exit 0
