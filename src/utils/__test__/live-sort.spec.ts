@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildSortCandidates,
   candidateSongIds,
+  findCandidate,
   heroSongIds,
   legTabLabel,
   mosaicLayout
@@ -40,6 +41,49 @@ const makeSetlist = (performanceId: string, songIds: string[]): Setlist => ({
   ),
   sections: [],
   isActual: true
+});
+
+describe('findCandidate', () => {
+  const byId = (...performances: Performance[]) =>
+    new Map(buildSortCandidates(performances, 'live').map((one) => [one.id, one]));
+  const first = makePerformance({ id: '1', tourName: 'Tour A', date: '2026-03-01' });
+  const second = makePerformance({ id: '2', tourName: 'Tour A', date: '2026-03-02' });
+  const other = makePerformance({ id: '3', tourName: 'Tour B', date: '2026-03-01' });
+
+  it('finds a live whose name was corrected', () => {
+    const now = byId({ ...first, tourName: 'Tour A!' }, { ...second, tourName: 'Tour A!' });
+    expect(findCandidate(now, 'live:2026-03-01:Tour A')?.title).toBe('Tour A!');
+  });
+
+  it('finds a live that got an earlier show', () => {
+    const earlier = makePerformance({ id: '0', tourName: 'Tour A', date: '2026-02-28' });
+    const now = byId(earlier, first, second, other);
+    expect(findCandidate(now, 'live:2026-03-01:Tour A')?.startDate).toBe('2026-02-28');
+  });
+
+  it('tells a renamed live from another one of the same day', () => {
+    const now = byId(
+      { ...first, tourName: 'LoveLive! Orchestra Concert!' },
+      { ...other, tourName: 'にじたび！' }
+    );
+    const id = 'live:2026-03-01:LoveLive! Orchestra Concert';
+    expect(findCandidate(now, id)?.title).toBe('LoveLive! Orchestra Concert!');
+  });
+
+  it('finds a live by its name when only its days were corrected', () => {
+    const now = byId(
+      makePerformance({ id: 'la', tourName: 'Nice to See You in LA!!', date: '2023-07-01' }),
+      makePerformance({ id: 'niji', tourName: 'にじたび！', date: '2023-07-02' })
+    );
+    const id = 'live:2023-07-02:Nice to See You in LA!!';
+    expect(findCandidate(now, id)?.title).toBe('Nice to See You in LA!!');
+  });
+
+  it('leaves the place empty rather than showing another live', () => {
+    const now = byId({ ...first, tourName: 'にじたび！' });
+    expect(findCandidate(now, 'live:2026-03-01:Nice to See You in LA!!')).toBeUndefined();
+    expect(findCandidate(now, 'live:2020-01-01:にじたび！')).toBeUndefined();
+  });
 });
 
 describe('buildSortCandidates', () => {

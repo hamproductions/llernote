@@ -504,6 +504,7 @@
     "import_data": "データをインポート",
     "import_success": "インポートしました",
     "import_error": "無効なバックアップファイルです",
+    "import_stay_removed_other": "ファイルにある{{count}}公演は、バックアップの後に外したため、外したままにしました。",
     "import_left_out": "この端末にすでにあるランキング・カード・ゲームの記録はそのまま残しました。",
     "storage_failed": "保存できませんでした。このサイト用のブラウザの保存領域がいっぱいの可能性があります。",
     "data_management": "データ管理",

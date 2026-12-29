@@ -39,10 +39,16 @@ export function SettingsDialogs({
 
   const handleImport = async (file: File) => {
     try {
-      const isLeftOut = importBackup(JSON.parse(await file.text()));
+      const { isLeftOut, stayRemoved } = importBackup(JSON.parse(await file.text()));
       toast({
         title: t('settings.import_success'),
-        description: isLeftOut ? t('settings.import_left_out') : undefined,
+        description:
+          [
+            isLeftOut && t('settings.import_left_out'),
+            stayRemoved && t('settings.import_stay_removed', { count: stayRemoved })
+          ]
+            .filter(Boolean)
+            .join(' ') || undefined,
         type: 'success'
       });
     } catch (error) {

@@ -259,8 +259,12 @@ export default function Page() {
   const shareUrl = async () => {
     if (!myPick) return;
     const url = myPickShareUrl(encodeMyPick({ ...myPick, cells: {} }, config.rows, config.columns));
-    await navigator.clipboard.writeText(url);
-    toast({ title: t('share.copied'), type: 'success' });
+    try {
+      await navigator.clipboard.writeText(url);
+      toast({ title: t('share.copied'), type: 'success' });
+    } catch {
+      toast({ title: t('share.copy_failed'), type: 'error' });
+    }
   };
   const shareToX = () => {
     if (!myPick) return;

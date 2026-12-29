@@ -313,8 +313,13 @@ const fromRawCopy = (raw: Record<string, unknown>): BackupData => ({
   )
 });
 
-/** Returns whether something in the backup was left out because this device already has its own. */
-export const importBackup = (backup: BackupData | Record<string, unknown>): boolean => {
+/**
+ * `isLeftOut` says whether something in the backup was left out because this device already has its own.
+ * `stayRemoved` counts the lives that were removed here after the backup was made.
+ */
+export const importBackup = (
+  backup: BackupData | Record<string, unknown>
+): { isLeftOut: boolean; stayRemoved: number } => {
   const data = (
     isRawCopy(backup) ? fromRawCopy(backup as Record<string, unknown>) : backup
   ) as BackupData;
@@ -330,11 +335,14 @@ export const importBackup = (backup: BackupData | Record<string, unknown>): bool
   }
   const current = attendanceStore.get();
   const merged: AttendanceMap = { ...current };
+  let stayRemoved = 0;
   for (const [id, record] of Object.entries(data.attendance)) {
     if (!isValidRecord(record)) continue;
     const existing = merged[id];
     if (!existing || record.updatedAt > existing.updatedAt) {
       merged[id] = record;
+    } else if (existing.deleted && !record.deleted) {
+      stayRemoved++;
     }
   }
   attendanceStore.set(merged);
@@ -376,5 +384,5 @@ export const importBackup = (backup: BackupData | Record<string, unknown>): bool
     });
   }
 
-  return restoreEntries(data.entries ?? {});
+  return { isLeftOut: restoreEntries(data.entries ?? {}), stayRemoved };
 };

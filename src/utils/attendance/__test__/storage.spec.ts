@@ -90,6 +90,17 @@ describe('attendance storage', () => {
     expect(attendanceStore.get()['1']).toMatchObject({ memo: 'seat A1', status: 'attended' });
   });
 
+  it('import says how many lives stay removed', () => {
+    setAttendance('1', 'attended');
+    setAttendance('2', 'attended');
+    const backup = exportBackup();
+    vi.useFakeTimers({ now: Date.now() + 1000 });
+    removeAttendance('1');
+    vi.useRealTimers();
+    expect(importBackup(backup)).toMatchObject({ stayRemoved: 1 });
+    expect(attendanceStore.get()['1']?.deleted).toBe(true);
+  });
+
   it('import merges by last-write-wins', () => {
     setAttendance('1', 'attended');
     const backup = exportBackup();
@@ -167,7 +178,7 @@ describe('backup of the other records', () => {
     const backup = JSON.parse(JSON.stringify(exportBackup()));
     expect(backup.entries).toEqual(others);
     localStorage.clear();
-    expect(importBackup(backup)).toBe(false);
+    expect(importBackup(backup).isLeftOut).toBe(false);
     expect(readBack()).toEqual(others);
   });
 
@@ -175,7 +186,7 @@ describe('backup of the other records', () => {
     fill(others);
     const backup = exportBackup();
     localStorage.setItem('llernote-setlistdle-stats-v1', '{"streak":9}');
-    expect(importBackup(backup)).toBe(true);
+    expect(importBackup(backup).isLeftOut).toBe(true);
     expect(localStorage.getItem('llernote-setlistdle-stats-v1')).toBe('{"streak":9}');
   });
 

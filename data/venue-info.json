@@ -11055,5 +11055,282 @@
         }
       }
     ]
+  },
+  {
+    "id": "152",
+    "name": "国営ひたち海浜公園",
+    "performanceCount": 1,
+    "firstDate": "2026-08-09",
+    "lastDate": "2026-08-09",
+    "seriesIds": [
+      4
+    ],
+    "queries": [
+      "国営ひたち海浜公園"
+    ],
+    "source": "osm",
+    "sourceId": "relation/7100484",
+    "confidence": 0.98,
+    "reviewRequired": false,
+    "address": "国営ひたち海浜公園, 4, ひたちなか市, 茨城県, 312-0012, 日本",
+    "lat": 36.4025276,
+    "lng": 140.5943473,
+    "country": "日本",
+    "region": "茨城県",
+    "locality": "ひたちなか市",
+    "candidates": []
+  },
+  {
+    "id": "153",
+    "name": "AsiaWorld-Expo",
+    "performanceCount": 1,
+    "firstDate": "2026-04-04",
+    "lastDate": "2026-04-04",
+    "seriesIds": [
+      4
+    ],
+    "queries": [
+      "AsiaWorld-Expo"
+    ],
+    "source": "osm",
+    "sourceId": "way/23398992",
+    "confidence": 0.98,
+    "reviewRequired": false,
+    "address": "亞洲國際博覽館 AsiaWorld-Expo, 航展道 Airport Expo Boulevard, 赤鱲角 Chek Lap Kok, 大嶼山 Lantau, 離島區 Islands District, 新界 New Territories, 香港 Hong Kong, 中国",
+    "lat": 22.3212507,
+    "lng": 113.9429677,
+    "country": "中国",
+    "region": "香港 Hong Kong",
+    "locality": "香港 Hong Kong",
+    "candidates": []
+  },
+  {
+    "id": "154",
+    "name": "Shibuya LOVEZ",
+    "performanceCount": 5,
+    "firstDate": "2026-07-19",
+    "lastDate": "2026-10-11",
+    "seriesIds": [
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "queries": [
+      "Shibuya LOVEZ"
+    ],
+    "source": "osm",
+    "sourceId": "way/1549792714",
+    "confidence": 0.98,
+    "reviewRequired": false,
+    "address": "Shibuya LOVEZ, 宇田川町, 渋谷区, 東京都, 150-0042, 日本",
+    "lat": 35.6634329,
+    "lng": 139.6964532,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "渋谷区",
+    "candidates": []
+  },
+  {
+    "id": "155",
+    "name": "Riyadh Air Metropolitano",
+    "performanceCount": 1,
+    "firstDate": "2026-09-26",
+    "lastDate": "2026-09-26",
+    "seriesIds": [
+      4
+    ],
+    "queries": [
+      "Riyadh Air Metropolitano"
+    ],
+    "source": "osm",
+    "sourceId": "way/458731140",
+    "confidence": 0.98,
+    "reviewRequired": false,
+    "address": "Riyadh Air Metropolitano, Avenida 26 de Abril, Rosas, San Blas - Canillejas, Madrid, Comunidad de Madrid, 28022, España",
+    "lat": 40.4360102,
+    "lng": -3.599699,
+    "country": "España",
+    "region": "Comunidad de Madrid",
+    "locality": "Madrid",
+    "candidates": []
+  },
+  {
+    "id": "156",
+    "name": "경희대학교 평화의전당 (Kyung Hee University Grand Peace Palace)",
+    "performanceCount": 1,
+    "firstDate": "2026-08-08",
+    "lastDate": "2026-08-08",
+    "seriesIds": [
+      8
+    ],
+    "queries": [
+      "경희대학교 평화의전당"
+    ],
+    "source": "osm",
+    "sourceId": "way/261207462",
+    "confidence": 0.98,
+    "reviewRequired": false,
+    "address": "평화의전당, 26, 경희대로, 회기동, 동대문구, 서울특별시, 02447, 대한민국",
+    "lat": 37.5986587,
+    "lng": 127.0527803,
+    "country": "대한민국",
+    "locality": "서울특별시",
+    "candidates": []
+  },
+  {
+    "id": "157",
+    "name": "金沢歌劇座",
+    "performanceCount": 1,
+    "firstDate": "2026-10-03",
+    "lastDate": "2026-10-03",
+    "seriesIds": [
+      6
+    ],
+    "queries": [
+      "金沢歌劇座"
+    ],
+    "source": "osm",
+    "sourceId": "way/300752558",
+    "confidence": 0.98,
+    "reviewRequired": false,
+    "address": "金沢歌劇座, 下坂, 広坂一丁目, 兼六町, 金沢市, 石川県, 920-0936, 日本",
+    "lat": 36.5588717,
+    "lng": 136.6585031,
+    "country": "日本",
+    "region": "石川県",
+    "locality": "金沢市",
+    "candidates": []
+  },
+  {
+    "id": "158",
+    "name": "東京体育館 メインアリーナ",
+    "performanceCount": 4,
+    "firstDate": "2026-09-05",
+    "lastDate": "2026-09-06",
+    "seriesIds": [
+      4
+    ],
+    "queries": [
+      "東京体育館"
+    ],
+    "source": "osm",
+    "sourceId": "way/153182207",
+    "confidence": 0.98,
+    "reviewRequired": false,
+    "address": "東京体育館, 1, 千駄ヶ谷一丁目, 千駄ヶ谷, 渋谷区, 東京都, 151-0051, 日本",
+    "lat": 35.6797973,
+    "lng": 139.7125202,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "渋谷区",
+    "candidates": []
+  },
+  {
+    "id": "159",
+    "name": "IMM THEATER",
+    "performanceCount": 3,
+    "firstDate": "2027-01-14",
+    "lastDate": "2027-01-15",
+    "seriesIds": [
+      5
+    ],
+    "queries": [
+      "IMM THEATER"
+    ],
+    "confidence": 0.95,
+    "reviewRequired": false,
+    "address": "東京都文京区後楽1-3-53",
+    "country": "日本",
+    "region": "東京都",
+    "locality": "文京区",
+    "candidates": []
+  },
+  {
+    "id": "160",
+    "name": "Suntec City Convention & Exhibition Centre, Hall 401 – 406",
+    "performanceCount": 1,
+    "firstDate": "2026-11-28",
+    "lastDate": "2026-11-28",
+    "seriesIds": [
+      4
+    ],
+    "queries": [
+      "Suntec Singapore Convention & Exhibition Centre"
+    ],
+    "source": "osm",
+    "sourceId": "way/393090489",
+    "confidence": 0.98,
+    "reviewRequired": false,
+    "address": "Suntec Singapore Convention & Exhibition Centre, 1, Raffles Boulevard, Marina Centre, Civic District, Downtown Core, Central Region, Singapore, 039593, Singapore",
+    "lat": 1.2935198,
+    "lng": 103.8572572,
+    "country": "Singapore",
+    "locality": "Singapore",
+    "candidates": []
+  },
+  {
+    "id": "161",
+    "name": "千葉県文化会館 大ホール",
+    "performanceCount": 3,
+    "firstDate": "2027-01-10",
+    "lastDate": "2027-01-11",
+    "seriesIds": [
+      1
+    ],
+    "queries": [
+      "千葉県文化会館"
+    ],
+    "confidence": 0.95,
+    "reviewRequired": false,
+    "address": "千葉県千葉市中央区市場町11-2",
+    "country": "日本",
+    "region": "千葉県",
+    "locality": "千葉市",
+    "candidates": []
+  },
+  {
+    "id": "162",
+    "name": "Kuala Lumpur Convention Centre, Plenary Hall",
+    "performanceCount": 1,
+    "firstDate": "2026-12-20",
+    "lastDate": "2026-12-20",
+    "seriesIds": [
+      8
+    ],
+    "queries": [
+      "Kuala Lumpur Convention Centre"
+    ],
+    "confidence": 0.95,
+    "reviewRequired": false,
+    "address": "Jalan Pinang, Kuala Lumpur City Centre, 50088 Kuala Lumpur",
+    "country": "Malaysia",
+    "locality": "Kuala Lumpur",
+    "candidates": []
+  },
+  {
+    "id": "163",
+    "name": "横浜BUNTAI",
+    "performanceCount": 2,
+    "firstDate": "2027-04-03",
+    "lastDate": "2027-04-03",
+    "seriesIds": [
+      6
+    ],
+    "queries": [
+      "横浜BUNTAI"
+    ],
+    "source": "osm",
+    "sourceId": "way/1360540625",
+    "confidence": 0.98,
+    "reviewRequired": false,
+    "address": "横浜BUNTAI, 山下高砂線, 扇町二丁目, 港町, 中区, 横浜市, 神奈川県, 231-0017, 日本",
+    "lat": 35.4409717,
+    "lng": 139.6365166,
+    "country": "日本",
+    "region": "神奈川県",
+    "locality": "横浜市",
+    "candidates": []
   }
 ]

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { computeStats, matchesStatsFilters } from '../stats';
-import { tallySongs } from '../song-tally';
+import { tallyAllSongPerformances, tallySongs } from '../song-tally';
 import type { Performance, Setlist } from '~/types';
 import type { AttendanceRecord } from '~/types/attendance';
 
@@ -192,6 +192,17 @@ describe('tallySongs', () => {
     expect(tally[0]).toMatchObject({ songId: '10', count: 3 });
     expect(tally[0]?.performances.map((p) => p.id)).toEqual(['1', '2', '3']);
     expect(tally).toHaveLength(3);
+  });
+
+  it('counts shows, not plays, in both tallies', () => {
+    const twice = { '1': setlist('1', ['10', '20', '10']) };
+    expect(tallySongs([record('1', 'attended')], performanceById, twice)[0]).toMatchObject({
+      songId: '10',
+      count: 1
+    });
+    expect(tallyAllSongPerformances(performanceById, twice).map((entry) => entry.count)).toEqual([
+      1, 1
+    ]);
   });
 
   it('ignores interested-only events', () => {

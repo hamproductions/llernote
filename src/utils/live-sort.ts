@@ -36,6 +36,32 @@ export const LIVE_SORT_PREFIX: Record<SortUnit, string> = {
 export const liveCandidateId = (tourName: string, startDate: string) =>
   `live:${startDate}:${tourName}`;
 
+const letterPairs = (text: string) =>
+  new Set([...text.replace(/\s/g, '')].map((letter, i, all) => letter + (all[i + 1] ?? '')));
+
+const likeness = (a: string, b: string) => {
+  const [left, right] = [letterPairs(a), letterPairs(b)];
+  return (2 * [...left].filter((pair) => right.has(pair)).length) / (left.size + right.size);
+};
+
+const daysApart = (a: string, b: string) => Math.abs(Date.parse(a) - Date.parse(b)) / 86_400_000;
+
+/** Finds a saved live, also when a data update corrected its name or its first day since. */
+export const findCandidate = (byId: Map<string, SortCandidate>, id: string) => {
+  const exact = byId.get(id);
+  const [, date, name] = /^live:(\d{4}-\d{2}-\d{2}):(.*)$/s.exec(id) ?? [];
+  if (exact || !date || !name) return exact;
+  return [...byId.values()]
+    .filter(({ unit }) => unit === 'live')
+    .map((candidate) => ({
+      candidate,
+      like: likeness(candidate.title, name),
+      days: Math.min(...candidate.performances.map((show) => daysApart(show.date, date)))
+    }))
+    .filter(({ like, days }) => (days === 0 && like >= 0.4) || (days <= 7 && like === 1))
+    .sort((a, b) => b.like - a.like || a.days - b.days)[0]?.candidate;
+};
+
 export const performanceCandidateId = (performanceId: string) => `perf:${performanceId}`;
 
 const legLabel = (performance: Performance) =>

@@ -37,19 +37,25 @@ export function LiveSortResults({ ranking, unit, readOnly }: LiveSortResultsProp
   const [canCopyImage, setCanCopyImage] = useState(false);
   useEffect(() => setCanCopyImage(canCopyImageToClipboard()), []);
 
+  const copyText = async (text: string, title: string) => {
+    try {
+      await copyTextToClipboard(text);
+      toast({ title, type: 'success' });
+    } catch {
+      toast({ title: t('share.copy_failed'), type: 'error' });
+    }
+  };
+
   const onCopyLink = async () => {
     const encoded = encodeLiveSortResults({
       unit,
       results: ranking.map((bucket) => bucket.map((candidate) => candidate.id))
     });
-    await copyTextToClipboard(liveSortShareUrl(encoded));
-    toast({ title: t('sort.link_copied'), type: 'success' });
+    await copyText(liveSortShareUrl(encoded), t('sort.link_copied'));
   };
 
-  const onCopyText = async (rows: SortCandidate[][], separator?: string) => {
-    await copyTextToClipboard(formatLiveSortText(rows, separator));
-    toast({ title: t('sort.text_copied'), type: 'success' });
-  };
+  const onCopyText = (rows: SortCandidate[][], separator?: string) =>
+    copyText(formatLiveSortText(rows, separator), t('sort.text_copied'));
 
   const onSaveImage = async () => {
     const element = target();

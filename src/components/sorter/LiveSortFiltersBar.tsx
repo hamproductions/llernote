@@ -30,7 +30,7 @@ export function LiveSortFiltersBar({
         filters.categories.length +
         ((filters.yearFrom ?? filters.yearTo) ? 1 : 0)
       }
-      onClear={() => onChange(EMPTY_LIVE_SORT_FILTERS)}
+      onClear={() => onChange({ ...EMPTY_LIVE_SORT_FILTERS, attendedOnly: filters.attendedOnly })}
       pinned={
         <Button
           size="sm"

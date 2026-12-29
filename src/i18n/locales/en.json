@@ -509,6 +509,8 @@
     "import_data": "Import Data",
     "import_success": "Data imported",
     "import_error": "Invalid backup file",
+    "import_stay_removed_one": "{{count}} live in the file stays removed, because you removed it after the backup.",
+    "import_stay_removed_other": "{{count}} lives in the file stay removed, because you removed them after the backup.",
     "import_left_out": "Rankings, cards and game results already on this device were kept.",
     "storage_failed": "Not saved. The browser storage for this site may be full.",
     "data_management": "Data Management",

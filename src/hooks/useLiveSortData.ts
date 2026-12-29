@@ -16,6 +16,7 @@ import { getAliasScore, type EventAliases } from '~/utils/abbreviations';
 import {
   LIVE_SORT_PREFIX,
   buildSortCandidates,
+  findCandidate,
   type SortCandidate,
   type SortUnit
 } from '~/utils/live-sort';
@@ -104,7 +105,17 @@ export const useLiveSortData = (filters: LiveSortFilters, unit: SortUnit) => {
   // Retired candidates sit out every ranking until restored, the way a suspended Anki card
   // sits out reviews. Kept per unit: a tour and one of its shows are different candidates.
   const [storedRetired, setRetired] = useLocalStorage<string[]>(`${prefix}-retired`, []);
-  const retiredIds = useMemo(() => new Set(storedRetired ?? []), [storedRetired]);
+  const catalogCandidates = useMemo(() => buildSortCandidates(sortedPerformances, unit), [unit]);
+
+  const candidateById = useMemo(
+    () => new Map(catalogCandidates.map((candidate) => [candidate.id, candidate])),
+    [catalogCandidates]
+  );
+
+  const retiredIds = useMemo(
+    () => new Set((storedRetired ?? []).map((id) => findCandidate(candidateById, id)?.id ?? id)),
+    [storedRetired, candidateById]
+  );
 
   const candidates = useMemo(
     () =>
@@ -116,13 +127,6 @@ export const useLiveSortData = (filters: LiveSortFilters, unit: SortUnit) => {
         sortedPerformances
       ).filter((candidate) => !retiredIds.has(candidate.id)),
     [performances, filters, attendedIds, unit, retiredIds, eventAliases]
-  );
-
-  const catalogCandidates = useMemo(() => buildSortCandidates(sortedPerformances, unit), [unit]);
-
-  const candidateById = useMemo(
-    () => new Map(catalogCandidates.map((candidate) => [candidate.id, candidate])),
-    [catalogCandidates]
   );
 
   const candidateIds = useMemo(() => candidates.map((candidate) => candidate.id), [candidates]);
@@ -146,8 +150,8 @@ export const useLiveSortData = (filters: LiveSortFilters, unit: SortUnit) => {
     const leftId = current?.left?.[0];
     const rightId = current?.right?.[0];
     if (!leftId || !rightId) return undefined;
-    const leftCandidate = candidateById.get(leftId);
-    const rightCandidate = candidateById.get(rightId);
+    const leftCandidate = findCandidate(candidateById, leftId);
+    const rightCandidate = findCandidate(candidateById, rightId);
     if (!leftCandidate || !rightCandidate) return undefined;
     return { left: leftCandidate, right: rightCandidate };
   }, [state, isEnded, candidateById]);
@@ -173,24 +177,31 @@ export const useLiveSortData = (filters: LiveSortFilters, unit: SortUnit) => {
     if (restored.length > 0) {
       // Undid a retirement, not a comparison: bring it back for future rankings too, and
       // leave the timing alone since no comparison tick was recorded for it.
-      setRetired((prev) => (prev ?? []).filter((id) => !restored.includes(id)));
+      const nameNow = (id: string) => findCandidate(candidateById, id)?.id ?? id;
+      const back = new Set(restored.map(nameNow));
+      setRetired((prev) => (prev ?? []).filter((id) => !back.has(nameNow(id))));
     } else {
       removeLastTick();
     }
-  }, [removeLastTick, undo, setRetired]);
+  }, [removeLastTick, undo, setRetired, candidateById]);
 
   const retire = useCallback(
     (candidate: SortCandidate) => {
       setRetired((prev) => [...new Set([...(prev ?? []), candidate.id])]);
-      remove((id) => id === candidate.id);
+      remove((id) => findCandidate(candidateById, id)?.id === candidate.id);
       toast({ title: t('sort.retired_toast', { title: candidate.title }), duration: 2500 });
     },
-    [setRetired, remove, toast, t]
+    [setRetired, remove, candidateById, toast, t]
   );
 
   const restore = useCallback(
-    (id: string) => setRetired((prev) => (prev ?? []).filter((retiredId) => retiredId !== id)),
-    [setRetired]
+    (id: string) =>
+      setRetired((prev) =>
+        (prev ?? []).filter(
+          (retiredId) => (findCandidate(candidateById, retiredId)?.id ?? retiredId) !== id
+        )
+      ),
+    [setRetired, candidateById]
   );
 
   const restoreAll = useCallback(() => setRetired([]), [setRetired]);
@@ -200,7 +211,7 @@ export const useLiveSortData = (filters: LiveSortFilters, unit: SortUnit) => {
     () =>
       [...retiredIds]
         .reverse()
-        .map((id) => candidateById.get(id))
+        .map((id) => findCandidate(candidateById, id))
         .filter((candidate): candidate is SortCandidate => candidate !== undefined),
     [retiredIds, candidateById]
   );
@@ -257,7 +268,7 @@ export const useLiveSortData = (filters: LiveSortFilters, unit: SortUnit) => {
       .filter((bucket) => bucket.length > 0)
       .map((bucket) =>
         bucket
-          .map((id) => candidateById.get(id))
+          .map((id) => findCandidate(candidateById, id))
           .filter((candidate): candidate is SortCandidate => candidate !== undefined)
       )
       .filter((bucket) => bucket.length > 0);

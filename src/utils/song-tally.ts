@@ -4,6 +4,7 @@ import { isWitnessed } from './attendance/witness';
 
 export interface SongTallyEntry {
   songId: string;
+  /** Shows, not plays: a song played twice in one show counts once. */
   count: number;
   performances: Performance[];
 }
@@ -14,7 +15,7 @@ export const tallySongs = (
   setlists: Record<string, Setlist>,
   keep: (record: AttendanceRecord, performance: Performance) => boolean = isWitnessed
 ): SongTallyEntry[] => {
-  const tally = new Map<string, { count: number; performances: Map<string, Performance> }>();
+  const tally = new Map<string, Map<string, Performance>>();
 
   for (const record of records) {
     const performance = performanceById.get(record.performanceId);
@@ -24,17 +25,16 @@ export const tallySongs = (
 
     for (const item of setlist.items) {
       if (item.type !== 'song' || !item.songId) continue;
-      const entry = tally.get(item.songId) ?? { count: 0, performances: new Map() };
-      entry.count += 1;
-      entry.performances.set(performance.id, performance);
+      const entry = tally.get(item.songId) ?? new Map<string, Performance>();
+      entry.set(performance.id, performance);
       tally.set(item.songId, entry);
     }
   }
 
   return [...tally.entries()]
-    .map(([songId, { count, performances }]) => ({
+    .map(([songId, performances]) => ({
       songId,
-      count,
+      count: performances.size,
       performances: [...performances.values()].sort((a, b) => a.date.localeCompare(b.date))
     }))
     .sort((a, b) => b.count - a.count);
@@ -44,7 +44,7 @@ export const tallyAllSongPerformances = (
   performanceById: Map<string, Performance>,
   setlists: Record<string, Setlist>
 ): SongTallyEntry[] => {
-  const tally = new Map<string, { count: number; performances: Map<string, Performance> }>();
+  const tally = new Map<string, Map<string, Performance>>();
 
   for (const setlist of Object.values(setlists)) {
     const performance = performanceById.get(setlist.performanceId);
@@ -52,17 +52,16 @@ export const tallyAllSongPerformances = (
 
     for (const item of setlist.items) {
       if (item.type !== 'song' || !item.songId) continue;
-      const entry = tally.get(item.songId) ?? { count: 0, performances: new Map() };
-      entry.count += 1;
-      entry.performances.set(performance.id, performance);
+      const entry = tally.get(item.songId) ?? new Map<string, Performance>();
+      entry.set(performance.id, performance);
       tally.set(item.songId, entry);
     }
   }
 
   return [...tally.entries()]
-    .map(([songId, { count, performances }]) => ({
+    .map(([songId, performances]) => ({
       songId,
-      count,
+      count: performances.size,
       performances: [...performances.values()].sort((a, b) => b.date.localeCompare(a.date))
     }))
     .sort((a, b) => b.count - a.count);

@@ -23,7 +23,12 @@ import {
   type LiveSortFilters
 } from '~/hooks/useLiveSortData';
 import { sortedPerformances } from '~/data/core';
-import { buildSortCandidates, type SortCandidate, type SortUnit } from '~/utils/live-sort';
+import {
+  buildSortCandidates,
+  findCandidate,
+  type SortCandidate,
+  type SortUnit
+} from '~/utils/live-sort';
 import { decodeLiveSortResults } from '~/utils/live-sort-share';
 
 const UNITS: SortUnit[] = ['live', 'performance'];
@@ -93,7 +98,7 @@ function SortPage({
     const resolved = decoded.results
       .map((bucket) =>
         bucket
-          .map((id) => byId.get(id))
+          .map((id) => findCandidate(byId, id))
           .filter((candidate): candidate is SortCandidate => candidate !== undefined)
       )
       .filter((bucket) => bucket.length > 0);
