@@ -57,6 +57,18 @@
     }
   },
   "performances": {
+    "1": {
+      "set": {
+        "openTime": "15:00",
+        "startTime": "16:00"
+      },
+      "was": {
+        "openTime": "14:00",
+        "startTime": "15:00"
+      },
+      "source": "https://anime.eiga.com/event/106395/",
+      "secondSource": "https://www.eventernote.com/events/58318"
+    },
     "720": {
       "set": {
         "startTime": "11:45"
