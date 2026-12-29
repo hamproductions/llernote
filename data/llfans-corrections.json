@@ -1,0 +1,112 @@
+{
+  "songs": {
+    "893": {
+      "set": {
+        "releasedOn": "2026-05-23"
+      },
+      "was": {
+        "releasedOn": null
+      },
+      "source": "https://pylonport.bandainamcomusiclive.co.jp/news/660"
+    },
+    "925": {
+      "set": {
+        "artists": [
+          {
+            "id": "259",
+            "variant": null
+          }
+        ]
+      },
+      "was": {
+        "artists": [
+          {
+            "id": "259",
+            "variant": null
+          },
+          {
+            "id": "259",
+            "variant": null
+          }
+        ]
+      },
+      "source": "https://ll-fans.jp/data/song/925"
+    },
+    "926": {
+      "set": {
+        "artists": [
+          {
+            "id": "260",
+            "variant": null
+          }
+        ]
+      },
+      "was": {
+        "artists": [
+          {
+            "id": "260",
+            "variant": null
+          },
+          {
+            "id": "260",
+            "variant": null
+          }
+        ]
+      },
+      "source": "https://ll-fans.jp/data/song/926"
+    }
+  },
+  "performances": {
+    "720": {
+      "set": {
+        "startTime": "11:45"
+      },
+      "was": {
+        "startTime": "09:30"
+      },
+      "source": "https://www.lovelive-anime.jp/news/01_5468.html"
+    }
+  },
+  "addPerformances": [
+    {
+      "eventId": "327",
+      "tourName": "ブシロード20周年記念ライブ in 横浜アリーナ",
+      "performanceName": "DAY1",
+      "date": "2027-06-12",
+      "venueId": "5",
+      "venue": "横浜アリーナ",
+      "seriesIds": [
+        "6",
+        "8"
+      ],
+      "tourType": "外部のフェス",
+      "audience": true,
+      "eventernoteId": "486242",
+      "untilLLFansHas": {
+        "eventId": "327",
+        "date": "2027-06-12"
+      },
+      "source": "https://www.lovelive-anime.jp/news/01_6868.html"
+    },
+    {
+      "eventId": "327",
+      "tourName": "ブシロード20周年記念ライブ in 横浜アリーナ",
+      "performanceName": "DAY2",
+      "date": "2027-06-13",
+      "venueId": "5",
+      "venue": "横浜アリーナ",
+      "seriesIds": [
+        "6",
+        "8"
+      ],
+      "tourType": "外部のフェス",
+      "audience": true,
+      "eventernoteId": "486243",
+      "untilLLFansHas": {
+        "eventId": "327",
+        "date": "2027-06-13"
+      },
+      "source": "https://www.lovelive-anime.jp/news/01_6868.html"
+    }
+  ]
+}
