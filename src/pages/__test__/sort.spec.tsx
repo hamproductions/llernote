@@ -206,7 +206,7 @@ describe('/sort', () => {
     expect(heading).not.toBeNull();
     // Read-only: no share controls, and a way back to sorting.
     expect(screen.queryByRole('button', { name: /Copy link/i })).toBeNull();
-    expect(screen.getByRole('button', { name: /Back to sorting/i })).not.toBeNull();
+    expect(screen.getByRole('button', { name: /Back to ranking/i })).not.toBeNull();
   });
 
   it('marks tied lives as sharing a rank', async () => {
@@ -240,7 +240,7 @@ describe('/sort', () => {
       await startSort(user);
 
       const [victim] = onScreen();
-      await user.click(screen.getByRole('button', { name: `Retire: ${victim}` }));
+      await user.click(screen.getByRole('button', { name: `Leave out: ${victim}` }));
       await finishSort(user);
 
       expect(screen.getByText(/Your ranking/i)).not.toBeNull();
@@ -252,7 +252,7 @@ describe('/sort', () => {
       first.unmount();
       render(<Page />);
       await waitFor(() => expect(screen.getByText(/2 lives to rank/i)).not.toBeNull());
-      expect(screen.getByRole('button', { name: /1 retired/i })).not.toBeNull();
+      expect(screen.getByRole('button', { name: /1 left out/i })).not.toBeNull();
     });
 
     it('brings a retired live back on undo without un-retiring anything else', async () => {
@@ -261,7 +261,7 @@ describe('/sort', () => {
       await startSort(user);
 
       const [victim] = onScreen();
-      await user.click(screen.getByRole('button', { name: `Retire: ${victim}` }));
+      await user.click(screen.getByRole('button', { name: `Leave out: ${victim}` }));
       expect(JSON.parse(localStorage.getItem('lives-retired') ?? '[]')).toHaveLength(1);
 
       await user.click(screen.getByRole('button', { name: /^Undo$/i }));
@@ -279,13 +279,13 @@ describe('/sort', () => {
       render(<Page />);
 
       await waitFor(() => expect(screen.getByText(/at least two lives/i)).not.toBeNull());
-      await user.click(screen.getByRole('button', { name: /2 retired/i }));
-      await user.click(screen.getByRole('button', { name: 'Restore: Tour Alpha' }));
+      await user.click(screen.getByRole('button', { name: /2 left out/i }));
+      await user.click(screen.getByRole('button', { name: 'Bring back: Tour Alpha' }));
       expect(screen.getByText(/2 lives to rank/i)).not.toBeNull();
 
-      await user.click(screen.getByRole('button', { name: /Restore all/i }));
+      await user.click(screen.getByRole('button', { name: /Bring them all back/i }));
       expect(screen.getByText(/3 lives to rank/i)).not.toBeNull();
-      expect(screen.queryByRole('button', { name: /retired/i })).toBeNull();
+      expect(screen.queryByRole('button', { name: /left out/i })).toBeNull();
     });
   });
 });

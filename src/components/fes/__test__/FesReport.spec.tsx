@@ -48,14 +48,14 @@ describe('FesReport', () => {
   it('renders every section and switches views', async () => {
     const user = userEvent.setup();
     render(<FesReport event={event} days={days} />);
-    expect(screen.getByText(/Findings|ポイント/)).toBeTruthy();
+    expect(screen.getByText(/Highlights|ポイント/)).toBeTruthy();
     expect(screen.getAllByText(/Song time|曲の時間/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Cast time|出演時間/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Day to day|日替わり/).length).toBeGreaterThan(0);
     // the day-to-day tiles come from the audited diff: 24 repeated, 26 dropped, 25 new
     expect(screen.getByText('26')).toBeTruthy();
     expect(screen.getByText('25')).toBeTruthy();
-    await user.click(screen.getByText(/Active only|現役のみ/));
+    await user.click(screen.getByText(/Active series only|現役のみ/));
     await user.click(screen.getAllByText(/^Day 2$/)[0]!);
     expect(screen.getAllByText(/Liella!/).length).toBeGreaterThan(0);
   });

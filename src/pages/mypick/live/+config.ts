@@ -1,5 +1,5 @@
 import type { Config } from 'vike/types';
 
 export default {
-  title: 'MyPick for a Live'
+  title: 'Live MyPick'
 } satisfies Config;

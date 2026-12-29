@@ -395,7 +395,7 @@ export const MyPickGrid = forwardRef<
               lineHeight="1"
               textTransform={exporting ? 'uppercase' : undefined}
             >
-              Selections
+              {t('mypick.title')}
             </Text>
             {editable && !exporting && onChangeRows && (
               <ActionMenu

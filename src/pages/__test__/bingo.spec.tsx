@@ -72,16 +72,16 @@ describe('setlist bingo keeps my cards', () => {
   it('asks before a shared card replaces mine of the same size', async () => {
     store(card(5, 0));
     await open(`#b=${encodeBingo(card(5, 100))}`);
-    await userEvent.click(screen.getByRole('button', { name: 'Copy & edit' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Copy and edit' }));
     expect(stored()).toEqual(card(5, 0));
-    await userEvent.click(screen.getByRole('button', { name: 'Replace my own card?' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Replace your own card?' }));
     expect(stored()).toEqual(card(5, 100));
   });
 
   it('copies a shared card at once when I have none of that size', async () => {
     store(card(4, 0));
     await open(`#b=${encodeBingo(card(5, 100))}`);
-    await userEvent.click(screen.getByRole('button', { name: 'Copy & edit' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Copy and edit' }));
     expect(stored()).toEqual(card(5, 100));
     expect(storedGrid(4)).toEqual(card(4, 0));
   });
@@ -107,7 +107,7 @@ describe('setlist bingo keeps my cards', () => {
     store(card(5, 0));
     localStorage.setItem(KEY, JSON.stringify({ ...card(5, 0), cells: ['1', '2'] }));
     await open();
-    expect(screen.getByText('24 / 24 songs picked')).not.toBeNull();
+    expect(screen.getByText('24 of 24 songs picked')).not.toBeNull();
   });
 });
 
@@ -125,13 +125,13 @@ describe('setlist bingo for a festival held twice', () => {
   it('does not score the February card with the November setlist', async () => {
     store(novemberSongs(`-${FESTIVAL_FEBRUARY}`));
     await open();
-    expect(screen.queryByText(/songs hit/)).toBeNull();
+    expect(screen.queryByText(/songs played/)).toBeNull();
   });
 
   it('still scores the November card', async () => {
     store(novemberSongs(`-${FESTIVAL_NOVEMBER}`));
     await open();
-    expect(screen.getByText(/24 \/ 24 songs hit/)).not.toBeNull();
+    expect(screen.getByText(/24 of 24 songs played/)).not.toBeNull();
   });
 
   it('keeps a day in the list after it has passed', async () => {

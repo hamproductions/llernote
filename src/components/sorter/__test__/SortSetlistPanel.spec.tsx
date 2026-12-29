@@ -188,7 +188,7 @@ describe('SortSetlistPanel', () => {
     renderPanel();
 
     expect(screen.queryByText(/^×\d+$/)).toBeNull();
-    expect(screen.queryAllByText(/^(初視聴|First seen)$/)).toHaveLength(0);
+    expect(screen.queryAllByText(/^(初見|First time heard)$/)).toHaveLength(0);
   });
 
   it('counts how many times the viewer has seen each song, same as the event dialog', () => {
@@ -204,7 +204,7 @@ describe('SortSetlistPanel', () => {
     renderPanel();
 
     // song-1 appears only in this setlist, so this performance is its first witness.
-    expect(screen.getAllByText(/^(初視聴|First seen)$/)).toHaveLength(1);
+    expect(screen.getAllByText(/^(初見|First time heard)$/)).toHaveLength(1);
   });
 
   it('shows no tab strip in performance mode', () => {

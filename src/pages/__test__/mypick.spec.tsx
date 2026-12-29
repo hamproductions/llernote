@@ -77,21 +77,21 @@ describe('replacing my picks', () => {
     myPickStore.set({ config, cells, updatedAt: '' });
     render(<Page />);
     await userEvent.click(screen.getByRole('button', { name: 'Edit grid' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Preset' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Reset to default' }));
     expect(myPickStore.get()?.cells).toEqual(cells);
 
     const dialog = await screen.findByRole('dialog');
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Preset' }));
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Reset to default' }));
     expect(myPickStore.get()?.cells).toEqual({});
   });
 
   it('asks before a slot replaces a grid that is saved nowhere', async () => {
     saveMyPickSlot('Old', { cells: { 'series:3|member': '7' } });
     render(<Page />);
-    await userEvent.click(screen.getByRole('button', { name: 'Slots' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Saved picks' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Load' }));
     expect(myPickStore.get()?.cells).toEqual(picks);
-    expect(screen.getByText(/not saved in a slot/i)).not.toBeNull();
+    expect(screen.getByText(/current grid isn't saved/i)).not.toBeNull();
 
     await userEvent.click(screen.getAllByRole('button', { name: 'Load' }).at(-1)!);
     expect(myPickStore.get()?.cells).toEqual({ 'series:3|member': '7' });
@@ -101,7 +101,7 @@ describe('replacing my picks', () => {
     saveMyPickSlot('Mine', { cells: picks });
     saveMyPickSlot('Old', { cells: { 'series:3|member': '7' } });
     render(<Page />);
-    await userEvent.click(screen.getByRole('button', { name: 'Slots' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Saved picks' }));
     await userEvent.click((await screen.findAllByRole('button', { name: 'Load' }))[1]!);
     expect(myPickStore.get()?.cells).toEqual({ 'series:3|member': '7' });
   });
@@ -109,7 +109,7 @@ describe('replacing my picks', () => {
   it('asks before the current grid replaces a saved one', async () => {
     saveMyPickSlot('Old', { cells: { 'series:3|member': '7' } });
     render(<Page />);
-    await userEvent.click(screen.getByRole('button', { name: 'Slots' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Saved picks' }));
     await userEvent.click(
       await screen.findByRole('button', { name: 'Overwrite with current grid' })
     );
