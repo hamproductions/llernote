@@ -2,8 +2,14 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, audit/bugs-2026-12-29]
   pull_request:
+
+env:
+  DO_NOT_TRACK: '1'
+  NODE_OPTIONS: --max-old-space-size=2048
+  UV_THREADPOOL_SIZE: '2'
+  GOMAXPROCS: '2'
 
 jobs:
   check:
@@ -11,7 +17,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/composite-actions/setup
-      - run: bun lint
+      - run: bunx oxlint src --threads=1 && bunx eslint src --concurrency=1
       - run: bun run type-check
-      - run: bunx vitest run
-      - run: bun run ci:build
+      - run: bunx vitest run --maxWorkers=1 --no-file-parallelism
+      - run: PUBLIC_ENV__BASE_URL=/llernote/ bun run ci:build
+      - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/audit/bugs-2026-12-29'
+        with:
+          name: recovery-browser-dist
+          path: dist/client
+          retention-days: 1
+
+  recovery-browser:
+    if: github.ref == 'refs/heads/audit/bugs-2026-12-29'
+    needs: check
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v8
+        with:
+          name: recovery-browser-dist
+          path: dist/client
+      - run: npm install --prefix "$RUNNER_TEMP/browser-qa" --no-save --ignore-scripts --no-audit --no-fund playwright@1.66.1
+      - run: node "$RUNNER_TEMP/browser-qa/node_modules/playwright/cli.js" install webkit chromium
+      - run: curl -fsS https://raw.githubusercontent.com/hamproductions/vibe-code-creations/27d97ce84fb382ee4267a49d946ffb0e75e2266c/mosaic/service-worker.js -o qa-reference-mosaic-worker.js
+      - name: Verify deployed releases
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/browser-qa/node_modules/playwright/index.mjs" node tools/qa/live-releases.mjs
+      - name: Verify interrupted-data recovery
+        if: always()
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/browser-qa/node_modules/playwright/index.mjs" node tools/qa/recovery.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: recovery-browser-evidence
+          path: qa-results
+          retention-days: 1

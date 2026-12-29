@@ -93,8 +93,8 @@ export default function CommandPalette({
   const performances = usePerformances();
   const performanceById = usePerformanceById();
   const venues = useVenues();
-  const songs = useSongs();
-  const songById = useSongById();
+  const songs = useSongs(open);
+  const songById = useSongById(open);
   const { songAliases, eventAliases } = useAbbreviations();
   const { openEvent, openSong, openVenue, openCostume } = useDetail();
   const [query, setQuery] = useState('');

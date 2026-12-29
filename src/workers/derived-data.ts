@@ -107,8 +107,7 @@ const noAliases = createAbbreviations(EMPTY_ABBREVIATIONS);
 const loadSearchAliases = async (search: string) =>
   search.trim() ? loadAbbreviations().catch(() => noAliases) : noAliases;
 
-self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
-  const request = event.data;
+const handleRequest = async (request: WorkerRequest) => {
   const setlistData = await loadSetlists();
   const { songById } = await loadSongData();
   const setlistsForScope = (scope: Scope) =>
@@ -213,6 +212,32 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
     }
   };
   self.postMessage(response);
+};
+
+let pendingRequest: WorkerRequest | undefined;
+let running = false;
+
+const runPendingRequests = async () => {
+  if (running) return;
+  running = true;
+  try {
+    while (pendingRequest) {
+      const request = pendingRequest;
+      pendingRequest = undefined;
+      try {
+        await handleRequest(request);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  } finally {
+    running = false;
+  }
+};
+
+self.onmessage = (event: MessageEvent<WorkerRequest>) => {
+  pendingRequest = event.data;
+  void runPendingRequests();
 };
 
 export type { WorkerRequest, WorkerResponse };

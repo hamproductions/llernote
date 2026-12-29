@@ -23,12 +23,8 @@ export const useDerivedDataWorker = <T extends RequestType>(
       return;
     }
 
-    const id = ++requestId;
-    const worker =
-      workerRef.current ??
-      new Worker(new URL('../workers/derived-data.ts', import.meta.url), { type: 'module' });
-    workerRef.current = worker;
-    setPending(true);
+    let id = 0;
+    let worker = workerRef.current;
 
     const handleMessage = (event: MessageEvent<WorkerResponse>) => {
       if (event.data.id !== id || event.data.type !== type) return;
@@ -36,11 +32,35 @@ export const useDerivedDataWorker = <T extends RequestType>(
       setPending(false);
     };
 
-    worker.addEventListener('message', handleMessage);
-    worker.postMessage({ id, type, payload: payloadMemo } as RequestFor<T>);
+    const handleError = () => {
+      worker?.removeEventListener('message', handleMessage);
+      worker?.removeEventListener('error', handleError);
+      worker?.terminate();
+      worker = null;
+      workerRef.current = null;
+    };
+    const request = () => {
+      if (!worker) {
+        worker = new Worker(new URL('../workers/derived-data.ts', import.meta.url), {
+          type: 'module'
+        });
+        workerRef.current = worker;
+        worker.addEventListener('message', handleMessage);
+        worker.addEventListener('error', handleError);
+      }
+      id = ++requestId;
+      setPending(true);
+      worker.postMessage({ id, type, payload: payloadMemo } as RequestFor<T>);
+    };
+    worker?.addEventListener('message', handleMessage);
+    worker?.addEventListener('error', handleError);
+    request();
+    window.addEventListener('online', request);
 
     return () => {
-      worker.removeEventListener('message', handleMessage);
+      worker?.removeEventListener('message', handleMessage);
+      worker?.removeEventListener('error', handleError);
+      window.removeEventListener('online', request);
     };
   }, [type, payloadMemo]);
 
