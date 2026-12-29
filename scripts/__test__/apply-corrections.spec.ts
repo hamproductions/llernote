@@ -25,7 +25,11 @@ const corrections: Corrections = {
 
 const llfansData = (): CorrectedData => ({
   songs: [{ id: '452', releasedOn: '2022-07-13' }],
-  performances: [{ id: '139', eventId: '1', date: '2019-12-04' }],
+  tours: [{ id: '327', concerts: [{ venue: { id: '5' } }] }],
+  performances: [
+    { id: '1', eventId: '2', date: '2016-01-11' },
+    { id: '139', eventId: '1', date: '2019-12-04' }
+  ],
   extra: { '1': {} },
   setlists: {
     '139': {
@@ -61,7 +65,7 @@ describe('applyCorrections', () => {
       { startIndex: 0, endIndex: 2 },
       { startIndex: 3, endIndex: 3 }
     ]);
-    expect(data.performances).toContainEqual(day);
+    expect(data.performances).toContainEqual({ ...day, isLocalPerformance: true });
     expect(data.extra['100001']).toEqual({ venueId: '5' });
 
     expect(applyCorrections(data, corrections)).toEqual({ applied: [], stale: [] });
@@ -80,6 +84,56 @@ describe('applyCorrections', () => {
     expect(data.setlists['139'].items).toHaveLength(2);
   });
 
+  test('rejects orphaned show details and setlists even after applying the corrections', () => {
+    const data = llfansData();
+    applyCorrections(data, corrections);
+    data.performances = data.performances.filter((p) => p.id === day.id);
+
+    const { stale } = applyCorrections(data, corrections);
+    expect(stale).toEqual([
+      expect.stringContaining('performance 1'),
+      expect.stringContaining('setlist 139')
+    ]);
+  });
+
+  test.each([0, 1])('checks the original and inserted songs on subsequent builds (%i)', (index) => {
+    const data = llfansData();
+    applyCorrections(data, corrections);
+    data.setlists['139'].items[index].customSongName = 'Changed';
+
+    const { stale } = applyCorrections(data, corrections);
+    expect(stale).toEqual([expect.stringContaining('setlist 139')]);
+    expect(data.setlists['139'].items).toHaveLength(4);
+  });
+
+  test('does not overwrite a different show or discard unrelated high ids', () => {
+    const data = llfansData();
+    const other = { id: day.id, eventId: '3', date: '2027-05-12' };
+    const unrelated = { ...other, id: '100099' };
+    data.performances.push(other, unrelated);
+    data.extra[unrelated.id] = { venueId: '7' };
+
+    const { stale } = applyCorrections(data, corrections);
+    expect(stale).toEqual([expect.stringContaining('performance 100001')]);
+    expect(data.performances).toContainEqual(other);
+    expect(data.performances).toContainEqual(unrelated);
+    expect(data.extra[unrelated.id]).toEqual({ venueId: '7' });
+  });
+
+  test('reports an added day if its tour or venue disappears from LLFans', () => {
+    const data = llfansData();
+    data.tours[0].concerts = [{ venue: { id: '6' } }];
+    expect(applyCorrections(data, corrections).stale).toEqual([
+      expect.stringContaining('performance 100001')
+    ]);
+    data.tours = [];
+    expect(applyCorrections(data, corrections).stale).toEqual([
+      expect.stringContaining('performance 100001')
+    ]);
+    expect(data.performances.map(({ id }) => id)).toEqual(['1', '139']);
+    expect(data.extra[day.id]).toBeUndefined();
+  });
+
   test('reports an added show once LLFans lists the day, and keeps it', () => {
     const data = llfansData();
     data.performances.push({ id: '840', eventId: '327', date: '2027-06-12' });
@@ -87,7 +141,7 @@ describe('applyCorrections', () => {
     expect(applyCorrections(data, corrections).stale).toEqual([
       'performance 100001: LLFans lists the day as 840'
     ]);
-    expect(data.performances.map(({ id }) => id)).toEqual(['139', '840', '100001']);
+    expect(data.performances.map(({ id }) => id)).toEqual(['1', '139', '840', '100001']);
   });
 
   test('removes an added show whose entry is gone', () => {
@@ -95,7 +149,7 @@ describe('applyCorrections', () => {
     applyCorrections(data, corrections);
     applyCorrections(data, { ...corrections, addPerformances: [] });
 
-    expect(data.performances.map(({ id }) => id)).toEqual(['139']);
+    expect(data.performances.map(({ id }) => id)).toEqual(['1', '139']);
     expect(data.extra['100001']).toBeUndefined();
   });
 });

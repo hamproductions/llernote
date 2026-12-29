@@ -7,6 +7,7 @@ export const eventernoteSearchUrl = (performance: Performance) => {
 
 export const llFansEventUrl = (performance: Performance): string | undefined => {
   if (!performance.eventId) return undefined;
+  if (performance.isLocalPerformance) return `https://ll-fans.jp/data/event/${performance.eventId}`;
   const params = new URLSearchParams();
   if (performance.concertId) params.set('concert', performance.concertId);
   params.set('performance', performance.id);
