@@ -1,0 +1,162 @@
+{
+  "songs": {
+    "452": {
+      "set": {
+        "releasedOn": "2022-07-27"
+      },
+      "was": {
+        "releasedOn": "2022-07-13"
+      },
+      "source": "https://www.lovelive-anime.jp/news/01_417.html",
+      "secondSource": "https://lantis.jp/news.php?id=1656587682"
+    },
+    "893": {
+      "set": {
+        "releasedOn": "2026-05-23"
+      },
+      "was": {
+        "releasedOn": null
+      },
+      "source": "https://pylonport.bandainamcomusiclive.co.jp/news/660"
+    },
+    "925": {
+      "set": {
+        "artists": [
+          {
+            "id": "259",
+            "variant": null
+          }
+        ]
+      },
+      "was": {
+        "artists": [
+          {
+            "id": "259",
+            "variant": null
+          },
+          {
+            "id": "259",
+            "variant": null
+          }
+        ]
+      },
+      "source": "https://ll-fans.jp/data/song/925"
+    },
+    "926": {
+      "set": {
+        "artists": [
+          {
+            "id": "260",
+            "variant": null
+          }
+        ]
+      },
+      "was": {
+        "artists": [
+          {
+            "id": "260",
+            "variant": null
+          },
+          {
+            "id": "260",
+            "variant": null
+          }
+        ]
+      },
+      "source": "https://ll-fans.jp/data/song/926"
+    }
+  },
+  "performances": {
+    "1": {
+      "set": {
+        "openTime": "15:00",
+        "startTime": "16:00"
+      },
+      "was": {
+        "openTime": "14:00",
+        "startTime": "15:00"
+      },
+      "source": "https://anime.eiga.com/event/106395/",
+      "secondSource": "https://www.eventernote.com/events/58318"
+    },
+    "720": {
+      "set": {
+        "startTime": "11:45"
+      },
+      "was": {
+        "startTime": "09:30"
+      },
+      "source": "https://www.lovelive-anime.jp/news/01_5468.html"
+    }
+  },
+  "setlists": {
+    "139": {
+      "insert": [
+        {
+          "position": 0,
+          "item": {
+            "id": "correction-139-1",
+            "type": "song",
+            "songId": "",
+            "customSongName": "ジングルベル",
+            "remarks": "AKB48とのコラボ歌唱（クリスマスメドレー）",
+            "isCustomSong": true
+          }
+        }
+      ],
+      "was": [
+        "未来の僕らは知ってるよ"
+      ],
+      "source": "https://johnnysplus.com/post-57990/",
+      "secondSource": "https://www.livefans.jp/events/1208171"
+    }
+  },
+  "addPerformances": [
+    {
+      "info": {
+        "id": "100001",
+        "eventId": "327",
+        "tourName": "ブシロード20周年記念ライブ in 横浜アリーナ",
+        "performanceName": "DAY1",
+        "date": "2027-06-12",
+        "venue": "横浜アリーナ",
+        "seriesIds": [
+          "6",
+          "8"
+        ],
+        "status": "upcoming",
+        "hasSetlist": false
+      },
+      "extra": {
+        "venueId": "5",
+        "tourType": "外部のフェス",
+        "audience": true,
+        "note": "出演: 蓮ノ空女学院スクールアイドルクラブ、いきづらい部！（出演日は未発表）"
+      },
+      "source": "https://www.lovelive-anime.jp/news/01_6868.html"
+    },
+    {
+      "info": {
+        "id": "100002",
+        "eventId": "327",
+        "tourName": "ブシロード20周年記念ライブ in 横浜アリーナ",
+        "performanceName": "DAY2",
+        "date": "2027-06-13",
+        "venue": "横浜アリーナ",
+        "seriesIds": [
+          "6",
+          "8"
+        ],
+        "status": "upcoming",
+        "hasSetlist": false
+      },
+      "extra": {
+        "venueId": "5",
+        "tourType": "外部のフェス",
+        "audience": true,
+        "note": "出演: 蓮ノ空女学院スクールアイドルクラブ、いきづらい部！（出演日は未発表）"
+      },
+      "source": "https://www.lovelive-anime.jp/news/01_6868.html"
+    }
+  ]
+}

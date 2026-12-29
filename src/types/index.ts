@@ -57,6 +57,7 @@ export type PerformanceStatus = 'upcoming' | 'completed';
 
 export interface Performance {
   id: string;
+  isLocalPerformance?: boolean;
   eventId?: string;
   concertId?: string;
   tourName: string;
