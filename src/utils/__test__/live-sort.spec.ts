@@ -343,6 +343,17 @@ describe('buildWitnessBySong', () => {
 
     expect(witness.get('s1')?.count).toBe(1);
   });
+
+  it('keeps the previous date when the first record is an earlier show', () => {
+    const witness = buildWitnessBySong(
+      shows[2]!,
+      [attended('a'), attended('c')],
+      performanceById,
+      setlists
+    );
+
+    expect(songWitnessInfo(witness, 's1', shows[2]!)?.daysSinceSeen).toBe(59);
+  });
 });
 
 describe('songWitnessInfo', () => {

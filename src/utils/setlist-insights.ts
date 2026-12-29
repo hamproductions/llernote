@@ -231,7 +231,11 @@ export const buildWitnessBySong = (
     for (const songId of new Set(songIdsForSetlist(setlist))) {
       const previous = map.get(songId);
       if (!previous) {
-        map.set(songId, { count: 1, firstPerformanceId: attended.id });
+        map.set(songId, {
+          count: 1,
+          firstPerformanceId: attended.id,
+          prevSeenDate: attended.date < performance.date ? attended.date : undefined
+        });
         continue;
       }
       previous.count += 1;
