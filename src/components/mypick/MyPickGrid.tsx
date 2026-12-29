@@ -655,10 +655,14 @@ export const MyPickGrid = forwardRef<
                             <Text
                               fontSize={exporting ? 'xs' : '2xs'}
                               fontWeight="semibold"
-                              letterSpacing="0.08em"
+                              letterSpacing={
+                                exporting ? '0.08em' : { base: 'normal', sm: '0.08em' }
+                              }
                               lineHeight="1.15"
                               textAlign="center"
-                              textTransform="uppercase"
+                              textTransform={
+                                exporting ? 'uppercase' : { base: 'none', sm: 'uppercase' }
+                              }
                               wordBreak="keep-all"
                               lineClamp={2}
                               whiteSpace="normal"
