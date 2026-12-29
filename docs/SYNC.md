@@ -7,7 +7,9 @@ Everything works with zero network after first load. User data is two localStora
 - `llernote-attendance`: `Record<performanceId, AttendanceRecord>`
 - `llernote-mypick`: `MyPick | null`
 
-Manual portability exists today: Stats → Data Management → Export/Import JSON (`BackupData`, `version: 1`).
+Manual portability exists today: Settings → Data Management → Export/Import JSON (`BackupData`, `version: 2`). `entries`
+holds the other LLerNote records as they are (rankings, boards, bingo, games); an import never replaces one that the device
+already has. The raw copy of the error page can be imported too.
 
 ## Sync-ready invariants (already enforced)
 

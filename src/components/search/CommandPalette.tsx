@@ -14,11 +14,12 @@ import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
 import { Kbd } from '~/components/ui/kbd';
 import { useDetail } from '~/components/detail/DetailStack';
-import { getLiveThumb, usePerformanceById, usePerformances, useVenues } from '~/hooks/useData';
+import { sortedPerformances, venueById } from '~/data/core';
+import { getLiveThumb, usePerformanceById, usePerformances } from '~/hooks/useData';
 import { useSongs, useSongById } from '~/hooks/useSongData';
 import { getCostumeSummaries } from '~/utils/costumes';
 import { fuzzySearch, getSearchScore, type SearchableItem } from '~/utils/search';
-import { displayVenueLocation } from '~/utils/venues';
+import { buildVenueSummaries } from '~/utils/venues';
 import { getPicUrl } from '~/utils/assets';
 import { localizedName } from '~/utils/names';
 import { useAbbreviations } from '~/hooks/useAbbreviations';
@@ -92,7 +93,10 @@ export default function CommandPalette({
   const lang = i18n.language;
   const performances = usePerformances();
   const performanceById = usePerformanceById();
-  const venues = useVenues();
+  const venues = useMemo(
+    () => (open ? buildVenueSummaries(sortedPerformances, venueById) : []),
+    [open]
+  );
   const songs = useSongs(open);
   const songById = useSongById(open);
   const { songAliases, eventAliases } = useAbbreviations();
@@ -153,6 +157,7 @@ export default function CommandPalette({
         id: s.id,
         name: s.name,
         englishName: s.englishName,
+        phoneticName: s.phoneticName,
         aliases: songAliases(s.id)
       })),
       q,
@@ -180,7 +185,7 @@ export default function CommandPalette({
         key: `venue-${v.id}`,
         kind: 'venue',
         title: v0.name,
-        subtitle: displayVenueLocation(v0) ?? t('navigation.venues'),
+        subtitle: v0.location ?? t('navigation.venues'),
         open: () => openVenue(v.id)
       });
     }

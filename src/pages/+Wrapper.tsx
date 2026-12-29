@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import ErrorBoundary from '~/components/utils/ErrorBoundary';
 import { SentryProvider } from '~/components/utils/SentryContext';
+import { StorageWarning } from '~/components/utils/StorageWarning';
 import { ColorModeProvider } from '~/context/ColorModeContext';
 import { ToasterProvider } from '~/context/ToasterContext';
 import { getAssetUrl } from '~/utils/assets';
@@ -37,7 +38,10 @@ export function Wrapper({ children }: { children: React.ReactNode }) {
       <SentryProvider>
         <ErrorBoundary>
           <ColorModeProvider>
-            <ToasterProvider>{children}</ToasterProvider>
+            <ToasterProvider>
+              <StorageWarning />
+              {children}
+            </ToasterProvider>
           </ColorModeProvider>
         </ErrorBoundary>
       </SentryProvider>

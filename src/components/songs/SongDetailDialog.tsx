@@ -11,6 +11,7 @@ import { SeriesBadge } from '~/components/events/SeriesBadge';
 import { ScopeTabs } from '~/components/events/ScopeTabs';
 import { scopeMatches, type Scope } from '~/utils/attendance/witness';
 import { useArtistById } from '~/hooks/useArtists';
+import { useToday } from '~/hooks/useToday';
 import { daysFromToday } from '~/utils/event-filter';
 import { localizedName } from '~/utils/names';
 import { fullPerformanceLabel } from '~/utils/performance-label';
@@ -113,6 +114,7 @@ export function SongDetailDialog({
 }) {
   const { t, i18n } = useTranslation();
   const artistById = useArtistById();
+  const today = useToday();
   const [scope, setScope] = useState<Scope>('all');
 
   if (!song) return null;
@@ -134,7 +136,7 @@ export function SongDetailDialog({
     ? heardAt.reduce((a, b) => (a.date >= b.date ? a : b))
     : undefined;
   const relativeDate = (date: string) => {
-    const days = daysFromToday(date);
+    const days = daysFromToday(date, today);
     if (days === 0) return t('events.today');
     if (days > 0) return t('events.days_until', { count: days });
     return t('events.days_ago', { count: Math.abs(days) });

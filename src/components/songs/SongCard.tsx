@@ -5,6 +5,7 @@ import { hasSongThumb } from '~/utils/song-thumbs';
 import { localizedName } from '~/utils/names';
 import { useArtistById } from '~/hooks/useArtists';
 import { clickable } from '~/utils/clickable';
+import { useToday } from '~/hooks/useToday';
 import { daysFromToday } from '~/utils/today';
 import { Text } from '~/components/ui/text';
 import { Badge } from '~/components/ui/badge';
@@ -33,6 +34,7 @@ export function SongCard({
 }) {
   const { t, i18n } = useTranslation();
   const artistById = useArtistById();
+  const today = useToday();
   // Only surface the attendance counts the selected scope is asking about, so the
   // lead badge reflects the active In-person / Remote / All mode.
   const counts = [
@@ -112,7 +114,7 @@ export function SongCard({
             <Text flexShrink={0} color="fg.subtle" fontSize="2xs" fontVariantNumeric="tabular-nums">
               {t('songs.last_performed_on', {
                 date: lastPerformed,
-                count: -daysFromToday(lastPerformed)
+                count: -daysFromToday(lastPerformed, today)
               })}
             </Text>
           ) : (

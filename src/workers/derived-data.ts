@@ -2,7 +2,7 @@ import { buildPerformanceCharacterMap } from '~/utils/performance-cast';
 import { filterEvents, type EventFilters } from '~/utils/event-filter';
 import { filterSongs, type SongFilters } from '~/utils/song-filter';
 import { groupByTour, type TourGroup } from '~/utils/tour';
-import { computeStats, type StatsSummary } from '~/utils/stats';
+import { computeStats, matchesStatsFilters, type StatsSummary } from '~/utils/stats';
 import { tallyAllSongPerformances, tallySongs, type SongTallyEntry } from '~/utils/song-tally';
 import {
   livePerformanceById,
@@ -72,6 +72,8 @@ type WorkerResponse =
       };
     };
 
+type WorkerFailure = { id: number; type: 'failed' };
+
 const performancesForScope = (scope: Scope) =>
   scope === 'inperson'
     ? livePerformances
@@ -84,23 +86,6 @@ const performanceByIdForScope = (scope: Scope) =>
     : scope === 'remote'
       ? remotePerformanceById
       : performanceById;
-
-const statsPerformanceFilter = (
-  performance: Performance,
-  filters: { year: string; seriesId: string; category: string; multiSeries: boolean }
-) => {
-  if (filters.year && !performance.date.startsWith(filters.year)) return false;
-  if (filters.multiSeries || filters.seriesId) {
-    const matchesMulti = filters.multiSeries && performance.seriesIds.length > 1;
-    const matchesSingle =
-      !!filters.seriesId &&
-      performance.seriesIds.length === 1 &&
-      performance.seriesIds[0] === filters.seriesId;
-    if (!matchesMulti && !matchesSingle) return false;
-  }
-  if (filters.category && performance.category !== filters.category) return false;
-  return true;
-};
 
 const noAliases = createAbbreviations(EMPTY_ABBREVIATIONS);
 
@@ -147,11 +132,11 @@ const handleRequest = async (request: WorkerRequest) => {
     const filteredRecords = records.filter((record) => {
       const performance = perfById.get(record.performanceId);
       return performance
-        ? statsPerformanceFilter(performance, { year, seriesId, category, multiSeries })
+        ? matchesStatsFilters(performance, { year, seriesId, category, multiSeries })
         : false;
     });
     const filteredPerformances = performancesForScope(scope).filter((performance) =>
-      statsPerformanceFilter(performance, { year, seriesId, category, multiSeries })
+      matchesStatsFilters(performance, { year, seriesId, category, multiSeries })
     );
     const response: WorkerResponse = {
       id: request.id,
@@ -228,6 +213,7 @@ const runPendingRequests = async () => {
         await handleRequest(request);
       } catch (error) {
         console.error(error);
+        self.postMessage({ id: request.id, type: 'failed' } satisfies WorkerFailure);
       }
     }
   } finally {
@@ -240,4 +226,4 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
   void runPendingRequests();
 };
 
-export type { WorkerRequest, WorkerResponse };
+export type { WorkerFailure, WorkerRequest, WorkerResponse };

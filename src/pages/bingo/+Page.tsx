@@ -56,10 +56,28 @@ import { AbbreviateSwitch } from '~/components/export/AbbreviateSwitch';
 import { OffscreenStage, useOffscreenCapture } from '~/components/export/useOffscreenCapture';
 import { useAbbreviatedExport, useAbbreviations } from '~/hooks/useAbbreviations';
 import { getAliasScore } from '~/utils/abbreviations';
+import { groupByTour } from '~/utils/tour';
+import { useToday } from '~/hooks/useToday';
 
 const STORAGE_KEY = 'llernote:bingo:v1';
+const GRIDS_KEY = `${STORAGE_KEY}:grids`;
 const CARD_FONT =
   'https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap';
+
+const loadGrids = () => {
+  const grids: Record<string, BingoCard> = {};
+  const saved = JSON.parse(localStorage.getItem(GRIDS_KEY) ?? '{}');
+  if (saved && typeof saved === 'object') {
+    for (const [size, value] of Object.entries(saved)) {
+      const card = parseBingo(value);
+      if (card) grids[size] = card;
+    }
+  }
+  return grids;
+};
+
+const sizeOf = (card: BingoCard) => String(Math.sqrt(card.cells.length));
+const hasSongs = (card?: BingoCard) => Boolean(card?.cells.some((id) => id !== null));
 
 const loadCardFont = () =>
   Promise.all(
@@ -86,7 +104,9 @@ export function Page() {
   const [swapSource, setSwapSource] = useState<number | null>(null);
   const [canShareImage, setCanShareImage] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [confirmCopy, setConfirmCopy] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
+  const today = useToday();
   const { songAliases, eventAliases } = useAbbreviations();
   const exportNames = useAbbreviatedExport();
   const { visibleRef, cloneRef, cloneWidth, target } = useOffscreenCapture(exportNames.abbreviate);
@@ -95,7 +115,10 @@ export function Page() {
   const [eventScrollElement, setEventScrollElement] = useState<HTMLDivElement | null>(null);
   const current = shared ?? card;
   const performance = performanceById.get(String(Math.abs(Number(current.performanceId))));
-  const liveDays = sortedPerformances.filter((event) => event.tourName === performance?.tourName);
+  const liveDays =
+    groupByTour(
+      sortedPerformances.filter((event) => event.tourName === performance?.tourName)
+    ).find(({ legs }) => legs.some((event) => event.id === performance?.id))?.legs ?? [];
   const selected = new Set(current.cells.filter((id) => id !== null));
   const gridSize = Math.sqrt(current.cells.length);
   const songTotal = current.cells.length - (current.freeIndex === null ? 0 : 1);
@@ -155,14 +178,10 @@ export function Page() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      const savedGrids = JSON.parse(localStorage.getItem(`${STORAGE_KEY}:grids`) ?? '{}');
-      if (savedGrids && typeof savedGrids === 'object') {
-        for (const [size, value] of Object.entries(savedGrids)) {
-          const saved = parseBingo(value);
-          if (saved) gridDrafts.current[size] = saved;
-        }
-      }
-      const draft = stored ? parseBingo(JSON.parse(stored)) : null;
+      gridDrafts.current = loadGrids();
+      const draft =
+        (stored ? parseBingo(JSON.parse(stored)) : null) ??
+        Object.values(gridDrafts.current).findLast(hasSongs);
       if (draft) {
         setCard(draft);
         setSeriesId(draft.performanceId ? 'live' : '');
@@ -176,6 +195,8 @@ export function Page() {
       setShared(decoded);
       setMessage('');
       setShareLink('');
+      setSwapSource(null);
+      setConfirmCopy(false);
       if (encoded && !decoded) setMessage(t('bingo.invalid'));
     };
     readShare();
@@ -183,14 +204,36 @@ export function Page() {
     return () => window.removeEventListener('hashchange', readShare);
   }, [t]);
 
+  useEffect(() => {
+    const followOtherTab = (event: StorageEvent) => {
+      if (event.key !== GRIDS_KEY) return;
+      try {
+        gridDrafts.current = loadGrids();
+        setCard((own) => gridDrafts.current[sizeOf(own)] ?? own);
+      } catch {
+        setMessage(t('bingo.storage_error'));
+      }
+    };
+    window.addEventListener('storage', followOtherTab);
+    return () => window.removeEventListener('storage', followOtherTab);
+  }, [t]);
+
+  const latestGrids = () => {
+    try {
+      return { ...gridDrafts.current, ...loadGrids() };
+    } catch {
+      return gridDrafts.current;
+    }
+  };
+
   const update = (next: BingoCard) => {
     setCard(next);
     setMessage('');
     setShareLink('');
+    gridDrafts.current = { ...latestGrids(), [sizeOf(next)]: next };
     try {
-      gridDrafts.current[String(Math.sqrt(next.cells.length))] = next;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      localStorage.setItem(`${STORAGE_KEY}:grids`, JSON.stringify(gridDrafts.current));
+      localStorage.setItem(GRIDS_KEY, JSON.stringify(gridDrafts.current));
     } catch {
       setMessage(t('bingo.storage_error'));
     }
@@ -230,7 +273,6 @@ export function Page() {
   }, [data, query, seriesId, categories, performance, songAliases]);
   const events = useMemo(() => {
     const search = eventQuery.trim().toLocaleLowerCase();
-    const today = new Date().toLocaleDateString('sv-SE');
     return [
       ...new Map(
         sortedPerformances
@@ -244,7 +286,7 @@ export function Page() {
           getAliasScore(eventAliases(event.eventId), search) > 0
       )
       .toSorted((a, b) => a.date.localeCompare(b.date));
-  }, [eventQuery, current.performanceId, eventAliases]);
+  }, [eventQuery, current.performanceId, eventAliases, today]);
 
   const songVirtualizer = useVirtualizer({
     count: results.length,
@@ -289,6 +331,23 @@ export function Page() {
       setSwapSource(null);
     }
     setActive(index);
+  };
+
+  const copyShared = () => {
+    if (!shared) return;
+    const replacesOwn = [card, latestGrids()[sizeOf(shared)]].some(
+      (own) =>
+        hasSongs(own) && sizeOf(own) === sizeOf(shared) && own.cells.join() !== shared.cells.join()
+    );
+    if (replacesOwn && !confirmCopy) {
+      setConfirmCopy(true);
+      return;
+    }
+    setConfirmCopy(false);
+    update({ ...shared, cells: [...shared.cells] });
+    setSeriesId(shared.performanceId ? 'live' : '');
+    setShared(null);
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
   };
 
   const shareUrl = () => {
@@ -846,11 +905,7 @@ export function Page() {
                                 '#e4007f')
                               : '#e4007f';
                           const dates = sortedPerformances
-                            .filter(
-                              (day) =>
-                                day.tourName === event.tourName &&
-                                day.date >= new Date().toLocaleDateString('sv-SE')
-                            )
+                            .filter((day) => day.tourName === event.tourName && day.date >= today)
                             .map((day) => day.date)
                             .toSorted();
                           return (
@@ -945,24 +1000,16 @@ export function Page() {
                   <HStack gap="1" flexWrap="wrap">
                     <Button
                       size="sm"
-                      onClick={() => {
-                        update({ ...shared, cells: [...shared.cells] });
-                        setSeriesId(shared.performanceId ? 'live' : '');
-                        setShared(null);
-                        window.history.replaceState(
-                          null,
-                          '',
-                          window.location.pathname + window.location.search
-                        );
-                      }}
+                      onClick={copyShared}
+                      onBlur={() => setConfirmCopy(false)}
                       style={{
-                        background: skin.pink,
-                        color: foregroundFor(skin.pink)
+                        background: confirmCopy ? '#dc2626' : skin.pink,
+                        color: confirmCopy ? '#ffffff' : foregroundFor(skin.pink)
                       }}
                       borderRadius="full"
                       fontWeight="500"
                     >
-                      {t('bingo.copy')}
+                      {t(confirmCopy ? 'bingo.copy_confirm' : 'bingo.copy')}
                     </Button>
                     <Button
                       size="sm"
@@ -1056,11 +1103,7 @@ export function Page() {
                           options={[
                             { value: 'any', label: t('bingo.any_day') },
                             ...liveDays
-                              .filter(
-                                (day) =>
-                                  day.date >= new Date().toLocaleDateString('sv-SE') &&
-                                  !day.canceled
-                              )
+                              .filter((day) => !day.canceled)
                               .map((day) => ({
                                 value: day.id,
                                 label: `${day.date} ${day.performanceName ?? day.concertName ?? ''}`
@@ -1084,8 +1127,9 @@ export function Page() {
                           type="button"
                           aria-pressed={gridSize === size}
                           onClick={() => {
+                            setSwapSource(null);
                             gridDrafts.current[String(gridSize)] = current;
-                            const saved = gridDrafts.current[String(size)];
+                            const saved = latestGrids()[String(size)];
                             if (saved) {
                               update({ ...saved, performanceId: current.performanceId });
                               setActive(0);

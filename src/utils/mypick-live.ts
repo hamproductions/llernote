@@ -173,6 +173,11 @@ export function createEmptyLiveState(performanceIds: string[]): MyPickLiveState 
   return { performanceIds, awards: {}, unitPicks: {}, customAwards: [] };
 }
 
+export const hasLivePicks = (state: Partial<MyPickLiveState> | null | undefined) =>
+  [state?.awards, state?.unitPicks, state?.customAwards].some(
+    (part) => Object.keys(part ?? {}).length > 0
+  );
+
 /** Read performance ids from stored state, migrating the legacy single-id shape. */
 export function statePerformanceIds(
   state: { performanceIds?: string[]; performanceId?: string } | null | undefined

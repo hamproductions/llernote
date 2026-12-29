@@ -1,9 +1,14 @@
 import type { Performance } from '~/types';
 
-export const todayString = () => {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-};
+const DAY = 86_400_000;
+const JAPAN_OFFSET = 9 * 3_600_000;
+
+export const japaneseDay = (time: number) =>
+  new Date(time + JAPAN_OFFSET).toISOString().slice(0, 10);
+
+export const todayString = () => japaneseDay(Date.now());
+
+export const msUntilTomorrow = () => DAY - ((Date.now() + JAPAN_OFFSET) % DAY);
 
 export const isFutureEvent = (performance: Performance, today = todayString()) =>
   performance.date > today;
@@ -14,4 +19,6 @@ const toUtc = (date: string) => {
 };
 
 export const daysFromToday = (date: string, today = todayString()) =>
-  Math.round((toUtc(date) - toUtc(today)) / 86400000);
+  Math.round((toUtc(date) - toUtc(today)) / DAY);
+
+export const dayBefore = (date: string) => new Date(toUtc(date) - DAY).toISOString().slice(0, 10);

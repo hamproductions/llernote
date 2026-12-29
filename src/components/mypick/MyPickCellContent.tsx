@@ -4,7 +4,8 @@ import { FaMusic } from 'react-icons/fa6';
 import { Box, Center, Stack } from 'styled-system/jsx';
 import { EXPORT_THEME } from './mypick-theme';
 import { Text } from '~/components/ui/text';
-import { getLiveThumb, usePerformanceById } from '~/hooks/useData';
+import { performanceById } from '~/data/core';
+import { getLiveThumb } from '~/hooks/useData';
 import { useSongById } from '~/hooks/useSongData';
 import { useCharacters } from '~/hooks/useCharacterData';
 import { getPicUrl } from '~/utils/assets';
@@ -99,7 +100,6 @@ export function CellContent({
   const { i18n } = useTranslation();
   const characters = useCharacters();
   const songById = useSongById();
-  const performanceById = usePerformanceById();
 
   if (column.type === 'member' || (column.type === 'slot' && column.slot === 'cast')) {
     const character = characters.find((c) => c.id === pickedId);

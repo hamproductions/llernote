@@ -8,10 +8,12 @@ import { SectionHeading } from '~/components/layout/SectionHeading';
 import { FesEventPicker } from '~/components/fes/FesEventPicker';
 import { FesReport } from '~/components/fes/FesReport';
 import { useFesDays, useFesEvents } from '~/hooks/useFesReport';
+import { useAllSetlists } from '~/hooks/useSetlists';
 
 export default function Page() {
   const { t } = useTranslation();
   const events = useFesEvents();
+  const isLoading = Object.keys(useAllSetlists()).length === 0;
   const [picked, setPicked] = useState<string>();
   const event = events.find((e) => e.key === picked) ?? events[0];
   const days = useFesDays(event);
@@ -24,7 +26,9 @@ export default function Page() {
         <Text maxW="3xl" color="fg.muted">
           {t('fes.subtitle')}
         </Text>
-        {events.length === 0 ? (
+        {isLoading ? (
+          <Skeleton h="96" />
+        ) : events.length === 0 ? (
           <Text color="fg.muted">{t('fes.no_events')}</Text>
         ) : (
           <>

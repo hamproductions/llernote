@@ -22,8 +22,11 @@ Win when guessed correctly (or run out of guesses). Daily puzzle is the same for
 
 ## Daily seed
 
-- `seededIndex(dateStr) = hash("YYYY-MM-DD") % N` (deterministic string hash, no Math.random).
-- Today's local date (project "today" is fine). Everyone on the same date → same target.
+- `dailyAnswer(day, pool)`: every show draws `hash("YYYY-MM-DD#performanceId")` and the highest wins. A new setlist
+  moves hardly any day to another show (no `% N`, which moved every day).
+- The day is the Japanese day (`todayString`). Everyone on the same date → same target.
+- A page left open turns to the new day at midnight in Japan (`useToday`). A puzzle with guesses can still be
+  finished and counts for its own day.
 - After finishing, offer **Practice / Random** (seed from a counter, not date) — secondary.
 
 ## Attribute comparison grid (per guess)

@@ -10,9 +10,10 @@ import { PickDialog, type PickItem } from '~/components/mypick/PickDialog';
 import { LivePickerDialog } from '~/components/mypick/LivePickerDialog';
 import { LiveMyPickBoard, type BoardCard } from '~/components/mypick/LiveMyPickBoard';
 import { EXPORT_BG } from '~/components/mypick/mypick-theme';
-import { usePerformanceById, useSeriesById } from '~/hooks/useData';
+import { performanceById } from '~/data/core';
+import { useSeriesById } from '~/hooks/useData';
 import { useArtistById } from '~/hooks/useArtists';
-import { useSetlists } from '~/hooks/useSetlists';
+import { useAllSetlists } from '~/hooks/useSetlists';
 import { useSongById } from '~/hooks/useSongData';
 import { useLocalStorage } from '~/hooks/useLocalStorage';
 import { useToaster } from '~/context/ToasterContext';
@@ -25,7 +26,7 @@ import { shortLiveBoard } from '~/utils/mypick-live-export';
 import { useAbbreviatedExport, useAbbreviations } from '~/hooks/useAbbreviations';
 import { LiveMyPickActions } from '~/components/mypick/LiveMyPickActions';
 import { OffscreenStage, useOffscreenCapture } from '~/components/export/useOffscreenCapture';
-import { statePerformanceIds, liveHeader } from '~/utils/mypick-live';
+import { hasLivePicks, statePerformanceIds, liveHeader } from '~/utils/mypick-live';
 import {
   BUILTIN_AWARDS,
   buildUnitGroups,
@@ -51,8 +52,7 @@ export default function Page() {
   const songById = useSongById();
   const artistById = useArtistById();
   const seriesById = useSeriesById();
-  const performanceById = usePerformanceById();
-  const setlists = useSetlists();
+  const setlists = useAllSetlists();
 
   const [state, setState] = useLocalStorage<MyPickLiveState>(STORAGE_KEY);
   const [livePickerOpen, setLivePickerOpen] = useState(false);
@@ -71,7 +71,7 @@ export default function Page() {
   );
   const performances = useMemo(
     () => performanceIds.map((id) => performanceById.get(id)).filter((p): p is Performance => !!p),
-    [performanceIds, performanceById]
+    [performanceIds]
   );
 
   const seriesColor = (ids?: (string | number)[]): string | undefined => {
@@ -196,9 +196,13 @@ export default function Page() {
     BUILTIN_AWARDS.find((a) => a.key === key)?.kind ?? 'song';
 
   const handleConfirmSelection = (ids: string[]) => {
-    // Reuse existing picks only when the exact same performances are chosen;
-    // otherwise reset since the available songs/units change.
     if ([...ids].sort().join(',') === [...performanceIds].sort().join(',')) return;
+    // Added performances only add songs and units, so the picks still fit.
+    if (liveState && performanceIds.every((id) => ids.includes(id))) {
+      setState({ ...liveState, performanceIds: ids });
+      return;
+    }
+    if (hasLivePicks(liveState) && !window.confirm(t('mypick_live.change_live_confirm'))) return;
     setState(createEmptyLiveState(ids));
   };
 

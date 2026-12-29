@@ -1,4 +1,5 @@
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
+import { getAssetUrl } from './assets';
 import type { MyPickLiveState } from '~/types/mypick-live';
 
 // Compact wire format so live-MyPick share URLs stay short. This is a separate
@@ -53,8 +54,5 @@ export function decodeMyPickLive(encoded: string | null | undefined): MyPickLive
   }
 }
 
-export const myPickLiveShareUrl = (encoded: string) => {
-  const base = import.meta.env.PUBLIC_ENV__BASE_URL ?? '/';
-  const path = `${base}mypick/live/share`.replace(/\/{2,}/g, '/');
-  return `${window.location.origin}${path}?d=${encoded}`;
-};
+export const myPickLiveShareUrl = (encoded: string) =>
+  `${window.location.origin}${getAssetUrl('/mypick/live/share')}?d=${encoded}`;

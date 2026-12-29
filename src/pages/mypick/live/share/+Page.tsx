@@ -1,14 +1,16 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import isEqual from 'lodash-es/isEqual';
 import { join } from 'path-browserify';
 import { HStack, Stack } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
 import { Text } from '~/components/ui/text';
 import { Metadata } from '~/components/layout/Metadata';
 import { LiveMyPickBoard, type BoardCard } from '~/components/mypick/LiveMyPickBoard';
-import { usePerformanceById, useSeriesById } from '~/hooks/useData';
+import { performanceById } from '~/data/core';
+import { useSeriesById } from '~/hooks/useData';
 import { useArtistById } from '~/hooks/useArtists';
-import { useSetlists } from '~/hooks/useSetlists';
+import { useAllSetlists } from '~/hooks/useSetlists';
 import { useSongById } from '~/hooks/useSongData';
 import { LocalStorage } from '~/hooks/useLocalStorage';
 import { localizedName } from '~/utils/names';
@@ -20,11 +22,12 @@ import {
   buildUnitGroups,
   getLiveCostumesForPerformances,
   getLiveSongEntriesForPerformances,
+  hasLivePicks,
   liveHeader
 } from '~/utils/mypick-live';
 import { decodeMyPickLive } from '~/utils/mypick-live-share';
 import type { Artist, Performance, Song } from '~/types';
-import type { MyPickValue } from '~/types/mypick-live';
+import type { MyPickLiveState, MyPickValue } from '~/types/mypick-live';
 
 const STORAGE_KEY = 'mypick-live-state';
 
@@ -33,8 +36,7 @@ export default function Page() {
   const songById = useSongById();
   const artistById = useArtistById();
   const seriesById = useSeriesById();
-  const performanceById = usePerformanceById();
-  const setlists = useSetlists();
+  const setlists = useAllSetlists();
 
   const shared = useMemo(() => {
     const params = new URLSearchParams(import.meta.env.SSR ? '' : window.location.search);
@@ -48,7 +50,7 @@ export default function Page() {
       (performanceIdsKey ? performanceIdsKey.split(',') : [])
         .map((id) => performanceById.get(id))
         .filter((p): p is Performance => !!p),
-    [performanceIdsKey, performanceById]
+    [performanceIdsKey]
   );
 
   const seriesColor = (ids?: (string | number)[]): string | undefined => {
@@ -126,7 +128,12 @@ export default function Page() {
     : [];
 
   const makeOwn = () => {
-    if (shared) new LocalStorage(STORAGE_KEY).value = shared;
+    if (!shared) return;
+    const storage = new LocalStorage<MyPickLiveState>(STORAGE_KEY);
+    const own = storage.value;
+    const losesPicks = hasLivePicks(own) && !isEqual(own, shared);
+    if (losesPicks && !window.confirm(t('mypick_live.replace_confirm'))) return;
+    storage.value = shared;
     window.location.href = join(import.meta.env.PUBLIC_ENV__BASE_URL ?? '/', 'mypick/live');
   };
 

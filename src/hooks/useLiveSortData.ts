@@ -222,6 +222,7 @@ export const useLiveSortData = (filters: LiveSortFilters, unit: SortUnit) => {
   useEffect(() => {
     if (!currentPair) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
       // Don't hijack arrows while a dialog (e.g. the song detail modal) is focused,
       // or while the user is typing in the filter bar.
       const target = event.target as HTMLElement | null;

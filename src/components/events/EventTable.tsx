@@ -9,6 +9,7 @@ import { Text } from '~/components/ui/text';
 import { SeriesBadge } from './SeriesBadge';
 import { AttendanceButtons } from './AttendanceButtons';
 import { VenueText } from './VenueText';
+import { useToday } from '~/hooks/useToday';
 import { daysFromToday, isFutureEvent } from '~/utils/event-filter';
 import { eventernoteSearchUrl } from '~/utils/share';
 import { clickable, focusRing } from '~/utils/clickable';
@@ -29,6 +30,7 @@ export function EventTable({
   onSort?: () => void;
 }) {
   const { t } = useTranslation();
+  const today = useToday();
   const [asc, setAsc] = useState(false);
 
   const rows = [...performances]
@@ -79,11 +81,11 @@ export function EventTable({
                   {p.date}
                 </Text>
                 <Text color="fg.subtle" fontSize="2xs">
-                  {daysFromToday(p.date) > 0
-                    ? t('events.days_until', { count: daysFromToday(p.date) })
-                    : daysFromToday(p.date) === 0
+                  {daysFromToday(p.date, today) > 0
+                    ? t('events.days_until', { count: daysFromToday(p.date, today) })
+                    : daysFromToday(p.date, today) === 0
                       ? t('events.today')
-                      : t('events.days_ago', { count: Math.abs(daysFromToday(p.date)) })}
+                      : t('events.days_ago', { count: Math.abs(daysFromToday(p.date, today)) })}
                 </Text>
               </Table.Cell>
               <Table.Cell maxW="md">
@@ -127,7 +129,7 @@ export function EventTable({
                   <AttendanceButtons
                     performanceId={p.id}
                     category={p.category}
-                    future={isFutureEvent(p)}
+                    future={isFutureEvent(p, today)}
                     iconOnly
                   />
                   {p.hasSetlist && (

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type DependencyList } from 'react';
-import type { WorkerRequest, WorkerResponse } from '~/workers/derived-data';
+import { RETRY_MS } from './useAsyncData';
+import type { WorkerFailure, WorkerRequest, WorkerResponse } from '~/workers/derived-data';
 
 type RequestType = WorkerRequest['type'];
 type RequestFor<T extends RequestType> = Extract<WorkerRequest, { type: T }>;
@@ -24,10 +25,17 @@ export const useDerivedDataWorker = <T extends RequestType>(
     }
 
     let id = 0;
+    let later: ReturnType<typeof setTimeout> | undefined;
     let worker = workerRef.current;
 
-    const handleMessage = (event: MessageEvent<WorkerResponse>) => {
-      if (event.data.id !== id || event.data.type !== type) return;
+    const handleMessage = (event: MessageEvent<WorkerResponse | WorkerFailure>) => {
+      if (event.data.id !== id) return;
+      if (event.data.type === 'failed') {
+        clearTimeout(later);
+        later = setTimeout(request, RETRY_MS);
+        return;
+      }
+      if (event.data.type !== type) return;
       setResult(event.data.result);
       setPending(false);
     };
@@ -58,6 +66,7 @@ export const useDerivedDataWorker = <T extends RequestType>(
     window.addEventListener('online', request);
 
     return () => {
+      clearTimeout(later);
       worker?.removeEventListener('message', handleMessage);
       worker?.removeEventListener('error', handleError);
       window.removeEventListener('online', request);

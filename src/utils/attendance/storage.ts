@@ -9,6 +9,7 @@ import type {
   MyPickSaveSlots
 } from '~/types/attendance';
 import { columnKey, rowKey } from '~/types/attendance';
+import { getBackupEntries, isRawCopy, restoreEntries } from '~/utils/local-data';
 
 const BACKUP_VERSION = 2;
 
@@ -45,8 +46,9 @@ export class SyncedStore<T> {
   }
 
   set(value: T) {
-    this.cache = value;
     this.storage.value = value;
+    this.cache = value;
+    this.loaded = true;
     this.notify();
   }
 
@@ -198,6 +200,29 @@ export const saveMyPickSlot = (name: string, snapshot: MyPickSnapshot): MyPickSa
   return slot;
 };
 
+const contentOf = ({ config, cells }: MyPickSnapshot) =>
+  JSON.stringify([
+    config?.rows.map(rowKey),
+    config?.columns.map(columnKey),
+    Object.entries(cells)
+      .filter(([, value]) => value != null)
+      .toSorted(([a], [b]) => a.localeCompare(b))
+  ]);
+
+export const sameMyPick = (a: MyPickSnapshot, b: MyPickSnapshot) => contentOf(a) === contentOf(b);
+
+export const isMyPickSaved = (snapshot: MyPickSnapshot) =>
+  myPickSlotsStore.get().slots.some((slot) => sameMyPick(slot, snapshot));
+
+/** Returns whether a new slot was needed. */
+export const keepMyPickInSlot = (name: string) => {
+  const own = myPickStore.get();
+  const isNew = own !== null && !isMyPickSaved(own);
+  if (isNew) saveMyPickSlot(name, own);
+  setActiveMyPickSlot(null);
+  return isNew;
+};
+
 export const renameMyPickSlot = (id: string, name: string) => {
   const prev = myPickSlotsStore.get();
   myPickSlotsStore.set({
@@ -254,15 +279,45 @@ const isValidRecord = (record: unknown): record is AttendanceRecord => {
   );
 };
 
+const MERGED_KEYS = [attendanceStore.key, myPickStore.key, myPickSlotsStore.key];
+
 export const exportBackup = (): BackupData => ({
   version: BACKUP_VERSION,
   exportedAt: new Date().toISOString(),
   attendance: attendanceStore.get(),
   myPick: myPickStore.get(),
-  myPickSlots: myPickSlotsStore.get()
+  myPickSlots: myPickSlotsStore.get(),
+  entries: getBackupEntries(MERGED_KEYS)
 });
 
-export const importBackup = (data: BackupData) => {
+const parseEntry = (text: unknown) => {
+  try {
+    return typeof text === 'string' ? JSON.parse(text) : null;
+  } catch {
+    return null;
+  }
+};
+
+/** The copy the error page saves holds the browser entries as they are. */
+const fromRawCopy = (raw: Record<string, unknown>): BackupData => ({
+  version: BACKUP_VERSION,
+  exportedAt: '',
+  attendance: parseEntry(raw[attendanceStore.key]) ?? {},
+  myPick: parseEntry(raw[myPickStore.key]),
+  myPickSlots: parseEntry(raw[myPickSlotsStore.key]),
+  entries: Object.fromEntries(
+    Object.entries(raw).filter(
+      (entry): entry is [string, string] =>
+        !MERGED_KEYS.includes(entry[0]) && typeof entry[1] === 'string'
+    )
+  )
+});
+
+/** Returns whether something in the backup was left out because this device already has its own. */
+export const importBackup = (backup: BackupData | Record<string, unknown>): boolean => {
+  const data = (
+    isRawCopy(backup) ? fromRawCopy(backup as Record<string, unknown>) : backup
+  ) as BackupData;
   if (
     typeof data !== 'object' ||
     data === null ||
@@ -320,4 +375,6 @@ export const importBackup = (data: BackupData) => {
       activeId: current.activeId ?? incomingSlots.activeId ?? null
     });
   }
+
+  return restoreEntries(data.entries ?? {});
 };

@@ -9,7 +9,8 @@ import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
 import { useMyPickSlots } from '~/hooks/useAttendance';
 import { useToaster } from '~/context/ToasterContext';
-import type { MyPickSnapshot } from '~/utils/attendance/storage';
+import { isMyPickSaved, sameMyPick, type MyPickSnapshot } from '~/utils/attendance/storage';
+import type { MyPickSaveSlot } from '~/types/attendance';
 import { isEnter } from '~/utils/keyboard';
 
 interface MyPickSlotsDialogProps {
@@ -18,6 +19,8 @@ interface MyPickSlotsDialogProps {
   current: MyPickSnapshot;
   onLoad: (snapshot: MyPickSnapshot) => void;
 }
+
+type SlotAction = 'load' | 'overwrite' | 'delete';
 
 const countPicks = (cells: Record<string, string | null>) =>
   Object.values(cells).filter((value) => value != null).length;
@@ -37,7 +40,7 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
   const [newName, setNewName] = useState('');
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState('');
-  const [confirmingDeleteId, setConfirmingDeleteId] = useState<string | null>(null);
+  const [confirming, setConfirming] = useState<{ id: string; action: SlotAction } | null>(null);
 
   const formatDate = (iso: string) => new Date(iso).toLocaleDateString(i18n.language);
 
@@ -47,17 +50,17 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
     toast({ title: t('mypick.slots.saved'), type: 'success' });
   };
 
-  const handleLoad = (id: string) => {
-    const slot = slots.find((s) => s.id === id);
-    if (!slot) return;
+  const handleLoad = (slot: MyPickSaveSlot) => {
+    setConfirming(null);
     onLoad({ config: slot.config, cells: slot.cells });
     setActiveMyPickSlot(slot.id);
     toast({ title: t('mypick.slots.loaded', { name: slot.name }), type: 'success' });
     onOpenChange(false);
   };
 
-  const handleOverwrite = (id: string) => {
-    overwriteMyPickSlot(id, current);
+  const handleOverwrite = (slot: MyPickSaveSlot) => {
+    setConfirming(null);
+    overwriteMyPickSlot(slot.id, current);
     toast({ title: t('mypick.slots.overwritten'), type: 'success' });
   };
 
@@ -67,10 +70,22 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
     setRenameValue('');
   };
 
-  const handleDelete = (id: string) => {
-    deleteMyPickSlot(id);
-    setConfirmingDeleteId(null);
+  const handleDelete = (slot: MyPickSaveSlot) => {
+    setConfirming(null);
+    deleteMyPickSlot(slot.id);
     toast({ title: t('mypick.slots.deleted'), type: 'success' });
+  };
+
+  const handlers = { load: handleLoad, overwrite: handleOverwrite, delete: handleDelete };
+
+  const request = (action: SlotAction, slot: MyPickSaveSlot) => {
+    const losesPicks =
+      action === 'delete' ||
+      (action === 'load'
+        ? countPicks(current.cells) > 0 && !isMyPickSaved(current)
+        : countPicks(slot.cells) > 0 && !sameMyPick(slot, current));
+    if (losesPicks) setConfirming({ id: slot.id, action });
+    else handlers[action](slot);
   };
 
   return (
@@ -110,7 +125,7 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
               {slots.map((slot) => {
                 const isActive = slot.id === activeId;
                 const isRenaming = slot.id === renamingId;
-                const isConfirming = slot.id === confirmingDeleteId;
+                const confirmedAction = slot.id === confirming?.id ? confirming.action : undefined;
                 return (
                   <Stack
                     key={slot.id}
@@ -171,7 +186,7 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
                           </Text>
                         </Stack>
                         <HStack gap="1" flexShrink="0">
-                          <Button size="xs" variant="subtle" onClick={() => handleLoad(slot.id)}>
+                          <Button size="xs" variant="subtle" onClick={() => request('load', slot)}>
                             {t('mypick.slots.load')}
                           </Button>
                           <IconButton
@@ -179,7 +194,7 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
                             title={t('mypick.slots.overwrite')}
                             size="xs"
                             variant="ghost"
-                            onClick={() => handleOverwrite(slot.id)}
+                            onClick={() => request('overwrite', slot)}
                           >
                             <FaUpload />
                           </IconButton>
@@ -200,7 +215,7 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
                             title={t('mypick.slots.delete')}
                             size="xs"
                             variant="ghost"
-                            onClick={() => setConfirmingDeleteId(slot.id)}
+                            onClick={() => request('delete', slot)}
                             color="fg.error"
                           >
                             <FaTrash />
@@ -209,20 +224,20 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
                       </HStack>
                     )}
 
-                    {isConfirming && (
+                    {confirmedAction && (
                       <HStack gap="2" justifyContent="flex-end">
                         <Text mr="auto" color="fg.muted" fontSize="xs">
-                          {t('mypick.slots.delete_confirm')}
+                          {t(`mypick.slots.${confirmedAction}_confirm`)}
                         </Text>
-                        <Button
-                          size="xs"
-                          variant="ghost"
-                          onClick={() => setConfirmingDeleteId(null)}
-                        >
+                        <Button size="xs" variant="ghost" onClick={() => setConfirming(null)}>
                           {t('common.cancel')}
                         </Button>
-                        <Button size="xs" onClick={() => handleDelete(slot.id)} colorPalette="red">
-                          {t('mypick.slots.delete')}
+                        <Button
+                          size="xs"
+                          onClick={() => handlers[confirmedAction](slot)}
+                          colorPalette="red"
+                        >
+                          {t(`mypick.slots.${confirmedAction}`)}
                         </Button>
                       </HStack>
                     )}

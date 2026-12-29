@@ -6,6 +6,7 @@ import {
   type SetStateAction,
   useCallback
 } from 'react';
+import { writeStorage } from '~/utils/write-storage';
 
 type NullOrUndefinedAble<T> = T | null | undefined;
 export class LocalStorage<T = unknown> {
@@ -22,7 +23,7 @@ export class LocalStorage<T = unknown> {
 
   set value(value: NullOrUndefinedAble<T>) {
     if (value != null) {
-      localStorage.setItem(this.key, JSON.stringify(value));
+      writeStorage(this.key, JSON.stringify(value));
     } else {
       localStorage.removeItem(this.key);
     }
@@ -45,7 +46,11 @@ export const useLocalStorage = function <T>(
       setData((prev) => {
         //@ts-expect-error force convert to function
         const newData = typeof s === 'function' ? s.call(s, prev) : s;
-        storage.current.value = newData;
+        try {
+          storage.current.value = newData;
+        } catch (error) {
+          console.error(error);
+        }
         return newData;
       });
     },

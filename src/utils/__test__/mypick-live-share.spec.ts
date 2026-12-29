@@ -1,6 +1,6 @@
 import { compressToEncodedURIComponent } from 'lz-string';
-import { describe, expect, it } from 'vitest';
-import { decodeMyPickLive, encodeMyPickLive } from '../mypick-live-share';
+import { describe, expect, it, vi } from 'vitest';
+import { decodeMyPickLive, encodeMyPickLive, myPickLiveShareUrl } from '../mypick-live-share';
 import type { MyPickLiveState } from '~/types/mypick-live';
 
 describe('mypick live share', () => {
@@ -33,6 +33,12 @@ describe('mypick live share', () => {
       customAwards: []
     });
     expect(encodeURIComponent(encoded)).toBe(encoded);
+  });
+
+  it.each(['/llernote', '/llernote/'])('links to the shared board below %s', (base) => {
+    vi.stubEnv('PUBLIC_ENV__BASE_URL', base);
+    expect(myPickLiveShareUrl('DATA')).toBe('http://localhost/llernote/mypick/live/share?d=DATA');
+    vi.unstubAllEnvs();
   });
 
   it('returns null for empty or malformed input', () => {

@@ -2,6 +2,7 @@ import type { AttendanceRecord } from '~/types/attendance';
 import type { Performance, Setlist, VenueInfo } from '~/types';
 import { hasUsableVenueInfo, venueKey } from './venues';
 import { isWitnessed } from './attendance/witness';
+import { todayString } from './today';
 
 export interface StatsSummary {
   attendedCount: number;
@@ -32,6 +33,27 @@ export interface StatsSummary {
   }[];
 }
 
+export interface StatsFilters {
+  year: string;
+  seriesId: string;
+  category: string;
+  multiSeries: boolean;
+}
+
+export const matchesStatsFilters = (performance: Performance, filters: StatsFilters) => {
+  if (filters.year && !performance.date.startsWith(filters.year)) return false;
+  if (filters.multiSeries || filters.seriesId) {
+    const matchesMulti = filters.multiSeries && performance.seriesIds.length > 1;
+    const matchesSingle =
+      !!filters.seriesId &&
+      performance.seriesIds.length === 1 &&
+      performance.seriesIds[0] === filters.seriesId;
+    if (!matchesMulti && !matchesSingle) return false;
+  }
+  if (filters.category && performance.category !== filters.category) return false;
+  return true;
+};
+
 export const computeStats = (
   records: AttendanceRecord[],
   performanceById: Map<string, Performance>,
@@ -39,10 +61,7 @@ export const computeStats = (
   performances: Performance[] = [...performanceById.values()],
   venueById: Map<string, VenueInfo> = new Map()
 ): StatsSummary => {
-  const today = (() => {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  })();
+  const today = todayString();
   const activeRecords = records.filter((r) => !r.deleted);
   const recordByPerformanceId = new Map(activeRecords.map((r) => [r.performanceId, r]));
   const attended = records

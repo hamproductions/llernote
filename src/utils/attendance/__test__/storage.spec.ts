@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   attendanceStore,
   deleteMyPickSlot,
@@ -128,6 +128,74 @@ describe('attendance storage', () => {
 
   it('rejects invalid backup data', () => {
     expect(() => importBackup(JSON.parse('"garbage"'))).toThrow();
+    expect(() => importBackup({ some: 'file' })).toThrow();
+  });
+
+  it('never shows a record that a full storage refused', () => {
+    const listener = vi.fn();
+    const stop = attendanceStore.subscribe(listener);
+    vi.spyOn(localStorage, 'setItem').mockImplementationOnce(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    expect(() => setAttendance('1', 'attended')).toThrow('full');
+    expect(attendanceStore.get()).toEqual({});
+    expect(listener).not.toHaveBeenCalled();
+    stop();
+  });
+});
+
+describe('backup of the other records', () => {
+  const others = {
+    'mypick-live-state': '{"performanceIds":["756"]}',
+    'lives-sort-state': '{"arr":[["a"]]}',
+    'llernote:bingo:v1': '{"v":1}',
+    'llernote-setlistdle-stats-v1': '{"streak":7}'
+  };
+  const fill = (entries: Record<string, string>) =>
+    Object.entries(entries).forEach(([key, text]) => localStorage.setItem(key, text));
+  const readBack = () =>
+    Object.fromEntries(Object.keys(others).map((key) => [key, localStorage.getItem(key)]));
+
+  beforeEach(() => {
+    localStorage.clear();
+    attendanceStore.set({});
+    myPickSlotsStore.set({ slots: [], activeId: null });
+  });
+
+  it('brings rankings, boards, cards and game results to an empty device', () => {
+    fill({ ...others, 'personal-sync:llernote': 'on', 'songs-sort-state': 'the-sorter' });
+    const backup = JSON.parse(JSON.stringify(exportBackup()));
+    expect(backup.entries).toEqual(others);
+    localStorage.clear();
+    expect(importBackup(backup)).toBe(false);
+    expect(readBack()).toEqual(others);
+  });
+
+  it('keeps what the device already has and says so', () => {
+    fill(others);
+    const backup = exportBackup();
+    localStorage.setItem('llernote-setlistdle-stats-v1', '{"streak":9}');
+    expect(importBackup(backup)).toBe(true);
+    expect(localStorage.getItem('llernote-setlistdle-stats-v1')).toBe('{"streak":9}');
+  });
+
+  it('reads the copy that the error page saves', () => {
+    setAttendance('1', 'attended', { memo: 'seat A1' });
+    fill(others);
+    const copy = Object.fromEntries(
+      Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)])
+    );
+    localStorage.clear();
+    attendanceStore.set({});
+    importBackup(copy);
+    expect(attendanceStore.get()['1']).toMatchObject({ memo: 'seat A1' });
+    expect(readBack()).toEqual(others);
+  });
+
+  it('never writes a key of another app', () => {
+    importBackup({ ...exportBackup(), entries: { 'songs-sort-state': 'x', 'color-mode': 'y' } });
+    expect(localStorage.getItem('songs-sort-state')).toBeNull();
+    expect(localStorage.getItem('color-mode')).toBeNull();
   });
 });
 

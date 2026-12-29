@@ -20,7 +20,8 @@ import { GuessInput } from '~/components/game/GuessInput';
 import { SERIES_ALIAS } from '~/utils/series-alias';
 import { localizedName } from '~/utils/names';
 import { useAbbreviations } from '~/hooks/useAbbreviations';
-import { todayString } from '~/utils/event-filter';
+import { useToday } from '~/hooks/useToday';
+import { todayString } from '~/utils/today';
 import {
   answerPool,
   ATTR_ORDER,
@@ -28,15 +29,19 @@ import {
   buildPool,
   buildShareText,
   compareFacts,
+  dailyAnswer,
   dailyIndex,
   dayNumber,
+  EMPTY_STATS,
   factsOf,
   HINT_TIERS,
   MAX_GUESSES,
+  recordResult,
   type AttrResult,
   type Cmp,
   type GuessResult,
-  type PoolEntry
+  type PoolEntry,
+  type Stats
 } from '~/game/setlistdle';
 import type { Performance, Setlist, SetlistItem } from '~/types';
 
@@ -67,7 +72,6 @@ type Round = {
   tier: number;
   status: 'playing' | 'won' | 'lost';
 };
-type Stats = { streak: number; max: number; played: number; wins: number; lastPlayedDate?: string };
 
 const seriesAlias = (p: Performance) =>
   p.seriesIds.map((id) => SERIES_ALIAS[id] ?? id).join(' · ') || '—';
@@ -135,8 +139,8 @@ export function SetlistdleGame() {
   const venueById = useVenueById();
   const { openEvent } = useDetail();
 
-  const [today, setToday] = useState<string>();
-  useEffect(() => setToday(todayString()), []);
+  const today = useToday();
+  const [day, setDay] = useState<string>();
 
   const catsSet = useMemo(() => new Set<string>(LIVE_CATS), []);
 
@@ -166,31 +170,33 @@ export function SetlistdleGame() {
   );
 
   const seededDailyTargetId = useMemo(
-    () =>
-      today && answers.length ? answers[dailyIndex(today, answers.length)].performance.id : '',
-    [today, answers]
+    () => (day ? (dailyAnswer(day, answers)?.performance.id ?? '') : ''),
+    [day, answers]
   );
 
   const [stored, setStored] = useLocalStorage<Round>('llernote-setlistdle-v2');
   const [storedDate, setStoredDate] = useLocalStorage<string>('llernote-setlistdle-date-v2');
-  const [stats, setStats] = useLocalStorage<Stats>('llernote-setlistdle-stats-v1', {
-    streak: 0,
-    max: 0,
-    played: 0,
-    wins: 0
-  });
+  const [stats, setStats] = useLocalStorage<Stats>('llernote-setlistdle-stats-v1', EMPTY_STATS);
   const [practice, setPractice] = useState<Round>();
+
+  useEffect(() => {
+    const isUnfinished = stored?.status === 'playing' && stored.guesses.length > 0;
+    if (day && storedDate === day && isUnfinished) return;
+    setDay(todayString());
+    // oxlint-disable-next-line exhaustive-deps
+  }, [today, storedDate]);
+
   const dailyTargetId =
-    storedDate === today &&
+    storedDate === day &&
     stored &&
     answers.some((entry) => entry.performance.id === stored.targetId)
       ? stored.targetId
       : seededDailyTargetId;
 
   useEffect(() => {
-    if (!today || !dailyTargetId) return;
-    if (storedDate !== today || !stored || stored.targetId !== dailyTargetId) {
-      setStoredDate(today);
+    if (!day || !dailyTargetId) return;
+    if (storedDate !== day || !stored || stored.targetId !== dailyTargetId) {
+      setStoredDate(day);
       setStored({
         mode: 'daily',
         targetId: dailyTargetId,
@@ -200,14 +206,14 @@ export function SetlistdleGame() {
       });
     }
     // oxlint-disable-next-line exhaustive-deps
-  }, [today, dailyTargetId]);
+  }, [day, dailyTargetId]);
 
   const round: Round | undefined =
     practice ?? (stored && stored.targetId === dailyTargetId ? stored : undefined);
   const setRound = (next: Round) => (practice ? setPractice(next) : setStored(next));
 
   const targetEntry = round ? byId.get(round.targetId) : undefined;
-  const ready = Boolean(today && answers.length && round && targetEntry);
+  const ready = Boolean(day && answers.length && round && targetEntry);
 
   const targetFacts = useMemo(
     () =>
@@ -252,20 +258,10 @@ export function SetlistdleGame() {
       status !== 'playing' &&
       round.mode === 'daily' &&
       stored?.status === 'playing' &&
-      stats?.lastPlayedDate !== today
+      day &&
+      (stats?.lastPlayedDate ?? '') < day
     ) {
-      const s = stats ?? { streak: 0, max: 0, played: 0, wins: 0 };
-      const previousDate = new Date(Date.parse(`${today}T00:00:00Z`) - 86_400_000)
-        .toISOString()
-        .slice(0, 10);
-      const streak = status === 'won' ? (s.lastPlayedDate === previousDate ? s.streak + 1 : 1) : 0;
-      setStats({
-        streak,
-        max: Math.max(s.max, streak),
-        played: s.played + 1,
-        wins: s.wins + (status === 'won' ? 1 : 0),
-        lastPlayedDate: today
-      });
+      setStats(recordResult(stats ?? EMPTY_STATS, day, status === 'won'));
     }
   };
 
@@ -275,7 +271,7 @@ export function SetlistdleGame() {
   };
 
   const startPractice = () => {
-    if (!today || !answers.length) return;
+    if (!answers.length) return;
     const salt = `#p${(practice?.guesses.length ?? 0) + Math.floor(Date.now() % 9973)}`;
     const idx = dailyIndex(today, answers.length, salt);
     setPractice({
@@ -288,7 +284,7 @@ export function SetlistdleGame() {
   };
 
   if (!ready || !round || !targetEntry || !targetFacts) {
-    const empty = Boolean(today && Object.keys(setlists).length > 0 && answers.length === 0);
+    const empty = Boolean(day && Object.keys(setlists).length > 0 && answers.length === 0);
     return (
       <Stack gap="4" maxW="4xl" mx="auto">
         <Center py="20">
@@ -302,7 +298,12 @@ export function SetlistdleGame() {
 
   const finished = round.status !== 'playing';
   const won = round.status === 'won';
-  const day = today ? dayNumber(today) : 0;
+  const puzzleNumber = day ? dayNumber(day) : 0;
+  const backToDaily = practice
+    ? () => setPractice(undefined)
+    : day !== today
+      ? () => setDay(today)
+      : undefined;
   const tier = finished ? HINT_TIERS.length : round.tier;
 
   const valueFor = (p: Performance, e: PoolEntry, key: (typeof ATTR_ORDER)[number]): ReactNode => {
@@ -341,8 +342,13 @@ export function SetlistdleGame() {
             variant="solid"
             colorPalette={round.mode === 'practice' ? 'amber' : 'accent'}
           >
-            {round.mode === 'practice' ? t('setlistdle.practice') : `#${day}`}
+            {round.mode === 'practice' ? t('setlistdle.practice') : `#${puzzleNumber}`}
           </Badge>
+          {!finished && !practice && backToDaily && (
+            <Button size="xs" variant="outline" onClick={backToDaily}>
+              {t('setlistdle.back_to_daily')}
+            </Button>
+          )}
         </HStack>
         <HStack gap="1.5">
           {Array.from({ length: MAX_GUESSES }, (_, i) => (
@@ -475,10 +481,10 @@ export function SetlistdleGame() {
           entry={targetEntry}
           guessCount={round.guesses.length}
           stats={round.mode === 'daily' ? stats : undefined}
-          share={() => buildShareText(day, results, won, MAX_GUESSES, round.mode)}
+          share={() => buildShareText(puzzleNumber, results, won, MAX_GUESSES, round.mode)}
           onView={() => openEvent(targetEntry.performance.id)}
           onPractice={startPractice}
-          onBackToDaily={practice ? () => setPractice(undefined) : undefined}
+          onBackToDaily={backToDaily}
         />
       )}
 

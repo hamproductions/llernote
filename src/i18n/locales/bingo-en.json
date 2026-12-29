@@ -38,6 +38,7 @@
   "share_fallback": "Copy this share link:",
   "shared": "Shared card · read only",
   "copy": "Copy & edit",
+  "copy_confirm": "Replace my own card?",
   "own": "My card",
   "clear_cell": "Clear",
   "shuffle": "Shuffle songs",

@@ -14,6 +14,7 @@ import { AccountButton } from '~/personal/AccountButton';
 import { useToaster } from '~/context/ToasterContext';
 import { deleteAllLocalData } from '~/utils/app-settings';
 import { exportBackup, importBackup } from '~/utils/attendance/storage';
+import { todayString } from '~/utils/today';
 
 const EventernoteImportDialog = lazy(() =>
   import('~/components/eventernote/EventernoteImportDialog').then((module) => ({
@@ -38,9 +39,14 @@ export function SettingsDialogs({
 
   const handleImport = async (file: File) => {
     try {
-      importBackup(JSON.parse(await file.text()));
-      toast({ title: t('settings.import_success'), type: 'success' });
-    } catch {
+      const isLeftOut = importBackup(JSON.parse(await file.text()));
+      toast({
+        title: t('settings.import_success'),
+        description: isLeftOut ? t('settings.import_left_out') : undefined,
+        type: 'success'
+      });
+    } catch (error) {
+      if (error instanceof DOMException) return;
       toast({ title: t('settings.import_error'), type: 'error' });
     }
   };
@@ -79,7 +85,7 @@ export function SettingsDialogs({
                     const blob = new Blob([JSON.stringify(exportBackup(), null, 2)], {
                       type: 'application/json'
                     });
-                    saveAs(blob, `llernote-backup-${new Date().toISOString().slice(0, 10)}.json`);
+                    saveAs(blob, `llernote-backup-${todayString()}.json`);
                   }}
                   justifyContent="flex-start"
                 >

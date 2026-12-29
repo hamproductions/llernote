@@ -10,6 +10,7 @@ import { useCopyText } from '~/hooks/useCopyText';
 import type { useAbbreviatedExport } from '~/hooks/useAbbreviations';
 import { useToaster } from '~/context/ToasterContext';
 import { downloadElementAsImage, formatEventShareText } from '~/utils/share';
+import { matchesStatsFilters, type StatsFilters } from '~/utils/stats';
 import type { ShortNames } from '~/utils/abbreviations';
 
 export function StatsExportActions({
@@ -19,7 +20,7 @@ export function StatsExportActions({
 }: {
   cardRef: RefObject<HTMLDivElement | null>;
   exportNames: ReturnType<typeof useAbbreviatedExport>;
-  filters: { year: string; seriesId: string; category: string; multiSeries: boolean };
+  filters: StatsFilters;
 }) {
   const { t } = useTranslation();
   const { toast } = useToaster();
@@ -30,18 +31,11 @@ export function StatsExportActions({
 
   const history = (names?: ShortNames) => {
     const performanceById = new Map(performances.map((p) => [p.id, p]));
-    const { year, seriesId, category, multiSeries } = filters;
     const attended = records
       .filter((r) => r.status === 'attended')
       .map((r) => performanceById.get(r.performanceId))
       .filter((p) => p !== undefined)
-      .filter((p) => {
-        if (year && !p.date.startsWith(year)) return false;
-        if (seriesId && !p.seriesIds.includes(seriesId)) return false;
-        if (multiSeries && p.seriesIds.length < 2) return false;
-        if (category && p.category !== category) return false;
-        return true;
-      })
+      .filter((p) => matchesStatsFilters(p, filters))
       .sort((a, b) => a.date.localeCompare(b.date))
       .map((p) => formatEventShareText(p, names?.event(p)));
     return [t('stats.share_title'), ...attended, '', t('stats.generated_by')].join('\n');

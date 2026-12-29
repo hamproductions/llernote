@@ -289,6 +289,26 @@ describe('useLiveSortData', () => {
     expect(perf.result.current.state).toBeUndefined();
   });
 
+  it('leaves the browser shortcuts with an arrow key alone', () => {
+    attendanceMap = { '1': attended('1'), '2': attended('2'), '3': attended('3') };
+    const { result } = renderHook(() => useLiveSortData(EMPTY_LIVE_SORT_FILTERS, 'live'));
+    act(() => result.current.start());
+    const before = localStorage.getItem('lives-comparisons-count');
+    const press = (init: KeyboardEventInit) => {
+      const event = new KeyboardEvent('keydown', {
+        key: 'ArrowLeft',
+        bubbles: true,
+        cancelable: true,
+        ...init
+      });
+      act(() => void document.body.dispatchEvent(event));
+      return event.defaultPrevented;
+    };
+    expect(['altKey', 'metaKey', 'ctrlKey'].some((key) => press({ [key]: true }))).toBe(false);
+    expect(localStorage.getItem('lives-comparisons-count')).toBe(before);
+    expect(press({})).toBe(true);
+  });
+
   it('resumes active timing after saved timing hydrates', () => {
     const clock = vi.spyOn(Date, 'now').mockReturnValue(1000);
     localStorage.setItem(

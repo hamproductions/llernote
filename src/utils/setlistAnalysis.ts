@@ -468,7 +468,7 @@ function computeTourStats(): TourStat[] {
   const out: TourStat[] = [];
   for (const [tourName, ps] of tours) {
     const flagged = !!flagOf(tourName);
-    const analysisPerfs = flagged ? ps : ps.filter((p) => setlistByPerf.has(p.id));
+    const analysisPerfs = ps.filter((p) => setlistByPerf.has(p.id));
     if (!analysisPerfs.length) continue;
     const sls = analysisPerfs.map(
       (p) => setlistByPerf.get(p.id) ?? { performanceId: p.id, items: [] }
@@ -680,7 +680,7 @@ function build(cats: string[]) {
     lives.forEach(({ t: live, spin }, li) => {
       const lbl = spin ? spinLabel(live.tour) : liveLabel(live.tour);
       const ps = (tours.get(live.tour) || [])
-        .filter((p) => live.isFlagship || setlistByPerf.has(p.id))
+        .filter((p) => setlistByPerf.has(p.id))
         .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
       ps.forEach((p, si) => {
         const sl = setlistByPerf.get(p.id) ?? { performanceId: p.id, items: [] };

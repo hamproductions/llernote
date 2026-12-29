@@ -1,4 +1,5 @@
 import { liveCatOfPerformance, type LiveCat } from '~/utils/live-cat';
+import { dayBefore, japaneseDay } from '~/utils/today';
 import type { Performance, Setlist, SetlistItem } from '~/types';
 
 export const MAX_GUESSES = 5;
@@ -67,10 +68,55 @@ const hashStr = (s: string) => {
 export const dailyIndex = (dateStr: string, len: number, salt = '') =>
   len > 0 ? hashStr(dateStr + salt) % len : 0;
 
+const mixBits = (value: number) => {
+  let h = value;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
+};
+
+/** Each show draws its own number for the day and the highest wins, so a new setlist moves hardly any day to another show. */
+export const dailyAnswer = (day: string, answers: PoolEntry[]): PoolEntry | undefined => {
+  const drawOf = ({ performance }: PoolEntry) => mixBits(hashStr(`${day}#${performance.id}`));
+  return answers.reduce<PoolEntry | undefined>(
+    (best, entry) => (!best || drawOf(entry) > drawOf(best) ? entry : best),
+    undefined
+  );
+};
+
 export const dayNumber = (dateStr: string) => {
   const d = Date.parse(`${dateStr}T00:00:00Z`);
   const e = Date.parse(`${EPOCH}T00:00:00Z`);
   return Math.floor((d - e) / 86_400_000) + 1;
+};
+
+export type Stats = {
+  streak: number;
+  max: number;
+  played: number;
+  wins: number;
+  lastPlayedDate?: string;
+  timeZone?: 'Asia/Tokyo';
+};
+
+export const EMPTY_STATS: Stats = { streak: 0, max: 0, played: 0, wins: 0 };
+
+/** Results saved before the switch to Japanese days carry the player's local date. */
+const lastJapaneseDay = ({ lastPlayedDate, timeZone }: Stats) =>
+  !lastPlayedDate || timeZone
+    ? (lastPlayedDate ?? '')
+    : japaneseDay(Date.parse(`${lastPlayedDate}T23:59:59`));
+
+export const recordResult = (stats: Stats, day: string, won: boolean): Stats => {
+  const streak = won ? (lastJapaneseDay(stats) >= dayBefore(day) ? stats.streak + 1 : 1) : 0;
+  return {
+    streak,
+    max: Math.max(stats.max, streak),
+    played: stats.played + 1,
+    wins: stats.wins + (won ? 1 : 0),
+    lastPlayedDate: day,
+    timeZone: 'Asia/Tokyo'
+  };
 };
 
 const PREF_GROUP: Record<string, string> = {};

@@ -30,6 +30,7 @@ export const NUMBERED_LIVES: { group: string; match: string; label: string }[] =
   { group: 'Nijigasaki', match: '6th Live! I love You', label: '6th' },
   { group: 'Nijigasaki', match: '7th Live! NEW TOKIMEKI LAND', label: '7th' },
   { group: 'Nijigasaki', match: '8th Live! TOKIMEKI Express', label: '8th' },
+  { group: 'Nijigasaki', match: '9th Live! School Idol GPX', label: '9th' },
   { group: 'Liella!', match: 'Liella! First LoveLive! Tour', label: '1st' },
   { group: 'Liella!', match: 'Liella! 2nd LoveLive!', label: '2nd' },
   { group: 'Liella!', match: 'Liella! 3rd LoveLive! Tour', label: '3rd' },
@@ -37,6 +38,7 @@ export const NUMBERED_LIVES: { group: string; match: string; label: string }[] =
   { group: 'Liella!', match: 'Liella! 5th LoveLive!', label: '5th' },
   { group: 'Liella!', match: 'Liella! 6th LoveLive! Tour', label: '6th' },
   { group: 'Liella!', match: 'Liella! 7th LoveLive!', label: '7th' },
+  { group: 'Liella!', match: 'Liella! 8th LoveLive! Tour', label: '8th' },
   { group: 'Hasunosora', match: '1st Live Tour ～RUN', label: '1st' },
   { group: 'Hasunosora', match: '2nd Live Tour', label: '2nd' },
   { group: 'Hasunosora', match: '3rd Live Tour', label: '3rd' },
@@ -44,7 +46,8 @@ export const NUMBERED_LIVES: { group: string; match: string; label: string }[] =
   { group: 'Hasunosora', match: '5th Live Tour', label: '5th' },
   { group: 'Hasunosora', match: '6th Live Dream', label: '6th' },
   { group: 'Ikizurai-bu!', match: 'いきづらい部！ 1st LIVE', label: '1st' },
-  { group: 'Ikizurai-bu!', match: 'いきづらい部！ 2nd LIVE', label: '2nd' }
+  { group: 'Ikizurai-bu!', match: 'いきづらい部！ 2nd LIVE', label: '2nd' },
+  { group: 'Ikizurai-bu!', match: 'いきづらい部！3rd LIVE', label: '3rd' }
 ];
 
 export const flagOf = (tourName: string) =>

@@ -19,6 +19,7 @@ import { Button } from '~/components/ui/button';
 import { PickDialog, type PickItem } from '~/components/mypick/PickDialog';
 import { MyPickGrid } from '~/components/mypick/MyPickGrid';
 import { EXPORT_BG } from '~/components/mypick/mypick-theme';
+import { MyPickResetDialog } from '~/components/mypick/MyPickResetDialog';
 import { MyPickSlotsDialog } from '~/components/mypick/MyPickSlotsDialog';
 import { Metadata } from '~/components/layout/Metadata';
 import { Dialog } from '~/components/ui/dialog';
@@ -33,16 +34,23 @@ import { useSongs } from '~/hooks/useSongData';
 import { useMyPickItems } from '~/hooks/useMyPickItems';
 import { useAbbreviatedExport } from '~/hooks/useAbbreviations';
 import { ImageMenu } from '~/components/export/ImageMenu';
-import { setMyPick, setMyPickCell, setMyPickConfig } from '~/utils/attendance/storage';
+import {
+  keepMyPickInSlot,
+  myPickStore,
+  setMyPick,
+  setMyPickCell,
+  setMyPickConfig
+} from '~/utils/attendance/storage';
 import { localizedName } from '~/utils/names';
 import { decodeMyPick, encodeMyPick, myPickShareUrl } from '~/utils/mypick-share';
 import { clickable } from '~/utils/clickable';
 import { cellKey, columnKey, rowKey } from '~/types/attendance';
-import type { MyPickColumn, MyPickConfig, MyPickRow } from '~/types/attendance';
+import type { MyPick, MyPickColumn, MyPickConfig, MyPickRow } from '~/types/attendance';
 import { fuzzySearch, getSearchScore, type SearchableItem } from '~/utils/search';
 import { downloadElementAsImage } from '~/utils/share';
 import { getMyPickColumnYears } from '~/utils/mypick-years';
 import { buildArtistBuckets, type MyPickRowCategory } from '~/utils/mypick-options';
+import { todayString } from '~/utils/today';
 import { useToaster } from '~/context/ToasterContext';
 
 type RowCategory = MyPickRowCategory;
@@ -71,6 +79,17 @@ const normalizeConfig = (config: MyPickConfig): MyPickConfig => ({
   columns: config.columns.length ? config.columns : DEFAULT_CONFIG.columns
 });
 
+const hasPicks = (myPick: MyPick | null) =>
+  Object.values(myPick?.cells ?? {}).some((value) => value != null);
+
+const hasOwnGrid = (myPick: MyPick | null) =>
+  hasPicks(myPick) ||
+  Boolean(
+    myPick?.config &&
+    !sameConfig(myPick.config, DEFAULT_CONFIG) &&
+    !sameConfig(myPick.config, LEGACY_DEFAULT_CONFIG)
+  );
+
 export default function Page() {
   const { t, i18n } = useTranslation();
   const { toast } = useToaster();
@@ -84,10 +103,8 @@ export default function Page() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [addingRow, setAddingRow] = useState(false);
   const [addingColumn, setAddingColumn] = useState(false);
-  const [resettingValues, setResettingValues] = useState(false);
-  const [resettingColumns, setResettingColumns] = useState(false);
+  const [resetting, setResetting] = useState<'values' | 'columns' | 'preset' | 'rows' | null>(null);
   const [rowCategory, setRowCategory] = useState<RowCategory>('group');
-  const [changingRowCategory, setChangingRowCategory] = useState(false);
   const [pendingRowCategory, setPendingRowCategory] = useState<RowCategory>('series');
   const [rowSearch, setRowSearch] = useState('');
   const [columnKind, setColumnKind] = useState<ColumnKind>('song');
@@ -105,8 +122,10 @@ export default function Page() {
     if (!d) return;
     const decoded = decodeMyPick(d);
     if (!decoded) return;
-    if (Object.keys(decoded.myPick.cells).length === 0) {
-      setMyPickConfig({ rows: decoded.rows, columns: decoded.columns });
+    const own = myPickStore.get();
+    const isOwnGrid = sameConfig(own?.config ?? DEFAULT_CONFIG, decoded);
+    if (Object.keys(decoded.myPick.cells).length === 0 && (isOwnGrid || !hasOwnGrid(own))) {
+      if (!isOwnGrid) setMyPickConfig({ rows: decoded.rows, columns: decoded.columns });
       window.history.replaceState(null, '', window.location.pathname);
       return;
     }
@@ -122,7 +141,8 @@ export default function Page() {
         : DEFAULT_CONFIG
   );
 
-  const hasValues = Object.values(myPick?.cells ?? {}).some((value) => value != null);
+  const hasValues = hasPicks(myPick);
+  const ownsGrid = hasOwnGrid(myPick);
   const columnsChanged =
     config.columns.map(columnKey).join('|') !== DEFAULT_CONFIG.columns.map(columnKey).join('|');
   const rowsChanged =
@@ -219,14 +239,22 @@ export default function Page() {
       return;
     }
     try {
-      await downloadElementAsImage(
-        exportGridRef.current,
-        `mypick-${new Date().toISOString().slice(0, 10)}.png`,
-        EXPORT_BG
-      );
+      await downloadElementAsImage(exportGridRef.current, `mypick-${todayString()}.png`, EXPORT_BG);
     } finally {
       setExporting(false);
     }
+  };
+  const closeShared = () => {
+    setShared(null);
+    window.history.replaceState(null, '', window.location.pathname);
+  };
+  const takeSharedGrid = () => {
+    if (!shared) return;
+    if (ownsGrid && keepMyPickInSlot(t('mypick.slots.before_shared'))) {
+      toast({ title: t('mypick.slots.kept'), type: 'success' });
+    }
+    setMyPickConfig({ rows: shared.rows, columns: shared.columns });
+    closeShared();
   };
   const shareUrl = async () => {
     if (!myPick) return;
@@ -268,7 +296,10 @@ export default function Page() {
         rows: rowsForCategory(pendingRowCategory)
       }
     });
-    setChangingRowCategory(false);
+  };
+  const resetToPreset = () => {
+    setMyPick({ cells: {}, config: DEFAULT_CONFIG });
+    setEditing(false);
   };
   const normalizedRowSearch = rowSearch.trim();
   const searchableRow = (item: SearchableItem) => ({
@@ -375,7 +406,7 @@ export default function Page() {
                 size="sm"
                 variant="outline"
                 disabled={!hasValues}
-                onClick={() => setResettingValues(true)}
+                onClick={() => setResetting('values')}
                 borderColor="mypick.actionBorder"
                 color={hasValues ? 'mypick.text' : 'mypick.subtle'}
                 bgColor="mypick.actionMuted"
@@ -388,7 +419,7 @@ export default function Page() {
                 size="sm"
                 variant="outline"
                 disabled={!columnsChanged}
-                onClick={() => setResettingColumns(true)}
+                onClick={() => setResetting('columns')}
                 borderColor="mypick.actionBorder"
                 color={columnsChanged ? 'mypick.text' : 'mypick.subtle'}
                 bgColor="mypick.actionMuted"
@@ -401,10 +432,7 @@ export default function Page() {
                 size="sm"
                 variant="outline"
                 disabled={!configChanged}
-                onClick={() => {
-                  setMyPick({ cells: {}, config: DEFAULT_CONFIG });
-                  setEditing(false);
-                }}
+                onClick={() => (hasValues ? setResetting('preset') : resetToPreset())}
                 gap="2"
                 borderColor="mypick.actionBorder"
                 color={configChanged ? 'mypick.text' : 'mypick.subtle'}
@@ -501,190 +529,78 @@ export default function Page() {
             bgColor="accent.a2"
             flexWrap="wrap"
           >
-            <Text fontSize="sm">{t('mypick.shared_view')}</Text>
-            <Button
-              size="xs"
-              onClick={() => {
-                if (shared) {
-                  setMyPickConfig({ rows: shared.rows, columns: shared.columns });
-                }
-                window.location.href = window.location.pathname;
-              }}
-            >
-              {t('mypick.make_own')}
-            </Button>
+            <Stack flex="1" gap="0" minW="56">
+              <Text fontSize="sm">{t('mypick.shared_view')}</Text>
+              {ownsGrid && (
+                <Text color="mypick.muted" fontSize="xs">
+                  {t('mypick.shared_keeps_own')}
+                </Text>
+              )}
+            </Stack>
+            <HStack gap="2" flexWrap="wrap">
+              {ownsGrid && (
+                <Button size="xs" variant="ghost" onClick={closeShared}>
+                  {t('mypick.back_to_own')}
+                </Button>
+              )}
+              <Button size="xs" onClick={takeSharedGrid}>
+                {t('mypick.make_own')}
+              </Button>
+            </HStack>
           </HStack>
         )}
 
-        <Dialog.Root
-          open={resettingValues}
-          onOpenChange={(e) => !e.open && setResettingValues(false)}
+        <MyPickResetDialog
+          open={resetting === 'values'}
+          onClose={() => setResetting(null)}
+          title={t('mypick.reset_values')}
+          warning={t('mypick.reset_values_warning')}
+          onConfirm={() => setMyPick({ cells: {}, config })}
+        />
+        <MyPickResetDialog
+          open={resetting === 'columns'}
+          onClose={() => setResetting(null)}
+          title={t('mypick.reset_columns')}
+          warning={t('mypick.reset_columns_warning')}
+          onConfirm={() =>
+            setMyPick({ cells: {}, config: { ...config, columns: DEFAULT_CONFIG.columns } })
+          }
+        />
+        <MyPickResetDialog
+          open={resetting === 'preset'}
+          onClose={() => setResetting(null)}
+          title={t('mypick.reset_preset')}
+          warning={t('mypick.reset_preset_warning')}
+          onConfirm={resetToPreset}
+        />
+        <MyPickResetDialog
+          open={resetting === 'rows'}
+          onClose={() => setResetting(null)}
+          title={t('mypick.change_rows')}
+          warning={t('mypick.change_rows_warning')}
+          action={t('mypick.replace_rows')}
+          onConfirm={applyRowCategory}
         >
-          <Dialog.Backdrop />
-          <Dialog.Positioner>
-            <Dialog.Content
-              w="full"
-              maxW="md"
-              mx="4"
-              color="mypick.text"
-              bgColor="mypick.panelSolid"
-              overflow="clip"
-            >
-              <Stack gap="4" p={{ base: '4', md: '5' }}>
-                <HStack justifyContent="space-between" pr="8">
-                  <Dialog.Title>
-                    <Text fontSize="xl" fontWeight="bold">
-                      {t('mypick.reset_values')}
-                    </Text>
-                  </Dialog.Title>
-                </HStack>
-                <Text color="mypick.muted" fontSize="sm">
-                  {t('mypick.reset_values_warning')}
+          <Stack gap="2">
+            {rowCategories.map((category) => (
+              <Button
+                key={category.key}
+                variant={pendingRowCategory === category.key ? 'subtle' : 'outline'}
+                onClick={() => setPendingRowCategory(category.key)}
+                justifyContent="space-between"
+                color={pendingRowCategory === category.key ? 'accent.default' : 'mypick.text'}
+                bgColor={pendingRowCategory === category.key ? 'mypick.action' : 'mypick.tile'}
+              >
+                <Text fontSize="sm" fontWeight="bold">
+                  {category.label}
                 </Text>
-                <HStack gap="2" justifyContent="flex-end">
-                  <Button variant="ghost" onClick={() => setResettingValues(false)}>
-                    {t('common.cancel')}
-                  </Button>
-                  <Button
-                    onClick={() => {
-                      setMyPick({ cells: {}, config });
-                      setResettingValues(false);
-                    }}
-                    color="white"
-                    bgColor="accent.default"
-                  >
-                    {t('mypick.reset_values')}
-                  </Button>
-                </HStack>
-              </Stack>
-              <Dialog.CloseTrigger asChild position="absolute" top="3" right="3">
-                <IconButton aria-label={t('common.close')} variant="ghost" size="sm">
-                  <FaXmark />
-                </IconButton>
-              </Dialog.CloseTrigger>
-            </Dialog.Content>
-          </Dialog.Positioner>
-        </Dialog.Root>
-
-        <Dialog.Root
-          open={resettingColumns}
-          onOpenChange={(e) => !e.open && setResettingColumns(false)}
-        >
-          <Dialog.Backdrop />
-          <Dialog.Positioner>
-            <Dialog.Content
-              w="full"
-              maxW="md"
-              mx="4"
-              color="mypick.text"
-              bgColor="mypick.panelSolid"
-              overflow="clip"
-            >
-              <Stack gap="4" p={{ base: '4', md: '5' }}>
-                <HStack justifyContent="space-between" pr="8">
-                  <Dialog.Title>
-                    <Text fontSize="xl" fontWeight="bold">
-                      {t('mypick.reset_columns')}
-                    </Text>
-                  </Dialog.Title>
-                </HStack>
-                <Text color="mypick.muted" fontSize="sm">
-                  {t('mypick.reset_columns_warning')}
+                <Text color="mypick.muted" fontSize="xs">
+                  {category.count}
                 </Text>
-                <HStack gap="2" justifyContent="flex-end">
-                  <Button variant="ghost" onClick={() => setResettingColumns(false)}>
-                    {t('common.cancel')}
-                  </Button>
-                  <Button
-                    onClick={() => {
-                      setMyPick({
-                        cells: {},
-                        config: {
-                          ...config,
-                          columns: DEFAULT_CONFIG.columns
-                        }
-                      });
-                      setResettingColumns(false);
-                    }}
-                    color="white"
-                    bgColor="accent.default"
-                  >
-                    {t('mypick.reset_columns')}
-                  </Button>
-                </HStack>
-              </Stack>
-              <Dialog.CloseTrigger asChild position="absolute" top="3" right="3">
-                <IconButton aria-label={t('common.close')} variant="ghost" size="sm">
-                  <FaXmark />
-                </IconButton>
-              </Dialog.CloseTrigger>
-            </Dialog.Content>
-          </Dialog.Positioner>
-        </Dialog.Root>
-
-        <Dialog.Root
-          open={changingRowCategory}
-          onOpenChange={(e) => !e.open && setChangingRowCategory(false)}
-        >
-          <Dialog.Backdrop />
-          <Dialog.Positioner>
-            <Dialog.Content
-              w="full"
-              maxW="md"
-              mx="4"
-              color="mypick.text"
-              bgColor="mypick.panelSolid"
-              overflow="clip"
-            >
-              <Stack gap="4" p={{ base: '4', md: '5' }}>
-                <HStack justifyContent="space-between" pr="8">
-                  <Dialog.Title>
-                    <Text fontSize="xl" fontWeight="bold">
-                      {t('mypick.change_rows')}
-                    </Text>
-                  </Dialog.Title>
-                </HStack>
-                <Text color="mypick.muted" fontSize="sm">
-                  {t('mypick.change_rows_warning')}
-                </Text>
-                <Stack gap="2">
-                  {rowCategories.map((category) => (
-                    <Button
-                      key={category.key}
-                      variant={pendingRowCategory === category.key ? 'subtle' : 'outline'}
-                      onClick={() => setPendingRowCategory(category.key)}
-                      justifyContent="space-between"
-                      color={pendingRowCategory === category.key ? 'accent.default' : 'mypick.text'}
-                      bgColor={
-                        pendingRowCategory === category.key ? 'mypick.action' : 'mypick.tile'
-                      }
-                    >
-                      <Text fontSize="sm" fontWeight="bold">
-                        {category.label}
-                      </Text>
-                      <Text color="mypick.muted" fontSize="xs">
-                        {category.count}
-                      </Text>
-                    </Button>
-                  ))}
-                </Stack>
-                <HStack gap="2" justifyContent="flex-end">
-                  <Button variant="ghost" onClick={() => setChangingRowCategory(false)}>
-                    {t('common.cancel')}
-                  </Button>
-                  <Button onClick={applyRowCategory} color="white" bgColor="accent.default">
-                    {t('mypick.replace_rows')}
-                  </Button>
-                </HStack>
-              </Stack>
-              <Dialog.CloseTrigger asChild position="absolute" top="3" right="3">
-                <IconButton aria-label={t('common.close')} variant="ghost" size="sm">
-                  <FaXmark />
-                </IconButton>
-              </Dialog.CloseTrigger>
-            </Dialog.Content>
-          </Dialog.Positioner>
-        </Dialog.Root>
+              </Button>
+            ))}
+          </Stack>
+        </MyPickResetDialog>
 
         <MyPickGrid
           ref={gridRef}
@@ -709,7 +625,7 @@ export default function Page() {
           onMoveColumn={moveColumn}
           onChangeRows={() => {
             setPendingRowCategory('series');
-            setChangingRowCategory(true);
+            setResetting('rows');
           }}
           onAddRow={() => setAddingRow(true)}
           onAddColumn={() => setAddingColumn(true)}

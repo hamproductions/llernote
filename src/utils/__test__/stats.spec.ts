@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeStats } from '../stats';
+import { computeStats, matchesStatsFilters } from '../stats';
 import { tallySongs } from '../song-tally';
 import type { Performance, Setlist } from '~/types';
 import type { AttendanceRecord } from '~/types/attendance';
@@ -252,5 +252,21 @@ describe('event-type witness semantics', () => {
       sls
     );
     expect(tally.map((entry) => entry.songId).sort()).toEqual(['1', '2']);
+  });
+});
+
+describe('matchesStatsFilters', () => {
+  const none = { year: '', seriesId: '', category: '', multiSeries: false };
+  const own = performance('1', '2026-05-01', 'V', ['1']);
+  const joint = performance('2', '2026-05-02', 'V', ['1', '2']);
+
+  it('leaves joint lives out of a series and shows them on request', () => {
+    const matching = (filters: Partial<typeof none>) =>
+      [own, joint].filter((p) => matchesStatsFilters(p, { ...none, ...filters })).map((p) => p.id);
+    expect(matching({})).toEqual(['1', '2']);
+    expect(matching({ seriesId: '1' })).toEqual(['1']);
+    expect(matching({ multiSeries: true })).toEqual(['2']);
+    expect(matching({ seriesId: '1', multiSeries: true })).toEqual(['1', '2']);
+    expect(matching({ year: '2025' })).toEqual([]);
   });
 });

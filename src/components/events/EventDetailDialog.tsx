@@ -25,6 +25,7 @@ import { useAllSetlists } from '~/hooks/useSetlists';
 import { fullPerformanceLabel } from '~/utils/performance-label';
 import { useAbbreviations } from '~/hooks/useAbbreviations';
 import { useCopyText } from '~/hooks/useCopyText';
+import { useToday } from '~/hooks/useToday';
 import { daysFromToday, isFutureEvent } from '~/utils/event-filter';
 import { formatSetlistText, numberSongs } from '~/utils/setlist-text';
 import {
@@ -52,6 +53,7 @@ export function EventDetailDialog({
   onOpenSong?: (songId: string) => void;
 }) {
   const { t } = useTranslation();
+  const today = useToday();
   const copyText = useCopyText();
   const { short, ready } = useAbbreviations();
   const { get, records, updateAttendance } = useAttendance();
@@ -74,7 +76,7 @@ export function EventDetailDialog({
     { value: 'stream', label: t('events.watched_stream') },
     { value: 'delay', label: t('events.watched_delay') }
   ];
-  const days = daysFromToday(performance.date);
+  const days = daysFromToday(performance.date, today);
   const relativeDate =
     days === 0
       ? t('events.today')
@@ -151,7 +153,7 @@ export function EventDetailDialog({
             <AttendanceButtons
               performanceId={performance.id}
               category={performance.category}
-              future={isFutureEvent(performance)}
+              future={isFutureEvent(performance, today)}
               size="sm"
             />
           </Wrap>
@@ -340,7 +342,7 @@ export function EventDetailDialog({
               </Stack>
             ) : (
               <Text color="fg.muted" fontSize="sm">
-                {t('events.no_setlist')}
+                {t(Object.keys(setlists).length ? 'events.no_setlist' : 'common.loading')}
               </Text>
             )}
           </Stack>

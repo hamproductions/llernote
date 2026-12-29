@@ -5,9 +5,11 @@ import {
   buildPool,
   buildShareText,
   compareFacts,
+  dailyAnswer,
   dailyIndex,
   dayNumber,
-  factsOf
+  factsOf,
+  recordResult
 } from '~/game/setlistdle';
 import type { Performance, Setlist, SetlistItem } from '~/types';
 
@@ -62,6 +64,56 @@ describe('dailyIndex / dayNumber', () => {
   it('counts days from epoch', () => {
     expect(dayNumber('2026-06-01')).toBe(1);
     expect(dayNumber('2026-06-19')).toBe(19);
+  });
+});
+
+describe('dailyAnswer', () => {
+  const entry = (id: string) => ({
+    number: 1,
+    performance: perf({ id }),
+    setlist: setlist({}),
+    cat: null
+  });
+  const pool = Array.from({ length: 300 }, (_, i) => entry(String(i)));
+  const days = Array.from({ length: 365 }, (_, i) =>
+    new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10)
+  );
+  const pick = (day: string, entries = pool) => dailyAnswer(day, entries)?.performance.id;
+
+  it('stays the same show when a new setlist arrives, whatever the order', () => {
+    const more = [entry('new'), ...pool.toReversed()];
+    const moved = days.filter((day) => pick(day, more) !== pick(day));
+    expect(moved.length).toBeLessThan(10);
+    expect(moved.every((day) => pick(day, more) === 'new')).toBe(true);
+  });
+
+  it('spreads the days over the pool', () => {
+    expect(new Set(days.map((day) => pick(day))).size).toBeGreaterThan(180);
+    expect(pick('2027-01-01', [])).toBeUndefined();
+  });
+});
+
+describe('recordResult', () => {
+  const stats = { streak: 6, max: 9, played: 10, wins: 8 };
+
+  it('goes on over New Year and starts again after a missed day', () => {
+    const played = (lastPlayedDate: string) =>
+      recordResult({ ...stats, lastPlayedDate, timeZone: 'Asia/Tokyo' }, '2027-01-01', true);
+    expect(played('2026-12-31')).toEqual({
+      streak: 7,
+      max: 9,
+      played: 11,
+      wins: 9,
+      lastPlayedDate: '2027-01-01',
+      timeZone: 'Asia/Tokyo'
+    });
+    expect(played('2026-12-30').streak).toBe(1);
+  });
+
+  it('ends the streak with a loss', () => {
+    expect(
+      recordResult({ ...stats, lastPlayedDate: '2026-12-31' }, '2027-01-01', false)
+    ).toMatchObject({ streak: 0, max: 9, played: 11, wins: 8 });
   });
 });
 

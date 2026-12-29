@@ -15,6 +15,7 @@ import { Link } from '~/components/ui/link';
 import { useDetail } from '~/components/detail/DetailStack';
 import { useAttendance } from '~/hooks/useAttendance';
 import { useRemoveAttendance } from '~/hooks/useRemoveAttendance';
+import { useToday } from '~/hooks/useToday';
 import { useAbbreviatedExport, useAbbreviations } from '~/hooks/useAbbreviations';
 import { performanceById, series, sortedPerformances } from '~/data/core';
 import { loadSongData } from '~/data/songs';
@@ -27,7 +28,6 @@ import {
   type CompletionShare
 } from '~/utils/completion';
 import { copyTextToClipboard, downloadElementAsImage } from '~/utils/share';
-import { todayString } from '~/utils/event-filter';
 import { getSeriesShortName } from '~/utils/series-short';
 import { localizedName } from '~/utils/names';
 import { fuzzySearch } from '~/utils/search';
@@ -97,7 +97,8 @@ export default function Page() {
     return () => window.removeEventListener('hashchange', readShare);
   }, []);
 
-  const date = shared?.date ?? todayString();
+  const today = useToday();
+  const date = shared?.date ?? today;
   const activeRecords = useMemo(
     () => (shared ? completionRecords(shared) : getActiveRecords(map)),
     [shared, map]

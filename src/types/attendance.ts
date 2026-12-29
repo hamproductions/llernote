@@ -66,4 +66,6 @@ export interface BackupData {
   attendance: Record<string, AttendanceRecord>;
   myPick?: MyPick | null;
   myPickSlots?: MyPickSaveSlots | null;
+  /** The other LLerNote entries of the browser storage, as they are. */
+  entries?: Record<string, string>;
 }
