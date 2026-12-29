@@ -89,6 +89,27 @@
       "source": "https://www.lovelive-anime.jp/news/01_5468.html"
     }
   },
+  "setlists": {
+    "139": {
+      "insert": [
+        {
+          "position": 0,
+          "item": {
+            "type": "song",
+            "songId": "",
+            "customSongName": "ジングルベル",
+            "remarks": "AKB48とのコラボ歌唱（クリスマスメドレー）",
+            "isCustomSong": true
+          }
+        }
+      ],
+      "was": [
+        "未来の僕らは知ってるよ"
+      ],
+      "source": "https://johnnysplus.com/post-57990/",
+      "secondSource": "https://www.livefans.jp/events/1208171"
+    }
+  },
   "addPerformances": [
     {
       "eventId": "327",
