@@ -11,16 +11,25 @@
     "queries": [
       "メルパルクホール東京"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11344097",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都港区芝公園2-5-20",
+    "lat": 35.656,
+    "lng": 139.751,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "港区",
+    "website": "https://www.mielparque.jp/tokyo/hall/",
     "candidates": []
   },
   {
     "id": "2",
     "name": "沼津市民文化センター 大ホール",
-    "performanceCount": 10,
+    "performanceCount": 14,
     "firstDate": "2016-07-31",
-    "lastDate": "2024-07-20",
+    "lastDate": "2026-11-23",
     "seriesIds": [
       2
     ],
@@ -171,21 +180,27 @@
     "queries": [
       "豊洲PIT"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都江東区豊洲6-1-23",
+    "country": "日本",
+    "region": "東京都",
+    "locality": "江東区",
+    "website": "http://toyosu-pit.team-smile.org/",
     "candidates": []
   },
   {
     "id": "5",
     "name": "横浜アリーナ",
-    "performanceCount": 11,
+    "performanceCount": 12,
     "firstDate": "2014-05-24",
-    "lastDate": "2026-02-08",
+    "lastDate": "2026-11-21",
     "seriesIds": [
       1,
       2,
       4,
-      6
+      6,
+      8
     ],
     "queries": [
       "横浜アリーナ"
@@ -333,115 +348,18 @@
     "queries": [
       "Microsoft Theater"
     ],
-    "source": "osm",
-    "sourceId": "node/470895313",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "The Novo, East Paseo, L.A. Live, South Park, Downtown, Los Angeles, Los Angeles County, California, 90074, United States",
-    "lat": 34.0445489,
-    "lng": -118.2654725,
+    "source": "wikidata",
+    "sourceId": "Q7048038",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "777 Chick Hearn Ct, Los Angeles, CA",
+    "lat": 34.044444444,
+    "lng": -118.2675,
     "country": "United States",
     "region": "California",
     "locality": "Los Angeles",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "node/470895313",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "The Novo, East Paseo, L.A. Live, South Park, Downtown, Los Angeles, Los Angeles County, California, 90074, United States",
-        "lat": 34.0445489,
-        "lng": -118.2654725,
-        "country": "United States",
-        "region": "California",
-        "locality": "Los Angeles",
-        "label": "The Novo",
-        "raw": {
-          "place_id": 316845582,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 470895313,
-          "lat": "34.0445489",
-          "lon": "-118.2654725",
-          "category": "amenity",
-          "type": "theatre",
-          "place_rank": 30,
-          "importance": 0.23992860907835414,
-          "addresstype": "amenity",
-          "name": "The Novo",
-          "display_name": "The Novo, East Paseo, L.A. Live, South Park, Downtown, Los Angeles, Los Angeles County, California, 90074, United States",
-          "address": {
-            "amenity": "The Novo",
-            "road": "East Paseo",
-            "retail": "L.A. Live",
-            "quarter": "South Park",
-            "suburb": "Downtown",
-            "city": "Los Angeles",
-            "county": "Los Angeles County",
-            "state": "California",
-            "ISO3166-2-lvl4": "US-CA",
-            "postcode": "90074",
-            "country": "United States",
-            "country_code": "us"
-          },
-          "boundingbox": [
-            "34.0444989",
-            "34.0445989",
-            "-118.2655225",
-            "-118.2654225"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "node/5424133927",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "Microsoft Technology Center, 11, Times Square, Manhattan Community Board 5, Manhattan, New York County, New York, 10036, United States",
-        "lat": 40.7567716,
-        "lng": -73.9896414,
-        "country": "United States",
-        "region": "New York",
-        "locality": "New York",
-        "label": "Microsoft Technology Center",
-        "raw": {
-          "place_id": 359755957,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 5424133927,
-          "lat": "40.7567716",
-          "lon": "-73.9896414",
-          "category": "office",
-          "type": "it",
-          "place_rank": 30,
-          "importance": 0.00009175936522464359,
-          "addresstype": "office",
-          "name": "Microsoft Technology Center",
-          "display_name": "Microsoft Technology Center, 11, Times Square, Manhattan Community Board 5, Manhattan, New York County, New York, 10036, United States",
-          "address": {
-            "office": "Microsoft Technology Center",
-            "house_number": "11",
-            "road": "Times Square",
-            "commercial": "Times Square",
-            "neighbourhood": "Manhattan Community Board 5",
-            "suburb": "Manhattan",
-            "county": "New York County",
-            "city": "New York",
-            "state": "New York",
-            "ISO3166-2-lvl4": "US-NY",
-            "postcode": "10036",
-            "country": "United States",
-            "country_code": "us"
-          },
-          "boundingbox": [
-            "40.7567216",
-            "40.7568216",
-            "-73.9896914",
-            "-73.9895914"
-          ]
-        }
-      }
-    ]
+    "website": "https://www.microsofttheater.com/",
+    "candidates": []
   },
   {
     "id": "8",
@@ -459,210 +377,22 @@
       "上海梅赛德斯-奔驰文化中心",
       "Mercedes-Benz Arena"
     ],
-    "source": "osm",
-    "sourceId": "way/137230485",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "梅赛德斯-奔驰文化中心, 1200, 世博大道, 白莲泾, 周家渡街道, 周家渡, 浦东新区, 上海市, 200126, 中国",
-    "lat": 31.1909263,
-    "lng": 121.488699,
+    "source": "wikidata",
+    "sourceId": "Q770149",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "上海市浦东新区世博大道1200号",
+    "lat": 31.191291,
+    "lng": 121.489391,
     "country": "中国",
     "region": "上海市",
     "locality": "浦东新区",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/137230485",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "梅赛德斯-奔驰文化中心, 1200, 世博大道, 白莲泾, 周家渡街道, 周家渡, 浦东新区, 上海市, 200126, 中国",
-        "lat": 31.1909263,
-        "lng": 121.488699,
-        "country": "中国",
-        "region": "上海市",
-        "locality": "浦东新区",
-        "label": "梅赛德斯-奔驰文化中心",
-        "raw": {
-          "place_id": 226293128,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 137230485,
-          "lat": "31.1909263",
-          "lon": "121.4886990",
-          "category": "amenity",
-          "type": "theatre",
-          "place_rank": 30,
-          "importance": 0.45700694538322234,
-          "addresstype": "amenity",
-          "name": "梅赛德斯-奔驰文化中心",
-          "display_name": "梅赛德斯-奔驰文化中心, 1200, 世博大道, 白莲泾, 周家渡街道, 周家渡, 浦东新区, 上海市, 200126, 中国",
-          "address": {
-            "amenity": "梅赛德斯-奔驰文化中心",
-            "house_number": "1200",
-            "road": "世博大道",
-            "quarter": "白莲泾",
-            "suburb": "周家渡街道",
-            "village": "周家渡",
-            "city": "浦东新区",
-            "state": "上海市",
-            "ISO3166-2-lvl4": "CN-SH",
-            "postcode": "200126",
-            "country": "中国",
-            "country_code": "cn"
-          },
-          "boundingbox": [
-            "31.1901278",
-            "31.1918314",
-            "121.4877648",
-            "121.4897175"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/3869991",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "MHPArena, 87, Mercedesstraße, Wasen, Bad Cannstatt, Stuttgart, Baden-Württemberg, 70372, Deutschland",
-        "lat": 48.7922488,
-        "lng": 9.2320857,
-        "country": "Deutschland",
-        "region": "Baden-Württemberg",
-        "locality": "Stuttgart",
-        "label": "MHPArena",
-        "raw": {
-          "place_id": 123259114,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 3869991,
-          "lat": "48.7922488",
-          "lon": "9.2320857",
-          "category": "leisure",
-          "type": "stadium",
-          "place_rank": 30,
-          "importance": 0.545970357409063,
-          "addresstype": "leisure",
-          "name": "MHPArena",
-          "display_name": "MHPArena, 87, Mercedesstraße, Wasen, Bad Cannstatt, Stuttgart, Baden-Württemberg, 70372, Deutschland",
-          "address": {
-            "leisure": "MHPArena",
-            "house_number": "87",
-            "road": "Mercedesstraße",
-            "neighbourhood": "Wasen",
-            "suburb": "Bad Cannstatt",
-            "city": "Stuttgart",
-            "state": "Baden-Württemberg",
-            "ISO3166-2-lvl4": "DE-BW",
-            "postcode": "70372",
-            "country": "Deutschland",
-            "country_code": "de"
-          },
-          "boundingbox": [
-            "48.7910682",
-            "48.7934337",
-            "9.2302194",
-            "9.2339512"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/25007895",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "Uber Arena, 1, Uber Platz, Friedrichshain, Friedrichshain-Kreuzberg, Berlin, 10243, Deutschland",
-        "lat": 52.5063687,
-        "lng": 13.4437652,
-        "country": "Deutschland",
-        "locality": "Berlin",
-        "label": "Uber Arena",
-        "raw": {
-          "place_id": 145653011,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 25007895,
-          "lat": "52.5063687",
-          "lon": "13.4437652",
-          "category": "amenity",
-          "type": "music_venue",
-          "place_rank": 30,
-          "importance": 0.45193253717945325,
-          "addresstype": "amenity",
-          "name": "Uber Arena",
-          "display_name": "Uber Arena, 1, Uber Platz, Friedrichshain, Friedrichshain-Kreuzberg, Berlin, 10243, Deutschland",
-          "address": {
-            "amenity": "Uber Arena",
-            "house_number": "1",
-            "locality": "Uber Platz",
-            "suburb": "Friedrichshain",
-            "borough": "Friedrichshain-Kreuzberg",
-            "city": "Berlin",
-            "ISO3166-2-lvl4": "DE-BE",
-            "postcode": "10243",
-            "country": "Deutschland",
-            "country_code": "de"
-          },
-          "boundingbox": [
-            "52.5055982",
-            "52.5070820",
-            "13.4425228",
-            "13.4449951"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/137230485",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "梅赛德斯-奔驰文化中心, 1200, 世博大道, 白莲泾, 周家渡街道, 周家渡, 浦东新区, 上海市, 200126, 中国",
-        "lat": 31.1909263,
-        "lng": 121.488699,
-        "country": "中国",
-        "region": "上海市",
-        "locality": "浦东新区",
-        "label": "梅赛德斯-奔驰文化中心",
-        "raw": {
-          "place_id": 224993525,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 137230485,
-          "lat": "31.1909263",
-          "lon": "121.4886990",
-          "category": "amenity",
-          "type": "theatre",
-          "place_rank": 30,
-          "importance": 0.45700694538322234,
-          "addresstype": "amenity",
-          "name": "梅赛德斯-奔驰文化中心",
-          "display_name": "梅赛德斯-奔驰文化中心, 1200, 世博大道, 白莲泾, 周家渡街道, 周家渡, 浦东新区, 上海市, 200126, 中国",
-          "address": {
-            "amenity": "梅赛德斯-奔驰文化中心",
-            "house_number": "1200",
-            "road": "世博大道",
-            "quarter": "白莲泾",
-            "suburb": "周家渡街道",
-            "village": "周家渡",
-            "city": "浦东新区",
-            "state": "上海市",
-            "ISO3166-2-lvl4": "CN-SH",
-            "postcode": "200126",
-            "country": "中国",
-            "country_code": "cn"
-          },
-          "boundingbox": [
-            "31.1901278",
-            "31.1918314",
-            "121.4877648",
-            "121.4897175"
-          ]
-        }
-      }
-    ]
+    "website": "http://www.mercedes-benzarena.com/",
+    "candidates": []
   },
   {
     "id": "9",
-    "name": "日本ガイシホール",
+    "name": "クロコくんホール（旧：日本ガイシホール）",
     "performanceCount": 4,
     "firstDate": "2017-08-05",
     "lastDate": "2022-04-03",
@@ -747,13 +477,22 @@
     "queries": [
       "神戸ワールド記念ホール"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q8035957",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "兵庫県神戸市中央区港島中町6-12-2",
+    "lat": 34.664167,
+    "lng": 135.210278,
+    "country": "日本",
+    "region": "兵庫県",
+    "locality": "神戸市",
+    "website": "https://www.kobe-spokyo.jp/world-kobe/",
     "candidates": []
   },
   {
     "id": "11",
-    "name": "さいたまスーパーアリーナ",
+    "name": "GMOアリーナさいたま（さいたまスーパーアリーナ）",
     "performanceCount": 18,
     "firstDate": "2012-08-26",
     "lastDate": "2025-08-30",
@@ -828,9 +567,9 @@
   {
     "id": "12",
     "name": "ベルーナドーム（旧：メットライフドーム）",
-    "performanceCount": 17,
+    "performanceCount": 19,
     "firstDate": "2017-09-29",
-    "lastDate": "2026-07-12",
+    "lastDate": "2027-06-20",
     "seriesIds": [
       2,
       3,
@@ -910,8 +649,12 @@
     "queries": [
       "青海P地区 特設ステージ"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都江東区青海1-1-17",
+    "country": "日本",
+    "region": "東京都",
+    "locality": "江東区",
     "candidates": []
   },
   {
@@ -1115,65 +858,18 @@
     "queries": [
       "ニトリ文化ホール"
     ],
-    "source": "osm",
-    "sourceId": "way/1176899225",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "ニトリ鹿児島与次郎店駐車場, 文化ホール通線, 与次郎一丁目, 与次郎, 中央, 鹿児島市, 鹿児島県, 892-8677, 日本",
-    "lat": 31.5669357,
-    "lng": 130.5618013,
+    "source": "wikidata",
+    "sourceId": "Q11268029",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "北海道札幌市中央区北1条西12",
+    "lat": 43.0607,
+    "lng": 141.338,
     "country": "日本",
-    "region": "鹿児島県",
-    "locality": "鹿児島市",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/1176899225",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "ニトリ鹿児島与次郎店駐車場, 文化ホール通線, 与次郎一丁目, 与次郎, 中央, 鹿児島市, 鹿児島県, 892-8677, 日本",
-        "lat": 31.5669357,
-        "lng": 130.5618013,
-        "country": "日本",
-        "region": "鹿児島県",
-        "locality": "鹿児島市",
-        "label": "ニトリ鹿児島与次郎店駐車場",
-        "raw": {
-          "place_id": 261430997,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 1176899225,
-          "lat": "31.5669357",
-          "lon": "130.5618013",
-          "category": "amenity",
-          "type": "parking",
-          "place_rank": 30,
-          "importance": 0.00006451743343247147,
-          "addresstype": "amenity",
-          "name": "ニトリ鹿児島与次郎店駐車場",
-          "display_name": "ニトリ鹿児島与次郎店駐車場, 文化ホール通線, 与次郎一丁目, 与次郎, 中央, 鹿児島市, 鹿児島県, 892-8677, 日本",
-          "address": {
-            "amenity": "ニトリ鹿児島与次郎店駐車場",
-            "road": "文化ホール通線",
-            "city_block": "与次郎一丁目",
-            "quarter": "与次郎",
-            "suburb": "中央",
-            "city": "鹿児島市",
-            "province": "鹿児島県",
-            "ISO3166-2-lvl4": "JP-46",
-            "postcode": "892-8677",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "31.5667236",
-            "31.5671306",
-            "130.5614887",
-            "130.5621135"
-          ]
-        }
-      }
-    ]
+    "region": "北海道",
+    "locality": "札幌市",
+    "website": "https://www.sapporo-geibun.jp/hall.html",
+    "candidates": []
   },
   {
     "id": "17",
@@ -1247,9 +943,9 @@
   {
     "id": "18",
     "name": "幕張メッセ 幕張イベントホール",
-    "performanceCount": 26,
+    "performanceCount": 28,
     "firstDate": "2012-10-21",
-    "lastDate": "2026-02-15",
+    "lastDate": "2027-07-18",
     "seriesIds": [
       1,
       2,
@@ -1406,8 +1102,17 @@
     "queries": [
       "名古屋国際会議場 センチュリーホール"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q6958960",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "愛知県名古屋市熱田区熱田西町1-1",
+    "lat": 35.132081,
+    "lng": 136.898049,
+    "country": "日本",
+    "region": "愛知県",
+    "locality": "名古屋市",
+    "website": "http://www.nagoya-congress-center.jp/facility/century_hall/",
     "candidates": []
   },
   {
@@ -1427,109 +1132,16 @@
       "台北國際會議中心 (Taipei InternationalConvention Center)",
       "Taipei International Convention Center"
     ],
-    "source": "osm",
-    "sourceId": "way/136814399",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "臺北國際會議中心, 1, 信義路五段, 西村里, 信義區, 三張犁, 臺北市, 11049, 臺灣",
+    "source": "wikidata",
+    "sourceId": "Q10914105",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "11014 台北市信義區信義路五段1號",
     "lat": 25.0335834,
     "lng": 121.56077,
     "country": "臺灣",
     "locality": "臺北市",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/136814399",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "臺北國際會議中心, 1, 信義路五段, 西村里, 信義區, 三張犁, 臺北市, 11049, 臺灣",
-        "lat": 25.0335834,
-        "lng": 121.56077,
-        "country": "臺灣",
-        "locality": "臺北市",
-        "label": "臺北國際會議中心",
-        "raw": {
-          "place_id": 230308911,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 136814399,
-          "lat": "25.0335834",
-          "lon": "121.5607700",
-          "category": "amenity",
-          "type": "conference_centre",
-          "place_rank": 30,
-          "importance": 0.41179521573352884,
-          "addresstype": "amenity",
-          "name": "臺北國際會議中心",
-          "display_name": "臺北國際會議中心, 1, 信義路五段, 西村里, 信義區, 三張犁, 臺北市, 11049, 臺灣",
-          "address": {
-            "amenity": "臺北國際會議中心",
-            "house_number": "1",
-            "road": "信義路五段",
-            "neighbourhood": "西村里",
-            "suburb": "信義區",
-            "village": "三張犁",
-            "city": "臺北市",
-            "ISO3166-2-lvl4": "TW-TPE",
-            "postcode": "11049",
-            "country": "臺灣",
-            "country_code": "tw"
-          },
-          "boundingbox": [
-            "25.0331589",
-            "25.0339689",
-            "121.5601964",
-            "121.5612506"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/136814399",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "臺北國際會議中心, 1, 信義路五段, 西村里, 信義區, 三張犁, 臺北市, 11049, 臺灣",
-        "lat": 25.0335834,
-        "lng": 121.56077,
-        "country": "臺灣",
-        "locality": "臺北市",
-        "label": "臺北國際會議中心",
-        "raw": {
-          "place_id": 230774265,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 136814399,
-          "lat": "25.0335834",
-          "lon": "121.5607700",
-          "category": "amenity",
-          "type": "conference_centre",
-          "place_rank": 30,
-          "importance": 0.41179521573352884,
-          "addresstype": "amenity",
-          "name": "臺北國際會議中心",
-          "display_name": "臺北國際會議中心, 1, 信義路五段, 西村里, 信義區, 三張犁, 臺北市, 11049, 臺灣",
-          "address": {
-            "amenity": "臺北國際會議中心",
-            "house_number": "1",
-            "road": "信義路五段",
-            "neighbourhood": "西村里",
-            "suburb": "信義區",
-            "village": "三張犁",
-            "city": "臺北市",
-            "ISO3166-2-lvl4": "TW-TPE",
-            "postcode": "11049",
-            "country": "臺灣",
-            "country_code": "tw"
-          },
-          "boundingbox": [
-            "25.0331589",
-            "25.0339689",
-            "121.5601964",
-            "121.5612506"
-          ]
-        }
-      }
-    ]
+    "candidates": []
   },
   {
     "id": "22",
@@ -1935,8 +1547,17 @@
     "queries": [
       "Niterra日本特殊陶業市民会館フォレストホール"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11415005",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "愛知県名古屋市中区金山1-5-1",
+    "lat": 35.145631,
+    "lng": 136.901833,
+    "country": "日本",
+    "region": "愛知県",
+    "locality": "名古屋市",
+    "website": "https://nagoya-shimin.hall-info.jp/kaikan/facility/forest_hall.html",
     "candidates": []
   },
   {
@@ -2015,16 +1636,17 @@
   {
     "id": "28",
     "name": "東京ドーム",
-    "performanceCount": 9,
+    "performanceCount": 11,
     "firstDate": "2016-03-31",
-    "lastDate": "2023-12-10",
+    "lastDate": "2027-02-14",
     "seriesIds": [
       1,
       2,
       3,
       4,
       5,
-      6
+      6,
+      8
     ],
     "queries": [
       "東京ドーム"
@@ -2099,8 +1721,17 @@
     "queries": [
       "片柳アリーナ"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q55615733",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都大田区西蒲田5-23-22",
+    "lat": 35.565,
+    "lng": 139.71494444,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "大田区",
+    "website": "https://www.neec.ac.jp/kamata/facility/2ndbuilding/katayanagi_arena/",
     "candidates": []
   },
   {
@@ -2660,107 +2291,18 @@
       "国家会展中心（上海）虹馆EH (National Exhibition andConvention Center)",
       "National Exhibition and Convention Center"
     ],
-    "source": "osm",
-    "sourceId": "way/1437146321",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "国家会展中心（上海）, 168, 徐泾镇, 青浦区, 上海市, 中国",
-    "lat": 31.1920509,
-    "lng": 121.2971952,
+    "source": "wikidata",
+    "sourceId": "Q10874461",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "上海市青浦区崧泽大道333号",
+    "lat": 31.1916,
+    "lng": 121.2974,
     "country": "中国",
     "region": "上海市",
     "locality": "青浦区",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/1437146321",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "国家会展中心（上海）, 168, 徐泾镇, 青浦区, 上海市, 中国",
-        "lat": 31.1920509,
-        "lng": 121.2971952,
-        "country": "中国",
-        "region": "上海市",
-        "locality": "青浦区",
-        "label": "国家会展中心（上海）",
-        "raw": {
-          "place_id": 224100485,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 1437146321,
-          "lat": "31.1920509",
-          "lon": "121.2971952",
-          "category": "landuse",
-          "type": "commercial",
-          "place_rank": 24,
-          "importance": 0.36107739355702545,
-          "addresstype": "commercial",
-          "name": "国家会展中心（上海）",
-          "display_name": "国家会展中心（上海）, 168, 徐泾镇, 青浦区, 上海市, 中国",
-          "address": {
-            "commercial": "国家会展中心（上海）",
-            "house_number": "168",
-            "town": "徐泾镇",
-            "city": "青浦区",
-            "state": "上海市",
-            "ISO3166-2-lvl4": "CN-SH",
-            "country": "中国",
-            "country_code": "cn"
-          },
-          "boundingbox": [
-            "31.1870482",
-            "31.1970189",
-            "121.2905773",
-            "121.3043253"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/345301248",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "国家会展中心, 崧泽高架路, 徐泾镇, 青浦区, 上海市, 201107, 中国",
-        "lat": 31.191716,
-        "lng": 121.2975052,
-        "country": "中国",
-        "region": "上海市",
-        "locality": "青浦区",
-        "label": "国家会展中心",
-        "raw": {
-          "place_id": 224042169,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 345301248,
-          "lat": "31.1917160",
-          "lon": "121.2975052",
-          "category": "amenity",
-          "type": "exhibition_centre",
-          "place_rank": 30,
-          "importance": 0.36107739355702545,
-          "addresstype": "amenity",
-          "name": "国家会展中心",
-          "display_name": "国家会展中心, 崧泽高架路, 徐泾镇, 青浦区, 上海市, 201107, 中国",
-          "address": {
-            "amenity": "国家会展中心",
-            "road": "崧泽高架路",
-            "town": "徐泾镇",
-            "city": "青浦区",
-            "state": "上海市",
-            "ISO3166-2-lvl4": "CN-SH",
-            "postcode": "201107",
-            "country": "中国",
-            "country_code": "cn"
-          },
-          "boundingbox": [
-            "31.1874631",
-            "31.1958873",
-            "121.2926342",
-            "121.3024135"
-          ]
-        }
-      }
-    ]
+    "website": "https://www.neccsh.com/cecsh/exhibition/venue.jspx",
+    "candidates": []
   },
   {
     "id": "37",
@@ -2781,22 +2323,31 @@
       "高麗大学校 化汀体育館 (Korea UniversityHwajeong Gymnasium)",
       "Korea University Hwajeong Gymnasium"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "osm",
+    "sourceId": "way/172672467",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "서울특별시 성북구 안암로 145",
+    "lat": 37.5925388,
+    "lng": 127.0249008,
+    "country": "대한민국",
+    "locality": "서울특별시",
+    "website": "http://hwajung.korea.ac.kr/",
     "candidates": []
   },
   {
     "id": "38",
     "name": "幕張メッセ 国際展示場",
-    "performanceCount": 12,
+    "performanceCount": 13,
     "firstDate": "2012-09-23",
-    "lastDate": "2024-04-21",
+    "lastDate": "2026-07-10",
     "seriesIds": [
       1,
       2,
       3,
       4,
-      6
+      6,
+      8
     ],
     "queries": [
       "幕張メッセ 国際展示場",
@@ -3228,8 +2779,17 @@
       "Javits Center's SpecialEvents Hall",
       "Javits Center's Special EventsHall"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q564793",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "429 11th Avenue New York, NY",
+    "lat": 40.7575,
+    "lng": -74.0025,
+    "country": "United States",
+    "region": "New York",
+    "locality": "New York",
+    "website": "https://javitscenter.com/plan/special-events/",
     "candidates": []
   },
   {
@@ -3317,8 +2877,17 @@
       "北九州メッセ（旧: 西日本総合展示場 新館）ABC展示場",
       "北九州メッセABC展示場"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11628410",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "福岡県北九州市小倉北区浅野3-8-1",
+    "lat": 33.890528,
+    "lng": 130.88625,
+    "country": "日本",
+    "region": "福岡県",
+    "locality": "北九州市",
+    "website": "https://hello-kitakyushu.or.jp/messe/",
     "candidates": []
   },
   {
@@ -3897,8 +3466,17 @@
     "queries": [
       "フジテレビ本社"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q10954019",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都港区台場2-4-8",
+    "lat": 35.626944,
+    "lng": 139.774444,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "港区",
+    "website": "https://www.fujitv.co.jp/company/info/gaiyo.html",
     "candidates": []
   },
   {
@@ -4029,8 +3607,17 @@
     "queries": [
       "品川プリンスホテル ステラボール"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q3482163",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都港区高輪4-10-30",
+    "lat": 35.627972,
+    "lng": 139.735306,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "港区",
+    "website": "https://www.princehotels.co.jp/shinagawa/stellarball/",
     "candidates": []
   },
   {
@@ -4179,17 +3766,25 @@
   {
     "id": "54",
     "name": "横浜BLITZ",
-    "performanceCount": 1,
+    "performanceCount": 3,
     "firstDate": "2012-02-19",
-    "lastDate": "2012-02-19",
+    "lastDate": "2013-07-13",
     "seriesIds": [
       1
     ],
     "queries": [
       "横浜BLITZ"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11262853",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "横浜市西区みなとみらい5-1-3",
+    "lat": 35.461056,
+    "lng": 139.626889,
+    "country": "日本",
+    "region": "神奈川県",
+    "locality": "横浜市",
     "candidates": []
   },
   {
@@ -4206,62 +3801,18 @@
       "愛知県芸術劇場 大ホール",
       "愛知県芸術劇場"
     ],
-    "source": "osm",
-    "sourceId": "way/502603477",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "東海市芸術劇場, 173, 東海市, 愛知県, 477-0031, 日本",
-    "lat": 35.0202562,
-    "lng": 136.8916035,
+    "source": "wikidata",
+    "sourceId": "Q11256826",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "愛知県名古屋市東区東桜一丁目13番2号",
+    "lat": 35.170894,
+    "lng": 136.911356,
     "country": "日本",
     "region": "愛知県",
-    "locality": "東海市",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/502603477",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "東海市芸術劇場, 173, 東海市, 愛知県, 477-0031, 日本",
-        "lat": 35.0202562,
-        "lng": 136.8916035,
-        "country": "日本",
-        "region": "愛知県",
-        "locality": "東海市",
-        "label": "東海市芸術劇場",
-        "raw": {
-          "place_id": 266227438,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 502603477,
-          "lat": "35.0202562",
-          "lon": "136.8916035",
-          "category": "building",
-          "type": "public",
-          "place_rank": 30,
-          "importance": 0.0000561768520637372,
-          "addresstype": "building",
-          "name": "東海市芸術劇場",
-          "display_name": "東海市芸術劇場, 173, 東海市, 愛知県, 477-0031, 日本",
-          "address": {
-            "building": "東海市芸術劇場",
-            "house_number": "173",
-            "city": "東海市",
-            "province": "愛知県",
-            "ISO3166-2-lvl4": "JP-23",
-            "postcode": "477-0031",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "35.0197016",
-            "35.0206845",
-            "136.8909787",
-            "136.8922209"
-          ]
-        }
-      }
-    ]
+    "locality": "名古屋市",
+    "website": "https://www-stage.aac.pref.aichi.jp/facility/main.html",
+    "candidates": []
   },
   {
     "id": "56",
@@ -4275,8 +3826,13 @@
     "queries": [
       "Kanadevia Hall"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都文京区後楽1-3-61 東京ドームミーツポート1F",
+    "country": "日本",
+    "region": "東京都",
+    "locality": "文京区",
+    "website": "https://www.tokyo-dome.co.jp/tdc-hall/",
     "candidates": []
   },
   {
@@ -4450,8 +4006,17 @@
     "queries": [
       "大阪国際会議場（グランキューブ大阪） メインホール"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q7105562",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "大阪府大阪市北区中之島5丁目3-51",
+    "lat": 34.6894,
+    "lng": 135.486,
+    "country": "日本",
+    "region": "大阪府",
+    "locality": "大阪市",
+    "website": "https://www.gco.co.jp/floor/5f/",
     "candidates": []
   },
   {
@@ -4642,67 +4207,30 @@
       "TOKYO"
     ],
     "source": "osm",
-    "sourceId": "relation/1543125",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "東京都, 日本",
-    "lat": 35.6768601,
-    "lng": 139.7638947,
+    "sourceId": "way/485437499",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都江東区青海 1-1-10 ダイバーシティ東京プラザ",
+    "lat": 35.6248133,
+    "lng": 139.7744104,
     "country": "日本",
     "region": "東京都",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "relation/1543125",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "東京都, 日本",
-        "lat": 35.6768601,
-        "lng": 139.7638947,
-        "country": "日本",
-        "region": "東京都",
-        "label": "東京都",
-        "raw": {
-          "place_id": 261079222,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "relation",
-          "osm_id": 1543125,
-          "lat": "35.6768601",
-          "lon": "139.7638947",
-          "category": "boundary",
-          "type": "administrative",
-          "place_rank": 8,
-          "importance": 0.8337626616070368,
-          "addresstype": "province",
-          "name": "東京都",
-          "display_name": "東京都, 日本",
-          "address": {
-            "province": "東京都",
-            "ISO3166-2-lvl4": "JP-13",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "20.2145811",
-            "35.8984245",
-            "135.8536855",
-            "154.2055410"
-          ]
-        }
-      }
-    ]
+    "locality": "江東区",
+    "website": "https://www.zepp.co.jp/hall/divercity/",
+    "candidates": []
   },
   {
     "id": "61",
     "name": "日本武道館",
-    "performanceCount": 4,
+    "performanceCount": 7,
     "firstDate": "2014-01-26",
-    "lastDate": "2025-12-31",
+    "lastDate": "2027-01-24",
     "seriesIds": [
       1,
       2,
       3,
-      4
+      4,
+      6
     ],
     "queries": [
       "日本武道館"
@@ -5103,8 +4631,17 @@
     "queries": [
       "万博記念公園 もみじ川芝生広場"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q4817249",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "大阪府吹田市千里万博公園1-1",
+    "lat": 34.81012222,
+    "lng": 135.5276,
+    "country": "日本",
+    "region": "大阪府",
+    "locality": "吹田市",
+    "website": "https://www.expo70-park.jp/",
     "candidates": []
   },
   {
@@ -5119,8 +4656,17 @@
     "queries": [
       "潮風公園 太陽の広場"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q6630204",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都品川区東八潮1-2",
+    "lat": 35.623888888,
+    "lng": 139.768888888,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "品川区",
+    "website": "https://www.tptc.co.jp/park/01_03",
     "candidates": []
   },
   {
@@ -5137,8 +4683,16 @@
       "YES 24 Live Hall（旧：AX-KOREA）",
       "YES 24 Live Hall"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "osm",
+    "sourceId": "node/13805210169",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "서울특별시 광진구 구천면로 20",
+    "lat": 37.5457326,
+    "lng": 127.1080503,
+    "country": "대한민국",
+    "locality": "서울특별시",
+    "website": "https://yes24livehall.com/",
     "candidates": []
   },
   {
@@ -5157,8 +4711,16 @@
       "上海国际体操中心 (Shanghai InternationalGymnastic Center)",
       "Shanghai International Gymnastic Center"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q7488462",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "上海市长宁区武夷路777号",
+    "lat": 31.215426,
+    "lng": 121.408882,
+    "country": "中国",
+    "region": "上海市",
+    "locality": "长宁区",
     "candidates": []
   },
   {
@@ -5174,8 +4736,17 @@
     "queries": [
       "LINE CUBE SHIBUYA（渋谷公会堂）"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q1634356",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都渋谷区宇田川町1-1",
+    "lat": 35.664279,
+    "lng": 139.697642,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "渋谷区",
+    "website": "https://linecubeshibuya.com/",
     "candidates": []
   },
   {
@@ -5190,8 +4761,17 @@
     "queries": [
       "中野サンプラザホール"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11367443",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都中野区中野4-1-1",
+    "lat": 35.707522,
+    "lng": 139.664684,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "中野区",
+    "website": "https://www.sunplaza.jp/hall/",
     "candidates": []
   },
   {
@@ -5278,65 +4858,18 @@
     "queries": [
       "ホクト文化ホール"
     ],
-    "source": "osm",
-    "sourceId": "way/87243541",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "長野県県民文化会館, 県庁通り, 中御所四丁目, 安茂里, 差出, 長野市, 長野県, 380-0943, 日本",
-    "lat": 36.6357714,
-    "lng": 138.1867791,
+    "source": "wikidata",
+    "sourceId": "Q11654354",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "長野県長野市若里1-1-3",
+    "lat": 36.635667,
+    "lng": 138.18675,
     "country": "日本",
     "region": "長野県",
     "locality": "長野市",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/87243541",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "長野県県民文化会館, 県庁通り, 中御所四丁目, 安茂里, 差出, 長野市, 長野県, 380-0943, 日本",
-        "lat": 36.6357714,
-        "lng": 138.1867791,
-        "country": "日本",
-        "region": "長野県",
-        "locality": "長野市",
-        "label": "長野県県民文化会館",
-        "raw": {
-          "place_id": 263358846,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 87243541,
-          "lat": "36.6357714",
-          "lon": "138.1867791",
-          "category": "amenity",
-          "type": "theatre",
-          "place_rank": 30,
-          "importance": 0.33359242145229745,
-          "addresstype": "amenity",
-          "name": "長野県県民文化会館",
-          "display_name": "長野県県民文化会館, 県庁通り, 中御所四丁目, 安茂里, 差出, 長野市, 長野県, 380-0943, 日本",
-          "address": {
-            "amenity": "長野県県民文化会館",
-            "road": "県庁通り",
-            "neighbourhood": "中御所四丁目",
-            "quarter": "安茂里",
-            "hamlet": "差出",
-            "city": "長野市",
-            "province": "長野県",
-            "ISO3166-2-lvl4": "JP-20",
-            "postcode": "380-0943",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "36.6351321",
-            "36.6362670",
-            "138.1862519",
-            "138.1873539"
-          ]
-        }
-      }
-    ]
+    "website": "https://www.n-bunka.jp/index.php",
+    "candidates": []
   },
   {
     "id": "72",
@@ -5354,246 +4887,16 @@
       "台北南港展覽館 (Taipei NangangExhibition Center)",
       "Taipei Nangang Exhibition Center"
     ],
-    "source": "osm",
-    "sourceId": "node/3501186380",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "南港展覽館, 32, 南港路一段, 三重里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-    "lat": 25.0553158,
-    "lng": 121.617896,
+    "source": "wikidata",
+    "sourceId": "Q7676326",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "臺北市南港區",
+    "lat": 25.0557,
+    "lng": 121.617,
     "country": "臺灣",
     "locality": "臺北市",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "node/3501186380",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "南港展覽館, 32, 南港路一段, 三重里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-        "lat": 25.0553158,
-        "lng": 121.617896,
-        "country": "臺灣",
-        "locality": "臺北市",
-        "label": "南港展覽館",
-        "raw": {
-          "place_id": 229814104,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 3501186380,
-          "lat": "25.0553158",
-          "lon": "121.6178960",
-          "category": "railway",
-          "type": "station",
-          "place_rank": 30,
-          "importance": 0.3819330985084628,
-          "addresstype": "railway",
-          "name": "南港展覽館",
-          "display_name": "南港展覽館, 32, 南港路一段, 三重里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-          "address": {
-            "railway": "南港展覽館",
-            "house_number": "32",
-            "road": "南港路一段",
-            "neighbourhood": "三重里",
-            "suburb": "南港區",
-            "village": "三重埔",
-            "city": "臺北市",
-            "ISO3166-2-lvl4": "TW-TPE",
-            "postcode": "11568",
-            "country": "臺灣",
-            "country_code": "tw"
-          },
-          "boundingbox": [
-            "25.0503158",
-            "25.0603158",
-            "121.6128960",
-            "121.6228960"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "node/1945578205",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "南港展覽館, 1, 研究院路一段, 新富里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-        "lat": 25.0545687,
-        "lng": 121.6172189,
-        "country": "臺灣",
-        "locality": "臺北市",
-        "label": "南港展覽館",
-        "raw": {
-          "place_id": 230081527,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 1945578205,
-          "lat": "25.0545687",
-          "lon": "121.6172189",
-          "category": "railway",
-          "type": "station",
-          "place_rank": 30,
-          "importance": 0.3819330985084628,
-          "addresstype": "railway",
-          "name": "南港展覽館",
-          "display_name": "南港展覽館, 1, 研究院路一段, 新富里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-          "address": {
-            "railway": "南港展覽館",
-            "house_number": "1",
-            "road": "研究院路一段",
-            "neighbourhood": "新富里",
-            "suburb": "南港區",
-            "village": "三重埔",
-            "city": "臺北市",
-            "ISO3166-2-lvl4": "TW-TPE",
-            "postcode": "11568",
-            "country": "臺灣",
-            "country_code": "tw"
-          },
-          "boundingbox": [
-            "25.0495687",
-            "25.0595687",
-            "121.6122189",
-            "121.6222189"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "node/7093644634",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "南港展覽館, 32, 南港路一段, 三重里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-        "lat": 25.055378,
-        "lng": 121.6179004,
-        "country": "臺灣",
-        "locality": "臺北市",
-        "label": "南港展覽館",
-        "raw": {
-          "place_id": 229798883,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 7093644634,
-          "lat": "25.0553780",
-          "lon": "121.6179004",
-          "category": "railway",
-          "type": "stop",
-          "place_rank": 30,
-          "importance": 0.3819330985084628,
-          "addresstype": "railway",
-          "name": "南港展覽館",
-          "display_name": "南港展覽館, 32, 南港路一段, 三重里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-          "address": {
-            "railway": "南港展覽館",
-            "house_number": "32",
-            "road": "南港路一段",
-            "neighbourhood": "三重里",
-            "suburb": "南港區",
-            "village": "三重埔",
-            "city": "臺北市",
-            "ISO3166-2-lvl4": "TW-TPE",
-            "postcode": "11568",
-            "country": "臺灣",
-            "country_code": "tw"
-          },
-          "boundingbox": [
-            "25.0553280",
-            "25.0554280",
-            "121.6178504",
-            "121.6179504"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "node/7093644631",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "南港展覽館, 1, 研究院路一段, 新富里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-        "lat": 25.054646,
-        "lng": 121.6172911,
-        "country": "臺灣",
-        "locality": "臺北市",
-        "label": "南港展覽館",
-        "raw": {
-          "place_id": 229889732,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 7093644631,
-          "lat": "25.0546460",
-          "lon": "121.6172911",
-          "category": "railway",
-          "type": "stop",
-          "place_rank": 30,
-          "importance": 0.3819330985084628,
-          "addresstype": "railway",
-          "name": "南港展覽館",
-          "display_name": "南港展覽館, 1, 研究院路一段, 新富里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-          "address": {
-            "railway": "南港展覽館",
-            "house_number": "1",
-            "road": "研究院路一段",
-            "neighbourhood": "新富里",
-            "suburb": "南港區",
-            "village": "三重埔",
-            "city": "臺北市",
-            "ISO3166-2-lvl4": "TW-TPE",
-            "postcode": "11568",
-            "country": "臺灣",
-            "country_code": "tw"
-          },
-          "boundingbox": [
-            "25.0545960",
-            "25.0546960",
-            "121.6172411",
-            "121.6173411"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "node/2525424712",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "南港展覽館, 南港路一段, 三重里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-        "lat": 25.0552972,
-        "lng": 121.6156,
-        "country": "臺灣",
-        "locality": "臺北市",
-        "label": "南港展覽館",
-        "raw": {
-          "place_id": 229706903,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 2525424712,
-          "lat": "25.0552972",
-          "lon": "121.6156000",
-          "category": "highway",
-          "type": "bus_stop",
-          "place_rank": 30,
-          "importance": 0.00007457007705801507,
-          "addresstype": "highway",
-          "name": "南港展覽館",
-          "display_name": "南港展覽館, 南港路一段, 三重里, 南港區, 三重埔, 臺北市, 11568, 臺灣",
-          "address": {
-            "highway": "南港展覽館",
-            "road": "南港路一段",
-            "neighbourhood": "三重里",
-            "suburb": "南港區",
-            "village": "三重埔",
-            "city": "臺北市",
-            "ISO3166-2-lvl4": "TW-TPE",
-            "postcode": "11568",
-            "country": "臺灣",
-            "country_code": "tw"
-          },
-          "boundingbox": [
-            "25.0552472",
-            "25.0553472",
-            "121.6155500",
-            "121.6156500"
-          ]
-        }
-      }
-    ]
+    "candidates": []
   },
   {
     "id": "73",
@@ -5679,6 +4982,7 @@
       2,
       3,
       4,
+      5,
       6,
       8
     ],
@@ -5901,8 +5205,17 @@
       "まなみーる岩見沢市民会館 大ホール",
       "まなみーる岩見沢市民会館"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "osm",
+    "sourceId": "way/185627235",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "北海道岩見沢市9条西4-1-1",
+    "lat": 43.1971121,
+    "lng": 141.7680996,
+    "country": "日本",
+    "region": "北海道",
+    "locality": "岩見沢市",
+    "website": "https://www.manamiru.jp/",
     "candidates": []
   },
   {
@@ -6269,9 +5582,9 @@
   {
     "id": "83",
     "name": "キラメッセぬまづ",
-    "performanceCount": 24,
+    "performanceCount": 30,
     "firstDate": "2022-08-11",
-    "lastDate": "2025-11-03",
+    "lastDate": "2027-03-22",
     "seriesIds": [
       2
     ],
@@ -6352,8 +5665,17 @@
       "AICHI SKY EXPO ホールA",
       "AICHI SKYEXPO ホールA"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q30925084",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "愛知県常滑市セントレア5-10-1",
+    "lat": 34.85708333,
+    "lng": 136.82138889,
+    "country": "日本",
+    "region": "愛知県",
+    "locality": "常滑市",
+    "website": "https://www.aichiskyexpo.com/",
     "candidates": []
   },
   {
@@ -6573,8 +5895,17 @@
     "queries": [
       "J:COMホール八王子"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11391576",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都八王子市子安町4-7-1 サザンスカイタワー八王子 4F",
+    "lat": 35.654559,
+    "lng": 139.337556,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "八王子市",
+    "website": "https://jcom.hall-info.jp/",
     "candidates": []
   },
   {
@@ -6589,18 +5920,29 @@
     "queries": [
       "札幌文化芸術劇場 hitaru"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q52386507",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "北海道札幌市中央区北1条西1丁目",
+    "lat": 43.06305556,
+    "lng": 141.35555556,
+    "country": "日本",
+    "region": "北海道",
+    "locality": "札幌市",
+    "website": "https://www.sapporo-community-plaza.jp/theater.html",
     "candidates": []
   },
   {
     "id": "89",
     "name": "有明アリーナ",
-    "performanceCount": 4,
+    "performanceCount": 9,
     "firstDate": "2022-12-21",
-    "lastDate": "2025-08-11",
+    "lastDate": "2027-03-28",
     "seriesIds": [
-      4
+      4,
+      6,
+      8
     ],
     "queries": [
       "有明アリーナ"
@@ -6720,16 +6062,25 @@
     "queries": [
       "富士急ハイランド コニファーフォレスト"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q1192174",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "山梨県富士吉田市新西原5-6-1",
+    "lat": 35.48749,
+    "lng": 138.78019,
+    "country": "日本",
+    "region": "山梨県",
+    "locality": "富士吉田市",
+    "website": "http://www.soundconifer229.com/",
     "candidates": []
   },
   {
     "id": "91",
     "name": "ポートメッセなごや 第1展示館",
-    "performanceCount": 2,
+    "performanceCount": 4,
     "firstDate": "2023-08-26",
-    "lastDate": "2023-08-27",
+    "lastDate": "2027-05-09",
     "seriesIds": [
       4
     ],
@@ -6854,65 +6205,18 @@
     "queries": [
       "Kアリーナ横浜"
     ],
-    "source": "osm",
-    "sourceId": "way/934667675",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "K-Arena Yokohama, アリーナストリート, Minato Mirai, 高島, 西区, 横浜市, 神奈川県, 231-0017, 日本",
-    "lat": 35.4648594,
-    "lng": 139.6306903,
+    "source": "wikidata",
+    "sourceId": "Q117074483",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "神奈川県横浜市西区みなとみらい六丁目2番2",
+    "lat": 35.464579973,
+    "lng": 139.630588269,
     "country": "日本",
     "region": "神奈川県",
     "locality": "横浜市",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/934667675",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "K-Arena Yokohama, アリーナストリート, Minato Mirai, 高島, 西区, 横浜市, 神奈川県, 231-0017, 日本",
-        "lat": 35.4648594,
-        "lng": 139.6306903,
-        "country": "日本",
-        "region": "神奈川県",
-        "locality": "横浜市",
-        "label": "K-Arena Yokohama",
-        "raw": {
-          "place_id": 265626843,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 934667675,
-          "lat": "35.4648594",
-          "lon": "139.6306903",
-          "category": "amenity",
-          "type": "theatre",
-          "place_rank": 30,
-          "importance": 0.39038942373343144,
-          "addresstype": "amenity",
-          "name": "K-Arena Yokohama",
-          "display_name": "K-Arena Yokohama, アリーナストリート, Minato Mirai, 高島, 西区, 横浜市, 神奈川県, 231-0017, 日本",
-          "address": {
-            "amenity": "K-Arena Yokohama",
-            "road": "アリーナストリート",
-            "neighbourhood": "Minato Mirai",
-            "quarter": "高島",
-            "suburb": "西区",
-            "city": "横浜市",
-            "province": "神奈川県",
-            "ISO3166-2-lvl4": "JP-14",
-            "postcode": "231-0017",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "35.4640348",
-            "35.4653841",
-            "139.6298922",
-            "139.6315448"
-          ]
-        }
-      }
-    ]
+    "website": "https://k-arena.com/",
+    "candidates": []
   },
   {
     "id": "93",
@@ -6927,236 +6231,17 @@
       "駒場公園"
     ],
     "source": "osm",
-    "sourceId": "way/28145788",
-    "confidence": 0.98,
+    "sourceId": "way/153042264",
+    "confidence": 1,
     "reviewRequired": false,
-    "address": "駒場公園, 55, 駒場四丁目, 駒場, 目黒区, 東京都, 153-0041, 日本",
-    "lat": 35.6619103,
-    "lng": 139.6802104,
+    "address": "長野県佐久市猿久保字丸山55",
+    "lat": 36.2556131,
+    "lng": 138.4855295,
     "country": "日本",
-    "region": "東京都",
-    "locality": "目黒区",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/28145788",
-        "confidence": 0.98,
-        "reviewRequired": false,
-        "address": "駒場公園, 55, 駒場四丁目, 駒場, 目黒区, 東京都, 153-0041, 日本",
-        "lat": 35.6619103,
-        "lng": 139.6802104,
-        "country": "日本",
-        "region": "東京都",
-        "locality": "目黒区",
-        "label": "駒場公園",
-        "raw": {
-          "place_id": 268015916,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 28145788,
-          "lat": "35.6619103",
-          "lon": "139.6802104",
-          "category": "emergency",
-          "type": "assembly_point",
-          "place_rank": 30,
-          "importance": 0.2659205816262254,
-          "addresstype": "emergency",
-          "name": "駒場公園",
-          "display_name": "駒場公園, 55, 駒場四丁目, 駒場, 目黒区, 東京都, 153-0041, 日本",
-          "address": {
-            "emergency": "駒場公園",
-            "house_number": "55",
-            "neighbourhood": "駒場四丁目",
-            "quarter": "駒場",
-            "city": "目黒区",
-            "ISO3166-2-lvl4": "JP-13",
-            "postcode": "153-0041",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "35.6609471",
-            "35.6633393",
-            "139.6791450",
-            "139.6812439"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/153042264",
-        "confidence": 0.98,
-        "reviewRequired": false,
-        "address": "駒場公園, 佐久市, 長野県, 日本",
-        "lat": 36.2556131,
-        "lng": 138.4855295,
-        "country": "日本",
-        "region": "長野県",
-        "locality": "佐久市",
-        "label": "駒場公園",
-        "raw": {
-          "place_id": 262495378,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 153042264,
-          "lat": "36.2556131",
-          "lon": "138.4855295",
-          "category": "leisure",
-          "type": "park",
-          "place_rank": 24,
-          "importance": 0.21080589711721126,
-          "addresstype": "park",
-          "name": "駒場公園",
-          "display_name": "駒場公園, 佐久市, 長野県, 日本",
-          "address": {
-            "park": "駒場公園",
-            "city": "佐久市",
-            "province": "長野県",
-            "ISO3166-2-lvl4": "JP-20",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "36.2538060",
-            "36.2572308",
-            "138.4831262",
-            "138.4878158"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/1035930350",
-        "confidence": 0.98,
-        "reviewRequired": false,
-        "address": "駒場公園, 駒場町, 瑞穂区, 名古屋市, 愛知県, 日本",
-        "lat": 35.1367818,
-        "lng": 136.9315043,
-        "country": "日本",
-        "region": "愛知県",
-        "locality": "名古屋市",
-        "label": "駒場公園",
-        "raw": {
-          "place_id": 264473585,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 1035930350,
-          "lat": "35.1367818",
-          "lon": "136.9315043",
-          "category": "leisure",
-          "type": "park",
-          "place_rank": 24,
-          "importance": 0.08007452582589453,
-          "addresstype": "park",
-          "name": "駒場公園",
-          "display_name": "駒場公園, 駒場町, 瑞穂区, 名古屋市, 愛知県, 日本",
-          "address": {
-            "park": "駒場公園",
-            "quarter": "駒場町",
-            "suburb": "瑞穂区",
-            "city": "名古屋市",
-            "province": "愛知県",
-            "ISO3166-2-lvl4": "JP-23",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "35.1366056",
-            "35.1369650",
-            "136.9313690",
-            "136.9316387"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "relation/19012249",
-        "confidence": 0.98,
-        "reviewRequired": false,
-        "address": "駒場公園, 網走市, オホーツク総合振興局, 北海道, 北海道地方, 日本",
-        "lat": 44.0018079,
-        "lng": 144.2777324,
-        "country": "日本",
-        "region": "北海道",
-        "locality": "網走市",
-        "label": "駒場公園",
-        "raw": {
-          "place_id": 259453786,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "relation",
-          "osm_id": 19012249,
-          "lat": "44.0018079",
-          "lon": "144.2777324",
-          "category": "leisure",
-          "type": "park",
-          "place_rank": 24,
-          "importance": 0.08005669108110167,
-          "addresstype": "park",
-          "name": "駒場公園",
-          "display_name": "駒場公園, 網走市, オホーツク総合振興局, 北海道, 北海道地方, 日本",
-          "address": {
-            "park": "駒場公園",
-            "city": "網走市",
-            "subprovince": "オホーツク総合振興局",
-            "province": "北海道",
-            "ISO3166-2-lvl4": "JP-01",
-            "region": "北海道地方",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "44.0006773",
-            "44.0030196",
-            "144.2707712",
-            "144.2814195"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/776301837",
-        "confidence": 0.98,
-        "reviewRequired": false,
-        "address": "駒場公園, 赤岩杉ノ沢, 気仙沼市, 宮城県, 988-0053, 日本",
-        "lat": 38.8899333,
-        "lng": 141.5655879,
-        "country": "日本",
-        "region": "宮城県",
-        "locality": "気仙沼市",
-        "label": "駒場公園",
-        "raw": {
-          "place_id": 262948081,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 776301837,
-          "lat": "38.8899333",
-          "lon": "141.5655879",
-          "category": "leisure",
-          "type": "park",
-          "place_rank": 24,
-          "importance": 0.08005645304036008,
-          "addresstype": "park",
-          "name": "駒場公園",
-          "display_name": "駒場公園, 赤岩杉ノ沢, 気仙沼市, 宮城県, 988-0053, 日本",
-          "address": {
-            "park": "駒場公園",
-            "quarter": "赤岩杉ノ沢",
-            "city": "気仙沼市",
-            "province": "宮城県",
-            "ISO3166-2-lvl4": "JP-04",
-            "postcode": "988-0053",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "38.8896417",
-            "38.8902361",
-            "141.5652185",
-            "141.5659851"
-          ]
-        }
-      }
-    ]
+    "region": "長野県",
+    "locality": "佐久市",
+    "website": "https://komabapark-saku.jp/",
+    "candidates": []
   },
   {
     "id": "94",
@@ -7171,16 +6256,24 @@
     "queries": [
       "烏丸半島芝生広場"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11567202",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "滋賀県草津市下物町1091",
+    "lat": 35.073611,
+    "lng": 135.935556,
+    "country": "日本",
+    "region": "滋賀県",
+    "locality": "草津市",
     "candidates": []
   },
   {
     "id": "95",
     "name": "JW Marriott Platinum Ballroom",
     "performanceCount": 1,
-    "firstDate": "2023-07-02",
-    "lastDate": "2023-07-02",
+    "firstDate": "2023-07-01",
+    "lastDate": "2023-07-01",
     "seriesIds": [
       2,
       3,
@@ -7192,8 +6285,13 @@
       "JW MarriottPlatinum Ballroom",
       "JW Marriott PlatinumBallroom"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "900 West Olympic Boulevard, Los Angeles, CA",
+    "country": "United States",
+    "region": "California",
+    "locality": "Los Angeles",
+    "website": "https://www.marriott.com/ja/hotels/laxjw-jw-marriott-los-angeles-la-live/events/",
     "candidates": []
   },
   {
@@ -7212,107 +6310,18 @@
       "国家会展中心（上海）1.1号馆 (National Exhibition andConvention Center)",
       "National Exhibition and Convention Center"
     ],
-    "source": "osm",
-    "sourceId": "way/1437146321",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "国家会展中心（上海）, 168, 徐泾镇, 青浦区, 上海市, 中国",
-    "lat": 31.1920509,
-    "lng": 121.2971952,
+    "source": "wikidata",
+    "sourceId": "Q10874461",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "上海市青浦区崧泽大道333号",
+    "lat": 31.1916,
+    "lng": 121.2974,
     "country": "中国",
     "region": "上海市",
     "locality": "青浦区",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/1437146321",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "国家会展中心（上海）, 168, 徐泾镇, 青浦区, 上海市, 中国",
-        "lat": 31.1920509,
-        "lng": 121.2971952,
-        "country": "中国",
-        "region": "上海市",
-        "locality": "青浦区",
-        "label": "国家会展中心（上海）",
-        "raw": {
-          "place_id": 224100485,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 1437146321,
-          "lat": "31.1920509",
-          "lon": "121.2971952",
-          "category": "landuse",
-          "type": "commercial",
-          "place_rank": 24,
-          "importance": 0.36107739355702545,
-          "addresstype": "commercial",
-          "name": "国家会展中心（上海）",
-          "display_name": "国家会展中心（上海）, 168, 徐泾镇, 青浦区, 上海市, 中国",
-          "address": {
-            "commercial": "国家会展中心（上海）",
-            "house_number": "168",
-            "town": "徐泾镇",
-            "city": "青浦区",
-            "state": "上海市",
-            "ISO3166-2-lvl4": "CN-SH",
-            "country": "中国",
-            "country_code": "cn"
-          },
-          "boundingbox": [
-            "31.1870482",
-            "31.1970189",
-            "121.2905773",
-            "121.3043253"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/345301248",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "国家会展中心, 崧泽高架路, 徐泾镇, 青浦区, 上海市, 201107, 中国",
-        "lat": 31.191716,
-        "lng": 121.2975052,
-        "country": "中国",
-        "region": "上海市",
-        "locality": "青浦区",
-        "label": "国家会展中心",
-        "raw": {
-          "place_id": 224042169,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 345301248,
-          "lat": "31.1917160",
-          "lon": "121.2975052",
-          "category": "amenity",
-          "type": "exhibition_centre",
-          "place_rank": 30,
-          "importance": 0.36107739355702545,
-          "addresstype": "amenity",
-          "name": "国家会展中心",
-          "display_name": "国家会展中心, 崧泽高架路, 徐泾镇, 青浦区, 上海市, 201107, 中国",
-          "address": {
-            "amenity": "国家会展中心",
-            "road": "崧泽高架路",
-            "town": "徐泾镇",
-            "city": "青浦区",
-            "state": "上海市",
-            "ISO3166-2-lvl4": "CN-SH",
-            "postcode": "201107",
-            "country": "中国",
-            "country_code": "cn"
-          },
-          "boundingbox": [
-            "31.1874631",
-            "31.1958873",
-            "121.2926342",
-            "121.3024135"
-          ]
-        }
-      }
-    ]
+    "website": "https://www.neccsh.com/cecsh/exhibition/venue.jspx",
+    "candidates": []
   },
   {
     "id": "97",
@@ -7327,8 +6336,13 @@
       "冒険ランド SUMMER SPLASH スタジアム",
       "冒険ランド SUMMERSPLASH スタジアム"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都江東区青海1丁目1",
+    "country": "日本",
+    "region": "東京都",
+    "locality": "江東区",
+    "website": "https://www.fujitv.co.jp/bohkenoh2023/area/land.html",
     "candidates": []
   },
   {
@@ -7343,8 +6357,17 @@
     "queries": [
       "神戸国際会館こくさいホール"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11589836",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "神戸市中央区御幸通8-1-6",
+    "lat": 34.69222222,
+    "lng": 135.19583333,
+    "country": "日本",
+    "region": "兵庫県",
+    "locality": "神戸市",
+    "website": "https://www.kih.co.jp/kokusaihall/",
     "candidates": []
   },
   {
@@ -7637,8 +6660,17 @@
       "恵比寿ガーデンプレイス TheGarden Hall",
       "恵比寿ガーデンプレイス The GardenHall"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11259433",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都目黒区三田1-13-2",
+    "lat": 35.642222222,
+    "lng": 139.714166666,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "目黒区",
+    "website": "https://gardenplace.jp/hall/",
     "candidates": []
   },
   {
@@ -7654,8 +6686,13 @@
       "AKIHABARAゲーマーズ本店 6Fイベントスペース",
       "AKIHABARAゲーマーズ本店"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都千代田区外神田1丁目14-7 宝田中央通りビル",
+    "country": "日本",
+    "region": "東京都",
+    "locality": "千代田区",
+    "website": "https://www.gamers.co.jp/shop/detail.php?id=4",
     "candidates": []
   },
   {
@@ -7670,8 +6707,12 @@
     "queries": [
       "花漾展演空間 – HANASPACE"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "台北市中正區仁愛路一段17號10樓",
+    "country": "臺灣",
+    "locality": "臺北市",
+    "website": "https://hanaspace.com.tw/",
     "candidates": []
   },
   {
@@ -7803,8 +6844,12 @@
       "CTS Art Hall",
       "CTS ArtHall"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "서울특별시 동작구 노량진로 100",
+    "country": "대한민국",
+    "locality": "서울특별시",
+    "website": "https://ctsrent.zroad.tv/",
     "candidates": []
   },
   {
@@ -7819,8 +6864,17 @@
     "queries": [
       "ヒューリックホール東京"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q55540147",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都千代田区有楽町2丁目5-1 有楽町マリオン11F",
+    "lat": 35.67366667,
+    "lng": 139.76272222,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "千代田区",
+    "website": "https://hulic-theater.com/",
     "candidates": []
   },
   {
@@ -7836,8 +6890,17 @@
     "queries": [
       "梅田芸術劇場 メインホール"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q7881463",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "大阪市北区茶屋町19-1",
+    "lat": 34.7086,
+    "lng": 135.499,
+    "country": "日本",
+    "region": "大阪府",
+    "locality": "大阪市",
+    "website": "https://www.umegei.com/",
     "candidates": []
   },
   {
@@ -7932,62 +6995,16 @@
     ],
     "source": "osm",
     "sourceId": "way/504911657",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "广州亚运城综合体育馆, 兴亚四路, 亚运城社区, 石楼镇, 番禺区, 广州市, 广东省, 511400, 中国",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "广州市番禺区石楼镇兴亚大道33号",
     "lat": 22.9444162,
     "lng": 113.4769373,
     "country": "中国",
     "region": "广东省",
     "locality": "番禺区",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/504911657",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "广州亚运城综合体育馆, 兴亚四路, 亚运城社区, 石楼镇, 番禺区, 广州市, 广东省, 511400, 中国",
-        "lat": 22.9444162,
-        "lng": 113.4769373,
-        "country": "中国",
-        "region": "广东省",
-        "locality": "番禺区",
-        "label": "广州亚运城综合体育馆",
-        "raw": {
-          "place_id": 237463488,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 504911657,
-          "lat": "22.9444162",
-          "lon": "113.4769373",
-          "category": "leisure",
-          "type": "stadium",
-          "place_rank": 30,
-          "importance": 0.00006785915922784798,
-          "addresstype": "leisure",
-          "name": "广州亚运城综合体育馆",
-          "display_name": "广州亚运城综合体育馆, 兴亚四路, 亚运城社区, 石楼镇, 番禺区, 广州市, 广东省, 511400, 中国",
-          "address": {
-            "leisure": "广州亚运城综合体育馆",
-            "road": "兴亚四路",
-            "quarter": "亚运城社区",
-            "town": "石楼镇",
-            "city": "番禺区",
-            "state": "广东省",
-            "ISO3166-2-lvl4": "CN-GD",
-            "postcode": "511400",
-            "country": "中国",
-            "country_code": "cn"
-          },
-          "boundingbox": [
-            "22.9435346",
-            "22.9452969",
-            "113.4748416",
-            "113.4777759"
-          ]
-        }
-      }
-    ]
+    "website": "http://www.gzytyy.com.cn/",
+    "candidates": []
   },
   {
     "id": "110",
@@ -8126,62 +7143,16 @@
     ],
     "source": "osm",
     "sourceId": "way/34050269",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "Recinto Ferial de IFEMA, M-12, Corralejos, Barajas, Madrid, Comunidad de Madrid, 29043, España",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "Avda. del Partenón, 5 28042 Madrid, España",
     "lat": 40.4663707,
     "lng": -3.617214,
     "country": "España",
     "region": "Comunidad de Madrid",
     "locality": "Madrid",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/34050269",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "Recinto Ferial de IFEMA, M-12, Corralejos, Barajas, Madrid, Comunidad de Madrid, 29043, España",
-        "lat": 40.4663707,
-        "lng": -3.617214,
-        "country": "España",
-        "region": "Comunidad de Madrid",
-        "locality": "Madrid",
-        "label": "Recinto Ferial de IFEMA",
-        "raw": {
-          "place_id": 294039077,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 34050269,
-          "lat": "40.4663707",
-          "lon": "-3.6172140",
-          "category": "amenity",
-          "type": "exhibition_centre",
-          "place_rank": 30,
-          "importance": 0.22052600253021823,
-          "addresstype": "amenity",
-          "name": "Recinto Ferial de IFEMA",
-          "display_name": "Recinto Ferial de IFEMA, M-12, Corralejos, Barajas, Madrid, Comunidad de Madrid, 29043, España",
-          "address": {
-            "amenity": "Recinto Ferial de IFEMA",
-            "road": "M-12",
-            "neighbourhood": "Corralejos",
-            "suburb": "Barajas",
-            "city": "Madrid",
-            "state": "Comunidad de Madrid",
-            "ISO3166-2-lvl4": "ES-MD",
-            "postcode": "29043",
-            "country": "España",
-            "country_code": "es"
-          },
-          "boundingbox": [
-            "40.4609326",
-            "40.4718266",
-            "-3.6245035",
-            "-3.6117733"
-          ]
-        }
-      }
-    ]
+    "website": "https://www.ifema.es/",
+    "candidates": []
   },
   {
     "id": "112",
@@ -8196,8 +7167,17 @@
     "queries": [
       "シンボルプロムナード公園 フジテレビ湾岸スタジオ横"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11308705",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都江東区青海2丁目3",
+    "lat": 35.623751912,
+    "lng": 139.775257042,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "江東区",
+    "website": "https://www.tptc.co.jp/park/01_04",
     "candidates": []
   },
   {
@@ -8370,11 +7350,12 @@
   {
     "id": "114",
     "name": "池袋・サンシャインシティ 噴水広場",
-    "performanceCount": 2,
+    "performanceCount": 3,
     "firstDate": "2024-08-29",
-    "lastDate": "2025-07-18",
+    "lastDate": "2027-01-30",
     "seriesIds": [
       5,
+      6,
       8
     ],
     "queries": [
@@ -8382,243 +7363,18 @@
       "池袋",
       "サンシャインシティ 噴水広場"
     ],
-    "source": "osm",
-    "sourceId": "way/99289007",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "池袋, We Road, 西池袋一丁目, 西池袋, 豊島区, 東京都, 171-0021, 日本",
-    "lat": 35.7297986,
-    "lng": 139.7102422,
+    "source": "wikidata",
+    "sourceId": "Q1186018",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都豊島区東池袋3-1 サンシャインシティ 専門店街アルパB1",
+    "lat": 35.729167,
+    "lng": 139.718056,
     "country": "日本",
     "region": "東京都",
     "locality": "豊島区",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/99289007",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "池袋, We Road, 西池袋一丁目, 西池袋, 豊島区, 東京都, 171-0021, 日本",
-        "lat": 35.7297986,
-        "lng": 139.7102422,
-        "country": "日本",
-        "region": "東京都",
-        "locality": "豊島区",
-        "label": "池袋",
-        "raw": {
-          "place_id": 266099616,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 99289007,
-          "lat": "35.7297986",
-          "lon": "139.7102422",
-          "category": "building",
-          "type": "train_station",
-          "place_rank": 30,
-          "importance": 0.5575987646218611,
-          "addresstype": "building",
-          "name": "池袋",
-          "display_name": "池袋, We Road, 西池袋一丁目, 西池袋, 豊島区, 東京都, 171-0021, 日本",
-          "address": {
-            "building": "池袋",
-            "road": "We Road",
-            "neighbourhood": "西池袋一丁目",
-            "quarter": "西池袋",
-            "city": "豊島区",
-            "ISO3166-2-lvl4": "JP-13",
-            "postcode": "171-0021",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "35.7280276",
-            "35.7315479",
-            "139.7089260",
-            "139.7113229"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/144131743",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "池袋, アゼリアロード, 南池袋一丁目, 南池袋, 豊島区, 東京都, 171-0022, 日本",
-        "lat": 35.7298752,
-        "lng": 139.7112955,
-        "country": "日本",
-        "region": "東京都",
-        "locality": "豊島区",
-        "label": "池袋",
-        "raw": {
-          "place_id": 264925217,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 144131743,
-          "lat": "35.7298752",
-          "lon": "139.7112955",
-          "category": "railway",
-          "type": "platform",
-          "place_rank": 30,
-          "importance": 0.5575987646218611,
-          "addresstype": "railway",
-          "name": "池袋",
-          "display_name": "池袋, アゼリアロード, 南池袋一丁目, 南池袋, 豊島区, 東京都, 171-0022, 日本",
-          "address": {
-            "railway": "池袋",
-            "road": "アゼリアロード",
-            "neighbourhood": "南池袋一丁目",
-            "quarter": "南池袋",
-            "city": "豊島区",
-            "ISO3166-2-lvl4": "JP-13",
-            "postcode": "171-0022",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "35.7279821",
-            "35.7307755",
-            "139.7102534",
-            "139.7117967"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "node/5409272742",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "池袋, 小町通り, 西池袋一丁目, 西池袋, 豊島区, 東京都, 171-0021, 日本",
-        "lat": 35.7311425,
-        "lng": 139.7089439,
-        "country": "日本",
-        "region": "東京都",
-        "locality": "豊島区",
-        "label": "池袋",
-        "raw": {
-          "place_id": 265679606,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 5409272742,
-          "lat": "35.7311425",
-          "lon": "139.7089439",
-          "category": "railway",
-          "type": "station",
-          "place_rank": 30,
-          "importance": 0.5575987646218611,
-          "addresstype": "railway",
-          "name": "池袋",
-          "display_name": "池袋, 小町通り, 西池袋一丁目, 西池袋, 豊島区, 東京都, 171-0021, 日本",
-          "address": {
-            "railway": "池袋",
-            "road": "小町通り",
-            "neighbourhood": "西池袋一丁目",
-            "quarter": "西池袋",
-            "city": "豊島区",
-            "ISO3166-2-lvl4": "JP-13",
-            "postcode": "171-0021",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "35.7261425",
-            "35.7361425",
-            "139.7039439",
-            "139.7139439"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "node/2558121915",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "池袋, Entrace Footway, 西池袋一丁目, 西池袋, 豊島区, 東京都, 171-0021, 日本",
-        "lat": 35.730185,
-        "lng": 139.7111512,
-        "country": "日本",
-        "region": "東京都",
-        "locality": "豊島区",
-        "label": "池袋",
-        "raw": {
-          "place_id": 266135855,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 2558121915,
-          "lat": "35.7301850",
-          "lon": "139.7111512",
-          "category": "railway",
-          "type": "station",
-          "place_rank": 30,
-          "importance": 0.5575987646218611,
-          "addresstype": "railway",
-          "name": "池袋",
-          "display_name": "池袋, Entrace Footway, 西池袋一丁目, 西池袋, 豊島区, 東京都, 171-0021, 日本",
-          "address": {
-            "railway": "池袋",
-            "road": "Entrace Footway",
-            "neighbourhood": "西池袋一丁目",
-            "quarter": "西池袋",
-            "city": "豊島区",
-            "ISO3166-2-lvl4": "JP-13",
-            "postcode": "171-0021",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "35.7251850",
-            "35.7351850",
-            "139.7061512",
-            "139.7161512"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "node/664579562",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "池袋, 池袋駅 西武南口, 南池袋一丁目, 南池袋, 豊島区, 東京都, 171-0022, 日本",
-        "lat": 35.7280917,
-        "lng": 139.7110372,
-        "country": "日本",
-        "region": "東京都",
-        "locality": "豊島区",
-        "label": "池袋",
-        "raw": {
-          "place_id": 265299789,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 664579562,
-          "lat": "35.7280917",
-          "lon": "139.7110372",
-          "category": "railway",
-          "type": "station",
-          "place_rank": 30,
-          "importance": 0.5575987646218611,
-          "addresstype": "railway",
-          "name": "池袋",
-          "display_name": "池袋, 池袋駅 西武南口, 南池袋一丁目, 南池袋, 豊島区, 東京都, 171-0022, 日本",
-          "address": {
-            "railway": "池袋",
-            "road": "池袋駅 西武南口",
-            "neighbourhood": "南池袋一丁目",
-            "quarter": "南池袋",
-            "city": "豊島区",
-            "ISO3166-2-lvl4": "JP-13",
-            "postcode": "171-0022",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "35.7230917",
-            "35.7330917",
-            "139.7060372",
-            "139.7160372"
-          ]
-        }
-      }
-    ]
+    "website": "https://sunshinecity.jp/facility/fountain.html",
+    "candidates": []
   },
   {
     "id": "115",
@@ -8632,8 +7388,13 @@
     "queries": [
       "ISLAND♥STADIUM（アイランドスタジアム）"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都江東区青海1丁目1",
+    "country": "日本",
+    "region": "東京都",
+    "locality": "江東区",
+    "website": "https://www.fujitv.co.jp/bohkenoh2024/area/land.html",
     "candidates": []
   },
   {
@@ -8650,62 +7411,15 @@
     ],
     "source": "osm",
     "sourceId": "way/1453497542",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "久米空间Livehouse, 机场路, 大埔, 新市街道, 白云区, 广州市, 广东省, 510405, 中国",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "广州市白云区机场路1733号",
     "lat": 23.202189,
     "lng": 113.2564807,
     "country": "中国",
     "region": "广东省",
     "locality": "白云区",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/1453497542",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "久米空间Livehouse, 机场路, 大埔, 新市街道, 白云区, 广州市, 广东省, 510405, 中国",
-        "lat": 23.202189,
-        "lng": 113.2564807,
-        "country": "中国",
-        "region": "广东省",
-        "locality": "白云区",
-        "label": "久米空间Livehouse",
-        "raw": {
-          "place_id": 237421462,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 1453497542,
-          "lat": "23.2021890",
-          "lon": "113.2564807",
-          "category": "building",
-          "type": "yes",
-          "place_rank": 30,
-          "importance": 0.00006785915922784798,
-          "addresstype": "building",
-          "name": "久米空间Livehouse",
-          "display_name": "久米空间Livehouse, 机场路, 大埔, 新市街道, 白云区, 广州市, 广东省, 510405, 中国",
-          "address": {
-            "building": "久米空间Livehouse",
-            "road": "机场路",
-            "quarter": "大埔",
-            "suburb": "新市街道",
-            "city": "白云区",
-            "state": "广东省",
-            "ISO3166-2-lvl4": "CN-GD",
-            "postcode": "510405",
-            "country": "中国",
-            "country_code": "cn"
-          },
-          "boundingbox": [
-            "23.2019980",
-            "23.2023798",
-            "113.2560826",
-            "113.2568790"
-          ]
-        }
-      }
-    ]
+    "candidates": []
   },
   {
     "id": "117",
@@ -8911,65 +7625,18 @@
       "福岡市民ホール 大ホール",
       "福岡市民ホール"
     ],
-    "source": "osm",
-    "sourceId": "node/12094649148",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "福岡市中央市民ホール, けやき通り, 赤坂二丁目, 薬院伊福町, 中央区, 福岡市, 福岡県, 810-0042, 日本",
-    "lat": 33.5860893,
-    "lng": 130.3886275,
+    "source": "wikidata",
+    "sourceId": "Q11592230",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "福岡市中央区天神5丁目2-2",
+    "lat": 33.598389,
+    "lng": 130.398861,
     "country": "日本",
     "region": "福岡県",
     "locality": "福岡市",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "node/12094649148",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "福岡市中央市民ホール, けやき通り, 赤坂二丁目, 薬院伊福町, 中央区, 福岡市, 福岡県, 810-0042, 日本",
-        "lat": 33.5860893,
-        "lng": 130.3886275,
-        "country": "日本",
-        "region": "福岡県",
-        "locality": "福岡市",
-        "label": "福岡市中央市民ホール",
-        "raw": {
-          "place_id": 275346757,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 12094649148,
-          "lat": "33.5860893",
-          "lon": "130.3886275",
-          "category": "amenity",
-          "type": "social_centre",
-          "place_rank": 30,
-          "importance": 0.00007194552529178329,
-          "addresstype": "amenity",
-          "name": "福岡市中央市民ホール",
-          "display_name": "福岡市中央市民ホール, けやき通り, 赤坂二丁目, 薬院伊福町, 中央区, 福岡市, 福岡県, 810-0042, 日本",
-          "address": {
-            "amenity": "福岡市中央市民ホール",
-            "road": "けやき通り",
-            "neighbourhood": "赤坂二丁目",
-            "quarter": "薬院伊福町",
-            "suburb": "中央区",
-            "city": "福岡市",
-            "province": "福岡県",
-            "ISO3166-2-lvl4": "JP-40",
-            "postcode": "810-0042",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "33.5860393",
-            "33.5861393",
-            "130.3885775",
-            "130.3886775"
-          ]
-        }
-      }
-    ]
+    "website": "https://www.fukuoka-civic-hall.jp/",
+    "candidates": []
   },
   {
     "id": "120",
@@ -8983,8 +7650,17 @@
     "queries": [
       "カナモトホール（札幌市民ホール）"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11521275",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "北海道札幌市中央区北1条西1丁目1-7",
+    "lat": 43.06222222,
+    "lng": 141.35555556,
+    "country": "日本",
+    "region": "北海道",
+    "locality": "札幌市",
+    "website": "https://www.sapporo-shiminhall.org/",
     "candidates": []
   },
   {
@@ -9074,61 +7750,15 @@
     ],
     "source": "osm",
     "sourceId": "node/4393167394",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "Animate, 444, ถนนพญาไท, จุฬาฯ, แขวงวังใหม่, เขตปทุมวัน, กรุงเทพมหานคร, 10330, ประเทศไทย",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "444 ถนนพญาไท, แขวงวังใหม่, เขตปทุมวัน, กรุงเทพฯ 10330",
     "lat": 13.74416,
     "lng": 100.5300439,
     "country": "ประเทศไทย",
     "locality": "กรุงเทพมหานคร",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "node/4393167394",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "Animate, 444, ถนนพญาไท, จุฬาฯ, แขวงวังใหม่, เขตปทุมวัน, กรุงเทพมหานคร, 10330, ประเทศไทย",
-        "lat": 13.74416,
-        "lng": 100.5300439,
-        "country": "ประเทศไทย",
-        "locality": "กรุงเทพมหานคร",
-        "label": "Animate",
-        "raw": {
-          "place_id": 257761837,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 4393167394,
-          "lat": "13.7441600",
-          "lon": "100.5300439",
-          "category": "shop",
-          "type": "hobby",
-          "place_rank": 30,
-          "importance": 0.00007662546730750007,
-          "addresstype": "shop",
-          "name": "Animate",
-          "display_name": "Animate, 444, ถนนพญาไท, จุฬาฯ, แขวงวังใหม่, เขตปทุมวัน, กรุงเทพมหานคร, 10330, ประเทศไทย",
-          "address": {
-            "shop": "Animate",
-            "house_number": "444",
-            "road": "ถนนพญาไท",
-            "neighbourhood": "จุฬาฯ",
-            "quarter": "แขวงวังใหม่",
-            "suburb": "เขตปทุมวัน",
-            "city": "กรุงเทพมหานคร",
-            "ISO3166-2-lvl4": "TH-10",
-            "postcode": "10330",
-            "country": "ประเทศไทย",
-            "country_code": "th"
-          },
-          "boundingbox": [
-            "13.7441100",
-            "13.7442100",
-            "100.5299939",
-            "100.5300939"
-          ]
-        }
-      }
-    ]
+    "website": "https://www.animate.co.jp/shop/bangkok/",
+    "candidates": []
   },
   {
     "id": "123",
@@ -9219,16 +7849,25 @@
     "queries": [
       "サンリオピューロランド  エンターテイメントホール"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q1133851",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都多摩市落合1-31",
+    "lat": 35.62444444,
+    "lng": 139.42916667,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "多摩市",
+    "website": "https://www.puroland.jp/",
     "candidates": []
   },
   {
     "id": "125",
     "name": "石川県産業展示館 (4号館)",
-    "performanceCount": 2,
+    "performanceCount": 4,
     "firstDate": "2025-04-26",
-    "lastDate": "2025-04-27",
+    "lastDate": "2026-11-29",
     "seriesIds": [
       6
     ],
@@ -9299,11 +7938,12 @@
   {
     "id": "126",
     "name": "GLION ARENA KOBE",
-    "performanceCount": 2,
+    "performanceCount": 4,
     "firstDate": "2025-05-31",
-    "lastDate": "2025-06-01",
+    "lastDate": "2027-04-11",
     "seriesIds": [
-      6
+      6,
+      8
     ],
     "queries": [
       "GLION ARENA KOBE",
@@ -9434,8 +8074,13 @@
     "queries": [
       "万代南梦宫上海文化中心 梦想剧场"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "上海市普陀区宜昌路179号",
+    "country": "中国",
+    "region": "上海市",
+    "locality": "普陀区",
+    "website": "https://www.bnshbase.com/",
     "candidates": []
   },
   {
@@ -9528,8 +8173,17 @@
     "queries": [
       "EXPO アリーナ「Matsuri」"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11431648",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "大阪府大阪市此花区夢洲中",
+    "lat": 34.652415,
+    "lng": 135.389585,
+    "country": "日本",
+    "region": "大阪府",
+    "locality": "大阪市",
+    "website": "https://www.expo2025.or.jp/expo-map-index/main-facilities/expoarena/",
     "candidates": []
   },
   {
@@ -9711,8 +8365,12 @@
     "queries": [
       "アニメイト秋葉原"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "千代田区",
+    "website": "https://www.animate.co.jp/shop/akihabara/",
     "candidates": []
   },
   {
@@ -9727,8 +8385,12 @@
     "queries": [
       "ゲーマーズなんば店"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "country": "日本",
+    "region": "大阪府",
+    "locality": "大阪市",
+    "website": "https://www.gamers.co.jp/shop/detail.php?id=13",
     "candidates": []
   },
   {
@@ -9743,8 +8405,12 @@
     "queries": [
       "ゲーマーズ名古屋店"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "country": "日本",
+    "region": "愛知県",
+    "locality": "名古屋市",
+    "website": "https://www.gamers.co.jp/shop/detail.php?id=12",
     "candidates": []
   },
   {
@@ -10183,8 +8849,12 @@
       "WDG STUDIO HONGDAE",
       "WDG STUDIOHONGDAE"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "서울 마포구 와우산로 94",
+    "country": "대한민국",
+    "locality": "서울특별시",
+    "website": "https://www.wdg.co.kr/venue",
     "candidates": []
   },
   {
@@ -10199,8 +8869,17 @@
     "queries": [
       "Asue アリーナ大阪"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q7105585",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "大阪府大阪市港区田中3丁目1-40",
+    "lat": 34.65936111,
+    "lng": 135.44461111,
+    "country": "日本",
+    "region": "大阪府",
+    "locality": "大阪市",
+    "website": "https://www.yahataya-park.jp/osaka_arena/index.html",
     "candidates": []
   },
   {
@@ -10331,8 +9010,17 @@
       "丸亀町グリーン 1F けやき広場",
       "丸亀町グリーン"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11368013",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "香川県高松市丸亀町7-16",
+    "lat": 34.34225,
+    "lng": 134.04936111,
+    "country": "日本",
+    "region": "香川県",
+    "locality": "高松市",
+    "website": "https://mgreen.jp/",
     "candidates": []
   },
   {
@@ -10419,8 +9107,17 @@
       "三井ショッピングパーク ららぽーと福岡1Fオーバルパーク",
       "三井ショッピングパーク ららぽーと福岡"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q112276969",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "福岡県福岡市博多区那珂6-23-1",
+    "lat": 33.565,
+    "lng": 130.440277777,
+    "country": "日本",
+    "region": "福岡県",
+    "locality": "福岡市",
+    "website": "https://mitsui-shopping-park.com/lalaport/fukuoka/",
     "candidates": []
   },
   {
@@ -10435,20 +9132,30 @@
     "queries": [
       "JR九州ホール（JR博多シティ9F）"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q11226208",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "福岡市博多区博多駅中央街1-1",
+    "lat": 33.59008,
+    "lng": 130.41996,
+    "country": "日本",
+    "region": "福岡県",
+    "locality": "福岡市",
+    "website": "https://www.jrhakatacity.com/communicationspace/hall/",
     "candidates": []
   },
   {
     "id": "146",
     "name": "TOYOTA ARENA TOKYO",
-    "performanceCount": 1,
+    "performanceCount": 3,
     "firstDate": "2025-10-23",
-    "lastDate": "2025-10-23",
+    "lastDate": "2027-02-21",
     "seriesIds": [
       2,
       3,
-      4
+      4,
+      8
     ],
     "queries": [
       "TOYOTA ARENA TOKYO",
@@ -10573,63 +9280,16 @@
     ],
     "source": "osm",
     "sourceId": "way/109864678",
-    "confidence": 0.25,
-    "reviewRequired": true,
-    "address": "イービーンズ, 1, 四丁目, 中央, 青葉区, 仙台市, 宮城県, 980-0021, 日本",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "宮城県仙台市青葉区中央4丁目1-1",
     "lat": 38.2586364,
     "lng": 140.8798207,
     "country": "日本",
     "region": "宮城県",
     "locality": "仙台市",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/109864678",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "イービーンズ, 1, 四丁目, 中央, 青葉区, 仙台市, 宮城県, 980-0021, 日本",
-        "lat": 38.2586364,
-        "lng": 140.8798207,
-        "country": "日本",
-        "region": "宮城県",
-        "locality": "仙台市",
-        "label": "イービーンズ",
-        "raw": {
-          "place_id": 261633492,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 109864678,
-          "lat": "38.2586364",
-          "lon": "140.8798207",
-          "category": "shop",
-          "type": "mall",
-          "place_rank": 30,
-          "importance": 0.00006994659342331606,
-          "addresstype": "shop",
-          "name": "イービーンズ",
-          "display_name": "イービーンズ, 1, 四丁目, 中央, 青葉区, 仙台市, 宮城県, 980-0021, 日本",
-          "address": {
-            "shop": "イービーンズ",
-            "house_number": "1",
-            "neighbourhood": "四丁目",
-            "quarter": "中央",
-            "suburb": "青葉区",
-            "city": "仙台市",
-            "province": "宮城県",
-            "ISO3166-2-lvl4": "JP-04",
-            "postcode": "980-0021",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "38.2582787",
-            "38.2589325",
-            "140.8792571",
-            "140.8803997"
-          ]
-        }
-      }
-    ]
+    "website": "https://www.e-beans.jp/",
+    "candidates": []
   },
   {
     "id": "148",
@@ -10646,255 +9306,14 @@
       "カルチャー",
       "ファーム】凹場"
     ],
-    "source": "osm",
-    "sourceId": "way/138670857",
-    "confidence": 0.9,
+    "confidence": 1,
     "reviewRequired": false,
-    "address": "カルチャー棟, 代々木淀橋線, 代々木四丁目, 代々木, 渋谷区, 東京都, 151-0053, 日本",
-    "lat": 35.6762552,
-    "lng": 139.6934352,
+    "address": "北海道札幌市中央区北2条西4丁目1 北海道ビルヂング跡地",
     "country": "日本",
-    "region": "東京都",
-    "locality": "渋谷区",
-    "candidates": [
-      {
-        "source": "osm",
-        "sourceId": "way/138670857",
-        "confidence": 0.9,
-        "reviewRequired": false,
-        "address": "カルチャー棟, 代々木淀橋線, 代々木四丁目, 代々木, 渋谷区, 東京都, 151-0053, 日本",
-        "lat": 35.6762552,
-        "lng": 139.6934352,
-        "country": "日本",
-        "region": "東京都",
-        "locality": "渋谷区",
-        "label": "カルチャー棟",
-        "raw": {
-          "place_id": 266306734,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 138670857,
-          "lat": "35.6762552",
-          "lon": "139.6934352",
-          "category": "building",
-          "type": "yes",
-          "place_rank": 30,
-          "importance": 0.00008593499656667457,
-          "addresstype": "building",
-          "name": "カルチャー棟",
-          "display_name": "カルチャー棟, 代々木淀橋線, 代々木四丁目, 代々木, 渋谷区, 東京都, 151-0053, 日本",
-          "address": {
-            "building": "カルチャー棟",
-            "road": "代々木淀橋線",
-            "neighbourhood": "代々木四丁目",
-            "quarter": "代々木",
-            "city": "渋谷区",
-            "ISO3166-2-lvl4": "JP-13",
-            "postcode": "151-0053",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "35.6755698",
-            "35.6769648",
-            "139.6928327",
-            "139.6938889"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "relation/13176929",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "札幌テレビ放送(STV), 1, 北1西8, 狸小路, 中央区, 札幌市, 石狩振興局, 北海道, 北海道地方, 060-8705, 日本",
-        "lat": 43.0614854,
-        "lng": 141.3447612,
-        "country": "日本",
-        "region": "北海道",
-        "locality": "札幌市",
-        "label": "札幌テレビ放送(STV)",
-        "raw": {
-          "place_id": 271355391,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "relation",
-          "osm_id": 13176929,
-          "lat": "43.0614854",
-          "lon": "141.3447612",
-          "category": "amenity",
-          "type": "studio",
-          "place_rank": 30,
-          "importance": 0.5447029635425882,
-          "addresstype": "amenity",
-          "name": "札幌テレビ放送(STV)",
-          "display_name": "札幌テレビ放送(STV), 1, 北1西8, 狸小路, 中央区, 札幌市, 石狩振興局, 北海道, 北海道地方, 060-8705, 日本",
-          "address": {
-            "amenity": "札幌テレビ放送(STV)",
-            "house_number": "1",
-            "neighbourhood": "北1西8",
-            "hamlet": "狸小路",
-            "suburb": "中央区",
-            "city": "札幌市",
-            "subprovince": "石狩振興局",
-            "province": "北海道",
-            "ISO3166-2-lvl4": "JP-01",
-            "region": "北海道地方",
-            "postcode": "060-8705",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "43.0611948",
-            "43.0621048",
-            "141.3444088",
-            "141.3450614"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "node/5603040046",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "Zepp札幌, 南9条西4, 中央区, 札幌市, 石狩振興局, 北海道, 北海道地方, 064-0809, 日本",
-        "lat": 43.0493451,
-        "lng": 141.3531647,
-        "country": "日本",
-        "region": "北海道",
-        "locality": "札幌市",
-        "label": "Zepp札幌",
-        "raw": {
-          "place_id": 271116055,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "node",
-          "osm_id": 5603040046,
-          "lat": "43.0493451",
-          "lon": "141.3531647",
-          "category": "amenity",
-          "type": "theatre",
-          "place_rank": 30,
-          "importance": 0.5311955455886853,
-          "addresstype": "amenity",
-          "name": "Zepp札幌",
-          "display_name": "Zepp札幌, 南9条西4, 中央区, 札幌市, 石狩振興局, 北海道, 北海道地方, 064-0809, 日本",
-          "address": {
-            "amenity": "Zepp札幌",
-            "neighbourhood": "南9条西4",
-            "suburb": "中央区",
-            "city": "札幌市",
-            "subprovince": "石狩振興局",
-            "province": "北海道",
-            "ISO3166-2-lvl4": "JP-01",
-            "region": "北海道地方",
-            "postcode": "064-0809",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "43.0492951",
-            "43.0493951",
-            "141.3531147",
-            "141.3532147"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "way/115507509",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "札幌駅, 西5丁目樽川通, 北6条西5, 北区, 札幌市, 石狩振興局, 北海道, 北海道地方, 060-0807, 日本",
-        "lat": 43.0686555,
-        "lng": 141.350787,
-        "country": "日本",
-        "region": "北海道",
-        "locality": "札幌市",
-        "label": "札幌駅",
-        "raw": {
-          "place_id": 271429373,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "way",
-          "osm_id": 115507509,
-          "lat": "43.0686555",
-          "lon": "141.3507870",
-          "category": "building",
-          "type": "train_station",
-          "place_rank": 30,
-          "importance": 0.5160437915941261,
-          "addresstype": "building",
-          "name": "札幌駅",
-          "display_name": "札幌駅, 西5丁目樽川通, 北6条西5, 北区, 札幌市, 石狩振興局, 北海道, 北海道地方, 060-0807, 日本",
-          "address": {
-            "building": "札幌駅",
-            "road": "西5丁目樽川通",
-            "neighbourhood": "北6条西5",
-            "suburb": "北区",
-            "city": "札幌市",
-            "subprovince": "石狩振興局",
-            "province": "北海道",
-            "ISO3166-2-lvl4": "JP-01",
-            "region": "北海道地方",
-            "postcode": "060-0807",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "43.0680650",
-            "43.0692209",
-            "141.3493681",
-            "141.3522316"
-          ]
-        }
-      },
-      {
-        "source": "osm",
-        "sourceId": "relation/8129847",
-        "confidence": 0.25,
-        "reviewRequired": true,
-        "address": "札幌競馬場, 1, 北16条西16, 中央区, 札幌市, 石狩振興局, 北海道, 北海道地方, 060-0016, 日本",
-        "lat": 43.077501,
-        "lng": 141.3258793,
-        "country": "日本",
-        "region": "北海道",
-        "locality": "札幌市",
-        "label": "札幌競馬場",
-        "raw": {
-          "place_id": 271389439,
-          "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
-          "osm_type": "relation",
-          "osm_id": 8129847,
-          "lat": "43.0775010",
-          "lon": "141.3258793",
-          "category": "leisure",
-          "type": "stadium",
-          "place_rank": 30,
-          "importance": 0.49965936987892595,
-          "addresstype": "leisure",
-          "name": "札幌競馬場",
-          "display_name": "札幌競馬場, 1, 北16条西16, 中央区, 札幌市, 石狩振興局, 北海道, 北海道地方, 060-0016, 日本",
-          "address": {
-            "leisure": "札幌競馬場",
-            "house_number": "1",
-            "neighbourhood": "北16条西16",
-            "suburb": "中央区",
-            "city": "札幌市",
-            "subprovince": "石狩振興局",
-            "province": "北海道",
-            "ISO3166-2-lvl4": "JP-01",
-            "region": "北海道地方",
-            "postcode": "060-0016",
-            "country": "日本",
-            "country_code": "jp"
-          },
-          "boundingbox": [
-            "43.0736420",
-            "43.0814678",
-            "141.3201271",
-            "141.3294619"
-          ]
-        }
-      }
-    ]
+    "region": "北海道",
+    "locality": "札幌市",
+    "website": "https://moula.jp/LP/anaba/",
+    "candidates": []
   },
   {
     "id": "149",
@@ -10909,8 +9328,17 @@
       "KINTEX 第1展示場 1〜5ホール（KINTEX Exhibition Center 1, Halls 1–5）",
       "KINTEX 第1展示場 1〜5ホール（KINTEX ExhibitionCenter 1, Halls 1–5）"
     ],
-    "confidence": 0,
-    "reviewRequired": true,
+    "source": "wikidata",
+    "sourceId": "Q484665",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "경기도 고양시 일산서구 킨텍스로 217-60",
+    "lat": 37.66888889,
+    "lng": 126.74555556,
+    "country": "대한민국",
+    "region": "경기도",
+    "locality": "고양시",
+    "website": "https://www.kintex.com",
     "candidates": []
   },
   {
@@ -10985,9 +9413,9 @@
   {
     "id": "151",
     "name": "マリンメッセ福岡 B館",
-    "performanceCount": 4,
+    "performanceCount": 6,
     "firstDate": "2025-05-03",
-    "lastDate": "2026-05-03",
+    "lastDate": "2027-04-25",
     "seriesIds": [
       4,
       6
@@ -11055,5 +9483,299 @@
         }
       }
     ]
+  },
+  {
+    "id": "152",
+    "name": "国営ひたち海浜公園",
+    "performanceCount": 1,
+    "firstDate": "2026-08-09",
+    "lastDate": "2026-08-09",
+    "seriesIds": [
+      4
+    ],
+    "queries": [
+      "国営ひたち海浜公園"
+    ],
+    "source": "wikidata",
+    "sourceId": "Q10855585",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "茨城県ひたちなか市馬渡字大沼605-4",
+    "lat": 36.40055556,
+    "lng": 140.59138889,
+    "country": "日本",
+    "region": "茨城県",
+    "locality": "ひたちなか市",
+    "website": "https://www.hitachikaihin.jp/",
+    "candidates": []
+  },
+  {
+    "id": "153",
+    "name": "AsiaWorld-Expo",
+    "performanceCount": 1,
+    "firstDate": "2026-04-04",
+    "lastDate": "2026-04-04",
+    "seriesIds": [
+      4
+    ],
+    "queries": [
+      "AsiaWorld-Expo"
+    ],
+    "source": "wikidata",
+    "sourceId": "Q4806334",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "AsiaWorld-Expo, Hong Kong International Airport, Lantau, Hong Kong",
+    "lat": 22.321364461,
+    "lng": 113.943752981,
+    "country": "中国",
+    "region": "香港 Hong Kong",
+    "locality": "香港 Hong Kong",
+    "website": "https://www.asiaworld-expo.com/en-us/",
+    "candidates": []
+  },
+  {
+    "id": "154",
+    "name": "Shibuya LOVEZ",
+    "performanceCount": 5,
+    "firstDate": "2026-07-19",
+    "lastDate": "2026-10-11",
+    "seriesIds": [
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "queries": [
+      "Shibuya LOVEZ"
+    ],
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都渋谷区宇田川町9-5",
+    "country": "日本",
+    "region": "東京都",
+    "locality": "渋谷区",
+    "website": "https://shibuyalovez.jp/",
+    "candidates": []
+  },
+  {
+    "id": "155",
+    "name": "Riyadh Air Metropolitano",
+    "performanceCount": 1,
+    "firstDate": "2026-09-26",
+    "lastDate": "2026-09-26",
+    "seriesIds": [
+      4
+    ],
+    "queries": [
+      "Riyadh Air Metropolitano"
+    ],
+    "source": "wikidata",
+    "sourceId": "Q1369687",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "Av. de Luis Aragonés, 4, 28022 Madrid, España",
+    "lat": 40.436111,
+    "lng": -3.599444,
+    "country": "España",
+    "region": "Comunidad de Madrid",
+    "locality": "Madrid",
+    "website": "https://www.atleticodemadrid.com/riyadhairmetropolitano",
+    "candidates": []
+  },
+  {
+    "id": "156",
+    "name": "경희대학교 평화의전당 (Kyung Hee University Grand Peace Palace)",
+    "performanceCount": 1,
+    "firstDate": "2026-08-08",
+    "lastDate": "2026-08-08",
+    "seriesIds": [
+      8
+    ],
+    "queries": [
+      "경희대학교 평화의전당 (Kyung Hee University Grand Peace Palace)"
+    ],
+    "source": "wikidata",
+    "sourceId": "Q496536",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "서울특별시 동대문구 경희대로 26",
+    "lat": 37.5967,
+    "lng": 127.052,
+    "country": "대한민국",
+    "locality": "서울특별시",
+    "website": "https://khugpp.khu.ac.kr/khugpp/user/main/view.do",
+    "candidates": []
+  },
+  {
+    "id": "157",
+    "name": "金沢歌劇座",
+    "performanceCount": 1,
+    "firstDate": "2026-10-03",
+    "lastDate": "2026-10-03",
+    "seriesIds": [
+      6
+    ],
+    "queries": [
+      "金沢歌劇座"
+    ],
+    "source": "wikidata",
+    "sourceId": "Q11647493",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "石川県金沢市下本多町6番丁27番地",
+    "lat": 36.558917,
+    "lng": 136.6585,
+    "country": "日本",
+    "region": "石川県",
+    "locality": "金沢市",
+    "website": "https://www.kagekiza.gr.jp/",
+    "candidates": []
+  },
+  {
+    "id": "158",
+    "name": "東京体育館 メインアリーナ",
+    "performanceCount": 4,
+    "firstDate": "2026-09-05",
+    "lastDate": "2026-09-06",
+    "seriesIds": [
+      4
+    ],
+    "queries": [
+      "東京体育館 メインアリーナ"
+    ],
+    "source": "wikidata",
+    "sourceId": "Q1066903",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都渋谷区千駄ヶ谷1-17-1",
+    "lat": 35.679722,
+    "lng": 139.7125,
+    "country": "日本",
+    "region": "東京都",
+    "locality": "渋谷区",
+    "website": "https://www.tef.or.jp/tmg/index.html",
+    "candidates": []
+  },
+  {
+    "id": "159",
+    "name": "IMM THEATER",
+    "performanceCount": 3,
+    "firstDate": "2027-01-14",
+    "lastDate": "2027-01-15",
+    "seriesIds": [
+      5
+    ],
+    "queries": [
+      "IMM THEATER"
+    ],
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "東京都文京区後楽1丁目3-53",
+    "country": "日本",
+    "region": "東京都",
+    "locality": "文京区",
+    "website": "https://imm.theater/",
+    "candidates": []
+  },
+  {
+    "id": "160",
+    "name": "Suntec City Convention & Exhibition Centre, Hall 401 – 406",
+    "performanceCount": 1,
+    "firstDate": "2026-11-28",
+    "lastDate": "2026-11-28",
+    "seriesIds": [
+      4
+    ],
+    "queries": [
+      "Suntec City Convention & Exhibition Centre, Hall 401 – 406"
+    ],
+    "source": "wikidata",
+    "sourceId": "Q20983933",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "1 Raffles Boulevard, Singapore 039593",
+    "lat": 1.293611111,
+    "lng": 103.856944444,
+    "country": "Singapore",
+    "locality": "Singapore",
+    "website": "https://www.suntecsingapore.com/convex",
+    "candidates": []
+  },
+  {
+    "id": "161",
+    "name": "千葉県文化会館 大ホール",
+    "performanceCount": 3,
+    "firstDate": "2027-01-10",
+    "lastDate": "2027-01-11",
+    "seriesIds": [
+      1
+    ],
+    "queries": [
+      "千葉県文化会館 大ホール"
+    ],
+    "source": "wikidata",
+    "sourceId": "Q11406178",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "千葉県千葉市中央区市場町11番2号",
+    "lat": 35.60325,
+    "lng": 140.127028,
+    "country": "日本",
+    "region": "千葉県",
+    "locality": "千葉市",
+    "website": "https://www.cbs.or.jp/chiba/hallguide-2/large_hall",
+    "candidates": []
+  },
+  {
+    "id": "162",
+    "name": "Kuala Lumpur Convention Centre, Plenary Hall",
+    "performanceCount": 1,
+    "firstDate": "2026-12-20",
+    "lastDate": "2026-12-20",
+    "seriesIds": [
+      8
+    ],
+    "queries": [
+      "Kuala Lumpur Convention Centre, Plenary Hall"
+    ],
+    "source": "wikidata",
+    "sourceId": "Q6440993",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "Kuala Lumpur City Centre, 50088 Kuala Lumpur, Malaysia",
+    "lat": 3.153888888,
+    "lng": 101.713333333,
+    "country": "Malaysia",
+    "region": "Kuala Lumpur",
+    "locality": "Kuala Lumpur",
+    "website": "https://www.klccconventioncentre.com/",
+    "candidates": []
+  },
+  {
+    "id": "163",
+    "name": "横浜BUNTAI",
+    "performanceCount": 2,
+    "firstDate": "2027-04-03",
+    "lastDate": "2027-04-03",
+    "seriesIds": [
+      6
+    ],
+    "queries": [
+      "横浜BUNTAI"
+    ],
+    "source": "wikidata",
+    "sourceId": "Q60985362",
+    "confidence": 1,
+    "reviewRequired": false,
+    "address": "神奈川県横浜市中区不老町2丁目7番1",
+    "lat": 35.441047222,
+    "lng": 139.636541666,
+    "country": "日本",
+    "region": "神奈川県",
+    "locality": "横浜市",
+    "website": "https://yokohama-buntai.jp/",
+    "candidates": []
   }
 ]
