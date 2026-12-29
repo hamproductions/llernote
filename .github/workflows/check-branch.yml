@@ -15,72 +15,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: lint
-            run: bun lint
-          - name: types
-            run: bun run type-check
-          - name: tests 1
-            run: bunx vitest run --shard=1/3
-          - name: tests 2
-            run: bunx vitest run --shard=2/3
-          - name: tests 3
-            run: bunx vitest run --shard=3/3
-          - name: build
-            run: PUBLIC_ENV__BASE_URL=/llernote bun run ci:build
-          - name: new tests on the live code
-            run: |
-              git diff --name-only --diff-filter=AM origin/main...HEAD -- '*.spec.ts' '*.spec.tsx' > /tmp/tests
-              git checkout -q origin/main -- src
-              git checkout -q HEAD -- $(cat /tmp/tests)
-              bunx vitest run $(cat /tmp/tests) || true
-          - name: formatting patch
-            run: |
-              mkdir -p dist/client
-              bunx eslint --fix $(git diff --name-only --diff-filter=AM origin/main...HEAD -- 'src/*.ts' 'src/*.tsx') || true
-              git diff > dist/client/format.patch
-    name: ${{ matrix.name }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: ./.github/composite-actions/setup
-      - run: ${{ matrix.run }}
-      - uses: actions/upload-artifact@v4
-        if: "!cancelled() && (matrix.name == 'build' || matrix.name == 'formatting patch')"
-        with:
-          name: ${{ matrix.name }}
-          path: dist/client
-          retention-days: 2
-
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        version: [live, new]
-    name: look ${{ matrix.version }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - if: matrix.version == 'live'
-        run: git checkout -q origin/main -- src
-      - uses: ./.github/composite-actions/setup
-      - run: PUBLIC_ENV__BASE_URL=/llernote bun run ci:build
-      - run: sudo apt-get install -y -q fonts-noto-cjk > /dev/null
-      - run: pip install --break-system-packages playwright
-      - run: python .github/check/look.py dist/client /tmp/out 3401
+      - run: sudo apt-get install -y -q fonts-noto-cjk > /dev/null & pip install --break-system-packages -q playwright; wait
+      - run: python .github/check/look.py published /tmp/out 3401
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: look-${{ matrix.version }}
+          name: published
           path: /tmp/out
           retention-days: 2

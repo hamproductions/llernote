@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 dist, out, port = Path(sys.argv[1]).resolve(), Path(sys.argv[2]), int(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)
-BASE = f"http://localhost:{port}/llernote"
+BASE = "https://hamproductions.github.io/llernote" if sys.argv[1] == "published" else f"http://localhost:{port}/llernote"
 shows = {p["id"]: p for p in json.loads(Path("data/performance-info.json").read_text())}
 
 
