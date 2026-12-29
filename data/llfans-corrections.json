@@ -95,6 +95,7 @@
         {
           "position": 0,
           "item": {
+            "id": "correction-139-1",
             "type": "song",
             "songId": "",
             "customSongName": "ジングルベル",
@@ -112,42 +113,48 @@
   },
   "addPerformances": [
     {
-      "eventId": "327",
-      "tourName": "ブシロード20周年記念ライブ in 横浜アリーナ",
-      "performanceName": "DAY1",
-      "date": "2027-06-12",
-      "venueId": "5",
-      "venue": "横浜アリーナ",
-      "seriesIds": [
-        "6",
-        "8"
-      ],
-      "tourType": "外部のフェス",
-      "audience": true,
-      "eventernoteId": "486242",
-      "untilLLFansHas": {
+      "info": {
+        "id": "100001",
         "eventId": "327",
-        "date": "2027-06-12"
+        "tourName": "ブシロード20周年記念ライブ in 横浜アリーナ",
+        "performanceName": "DAY1",
+        "date": "2027-06-12",
+        "venue": "横浜アリーナ",
+        "seriesIds": [
+          "6",
+          "8"
+        ],
+        "status": "upcoming",
+        "hasSetlist": false
+      },
+      "extra": {
+        "venueId": "5",
+        "tourType": "外部のフェス",
+        "audience": true,
+        "note": "出演: 蓮ノ空女学院スクールアイドルクラブ、いきづらい部！（出演日は未発表）"
       },
       "source": "https://www.lovelive-anime.jp/news/01_6868.html"
     },
     {
-      "eventId": "327",
-      "tourName": "ブシロード20周年記念ライブ in 横浜アリーナ",
-      "performanceName": "DAY2",
-      "date": "2027-06-13",
-      "venueId": "5",
-      "venue": "横浜アリーナ",
-      "seriesIds": [
-        "6",
-        "8"
-      ],
-      "tourType": "外部のフェス",
-      "audience": true,
-      "eventernoteId": "486243",
-      "untilLLFansHas": {
+      "info": {
+        "id": "100002",
         "eventId": "327",
-        "date": "2027-06-13"
+        "tourName": "ブシロード20周年記念ライブ in 横浜アリーナ",
+        "performanceName": "DAY2",
+        "date": "2027-06-13",
+        "venue": "横浜アリーナ",
+        "seriesIds": [
+          "6",
+          "8"
+        ],
+        "status": "upcoming",
+        "hasSetlist": false
+      },
+      "extra": {
+        "venueId": "5",
+        "tourType": "外部のフェス",
+        "audience": true,
+        "note": "出演: 蓮ノ空女学院スクールアイドルクラブ、いきづらい部！（出演日は未発表）"
       },
       "source": "https://www.lovelive-anime.jp/news/01_6868.html"
     }

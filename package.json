@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite",
     "dev:eventernote": "bun scripts/eventernote-server.ts",
+    "apply:corrections": "bun scripts/apply-corrections.ts",
     "reconcile:setlists": "bun scripts/reconcile-setlist-flags.ts",
     "build:lineups": "bun scripts/build-performance-lineups.ts",
-    "build": "bun build:lineups && bun reconcile:setlists && tsc && vike build",
-    "ci:build": "bun build:lineups && bun reconcile:setlists && NODE_ENV=production vike build",
+    "build": "bun apply:corrections && bun build:lineups && bun reconcile:setlists && tsc && vike build",
+    "ci:build": "bun apply:corrections && bun build:lineups && bun reconcile:setlists && NODE_ENV=production vike build",
     "type-check": "tsc",
     "check": "bun lint && bun type-check",
     "format": "prettier --write ./src",
