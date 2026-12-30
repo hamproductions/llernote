@@ -171,7 +171,7 @@ export function MonthView({ onSelect, seriesFilter }: CalendarViewProps) {
                 {day && (
                   <Stack gap="0.5">
                     <Text
-                      color={isToday ? 'accent.default' : 'fg.muted'}
+                      color={isToday ? 'accent.text' : 'fg.muted'}
                       fontSize="xs"
                       fontWeight={isToday ? 'bold' : undefined}
                     >
@@ -179,7 +179,7 @@ export function MonthView({ onSelect, seriesFilter }: CalendarViewProps) {
                     </Text>
                     <HStack gap="1" alignItems="center" flexWrap="wrap">
                       {events.length > 1 && (
-                        <Text color="accent.default" fontSize="2xs" fontWeight="bold">
+                        <Text color="accent.text" fontSize="2xs" fontWeight="bold">
                           {events.length}
                         </Text>
                       )}
@@ -221,7 +221,7 @@ export function MonthView({ onSelect, seriesFilter }: CalendarViewProps) {
       </Stack>
 
       <Stack gap="2">
-        <HStack justifyContent="space-between" alignItems="baseline">
+        <HStack aria-live="polite" justifyContent="space-between" alignItems="baseline">
           <Text fontWeight="semibold">{selectedDay ?? monthLabel}</Text>
           <HStack gap="2">
             {selectedDay && (

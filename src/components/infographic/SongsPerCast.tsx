@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Box, Grid, HStack, Stack, Wrap } from 'styled-system/jsx';
 import { Text } from '~/components/ui/text';
 import { orderSongsPerCastRows, type SongsPerCastRow } from '~/utils/setlistAnalysis';
+import { focusRing } from '~/utils/clickable';
 import { H, Panel, TYPE, useInfo } from './shared';
 
 const CAST_TYPES = ['group', 'subunit', 'solo', 'collab'] as const;
@@ -159,6 +160,7 @@ export function SongsPerCast() {
           return (
             <Box
               as="button"
+              className={focusRing}
               key={String(value)}
               aria-pressed={active}
               onClick={() => setIncludeGuests(value)}

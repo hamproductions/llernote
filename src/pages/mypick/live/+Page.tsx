@@ -459,6 +459,7 @@ export default function Page() {
                 onKeyDown={(e: React.KeyboardEvent) => {
                   if (isEnter(e)) addCustomAward();
                 }}
+                aria-label={t('mypick_live.add_award_placeholder')}
                 placeholder={t('mypick_live.add_award_placeholder')}
                 borderColor="mypick.border"
                 color="mypick.text"

@@ -1,4 +1,4 @@
-import { Fragment, forwardRef, type ReactNode } from 'react';
+import { Fragment, forwardRef, useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   FaArrowDown,
@@ -9,7 +9,7 @@ import {
   FaPlus,
   FaXmark
 } from 'react-icons/fa6';
-import { Box, Center, Grid, HStack, Stack } from 'styled-system/jsx';
+import { Box, Center, Grid, HStack, Stack, styled } from 'styled-system/jsx';
 import { Text } from '~/components/ui/text';
 import { Button } from '~/components/ui/button';
 import { IconButton } from '~/components/ui/icon-button';
@@ -21,7 +21,6 @@ import { CellContent } from './MyPickCellContent';
 import { EXPORT_THEME } from './mypick-theme';
 import type { ShortNames } from '~/utils/abbreviations';
 import { localizedName } from '~/utils/names';
-import { clickable } from '~/utils/clickable';
 import { isGroupArtist } from '~/utils/mypick-options';
 import { SITE_DISPLAY_URL } from '~/utils/site';
 import { cellKey, columnKey, rowKey } from '~/types/attendance';
@@ -186,6 +185,7 @@ export const MyPickGrid = forwardRef<
   ref
 ) {
   const { t, i18n } = useTranslation();
+  const gridId = useId();
   const seriesById = useSeriesById();
   const artistById = useArtistById();
   const exportColumnWidth = columns.length <= 3 ? 152 : 124;
@@ -565,12 +565,6 @@ export const MyPickGrid = forwardRef<
                   return (
                     <Box
                       key={key}
-                      {...(pickable && !exporting && !disabled
-                        ? clickable(
-                            () => onPickCell?.(row, col),
-                            `${meta.label} ${columnLabel(col)}`
-                          )
-                        : {})}
                       style={{
                         aspectRatio: '1 / 1',
                         width: exporting ? `${exportColumnWidth}px` : undefined,
@@ -631,12 +625,14 @@ export const MyPickGrid = forwardRef<
                       }
                     >
                       {pickedId ? (
-                        <CellContent
-                          column={col}
-                          pickedId={pickedId}
-                          exporting={exporting}
-                          short={short}
-                        />
+                        <div id={exporting ? undefined : `${gridId}-${key}`}>
+                          <CellContent
+                            column={col}
+                            pickedId={pickedId}
+                            exporting={exporting}
+                            short={short}
+                          />
+                        </div>
                       ) : (
                         <Center h="full">
                           <Stack
@@ -675,6 +671,24 @@ export const MyPickGrid = forwardRef<
                             </Text>
                           </Stack>
                         </Center>
+                      )}
+                      {pickable && !exporting && !disabled && (
+                        <styled.button
+                          type="button"
+                          aria-label={`${meta.label} ${columnLabel(col)}`}
+                          aria-describedby={pickedId ? `${gridId}-${key}` : undefined}
+                          onClick={() => onPickCell?.(row, col)}
+                          cursor="pointer"
+                          zIndex="1"
+                          inset="0"
+                          position="absolute"
+                          borderRadius="inherit"
+                          _focusVisible={{
+                            outline: '3px solid',
+                            outlineColor: 'accent.default',
+                            outlineOffset: '-3px'
+                          }}
+                        />
                       )}
                       {pickable && !exporting && pickedId && (
                         <ClearPickButton

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css, cx } from 'styled-system/css';
 import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 import { Drawer } from '~/components/ui/drawer';
 import { Heading } from '~/components/ui/heading';
@@ -20,7 +21,7 @@ import { FesDataTable } from './FesDataTable';
 import { ACTIVE_SERIES, GAIN, LOSS, f1, f2, fesColor, fesSeriesName, pctText } from './fes-style';
 import { fesCharacterById, type FesEvent } from '~/hooks/useFesReport';
 import { deriveFes, diffFesDays, type FesDay, type FesSong } from '~/utils/fes-report';
-import { clickable } from '~/utils/clickable';
+import { clickable, focusRing } from '~/utils/clickable';
 import { localizedName } from '~/utils/names';
 
 const Card = ({
@@ -58,6 +59,8 @@ const Chip = ({
 }) => (
   <Box
     as="button"
+    className={focusRing}
+    aria-pressed={on}
     onClick={onClick}
     cursor="pointer"
     borderColor={on ? 'accent.default' : 'border.subtle'}
@@ -95,6 +98,7 @@ function Segmented<T extends string | number>({
         <Box
           as="button"
           key={String(o.value)}
+          aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           cursor="pointer"
           borderColor="border.default"
@@ -105,6 +109,11 @@ function Segmented<T extends string | number>({
           fontSize="sm"
           fontWeight={value === o.value ? 'semibold' : 'normal'}
           bg={value === o.value ? 'accent.default' : 'transparent'}
+          _focusVisible={{
+            outline: '2px solid',
+            outlineColor: 'currentColor',
+            outlineOffset: '-3px'
+          }}
           _hover={value === o.value ? undefined : { bg: 'bg.subtle' }}
         >
           {o.label}
@@ -437,7 +446,8 @@ export function FesReport({ days }: { event: FesEvent; days: FesDay[] }) {
                     <Box
                       as="tr"
                       key={r.series}
-                      {...clickable(() => setDetail({ kind: 'series', series: r.series }))}
+                      onClick={() => setDetail({ kind: 'series', series: r.series })}
+                      cursor="pointer"
                       borderColor="border.subtle"
                       borderTopWidth="1px"
                     >
@@ -452,7 +462,12 @@ export function FesReport({ days }: { event: FesEvent; days: FesDay[] }) {
                             background: fesColor(r.series)
                           }}
                         />
-                        <b>{seriesLabel(r.series)}</b>
+                        <button
+                          type="button"
+                          className={cx(focusRing, css({ cursor: 'pointer', fontWeight: 'bold' }))}
+                        >
+                          {seriesLabel(r.series)}
+                        </button>
                       </Box>
                       <Box as="td" p="2">
                         {r.members}

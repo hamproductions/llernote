@@ -31,6 +31,7 @@ import { Menu } from '~/components/ui/menu';
 import { Link } from '~/components/ui/link';
 import { Text } from '~/components/ui/text';
 import { Button } from '~/components/ui/styled/button';
+import { useKeepFocus } from '~/hooks/useKeepFocus';
 import { getAssetUrl } from '~/utils/assets';
 import { isActiveRoute, toAppUrl } from '~/utils/url';
 import { usePageContext } from 'vike-react/usePageContext';
@@ -121,11 +122,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isDrawerMounted, setIsDrawerMounted] = useState(false);
 
+  useKeepFocus();
   useEffect(() => {
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
 
-  function HeaderNav() {
+  function headerNav() {
     return (
       <>
         {PRIMARY_ITEMS.map(({ path, key, exact, icon: Icon }) => {
@@ -224,7 +226,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     );
   }
 
-  function DrawerNav() {
+  function drawerNav() {
     const drawerLink = ({ path, key, exact, icon: Icon }: NavItem) => {
       const isActive = isActiveRoute(path, currentPath, exact);
       return (
@@ -275,7 +277,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     );
   }
 
-  function MobileBottomNav() {
+  function mobileBottomNav() {
     return (
       <Stack
         as="nav"
@@ -400,7 +402,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     hideBelow="lg"
                     gap="0.5"
                   >
-                    <HeaderNav />
+                    {headerNav()}
                   </HStack>
                 </HStack>
 
@@ -419,12 +421,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Stack>
           </Container>
           <Footer />
-          <MobileBottomNav />
+          {mobileBottomNav()}
 
           {isDrawerMounted && (
             <Suspense fallback={null}>
               <NavDrawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
-                <DrawerNav />
+                {drawerNav()}
               </NavDrawer>
             </Suspense>
           )}

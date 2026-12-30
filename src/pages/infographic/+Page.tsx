@@ -3,6 +3,7 @@ import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 import { Link } from '~/components/ui/link';
 import { Text } from '~/components/ui/text';
 import { toAppUrl } from '~/utils/url';
+import { focusRing } from '~/utils/clickable';
 import { SectionHeading } from '~/components/layout/SectionHeading';
 import { Metadata } from '~/components/layout/Metadata';
 import {
@@ -149,7 +150,9 @@ function Body() {
             return (
               <Box
                 as="button"
+                className={focusRing}
                 key={c}
+                aria-pressed={on}
                 onClick={() => toggleCat(c)}
                 cursor="pointer"
                 borderColor={on ? 'accent.default' : 'border.subtle'}
@@ -242,7 +245,9 @@ function Body() {
             return (
               <Box
                 as="button"
+                className={focusRing}
                 key={mode}
+                aria-pressed={on}
                 onClick={() => setStripMode(mode)}
                 cursor="pointer"
                 borderColor={on ? 'accent.default' : 'border.subtle'}

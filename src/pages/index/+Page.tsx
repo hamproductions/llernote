@@ -232,7 +232,7 @@ export default function Page() {
           <Stack gap="2">
             <HStack justifyContent="space-between" alignItems="baseline">
               <SectionHeading>{t('home.next_up')}</SectionHeading>
-              <Link href={`${href('/calendar')}?tab=upcoming`}>
+              <Link href={`${href('/calendar')}?tab=upcoming`} py="1">
                 <Text color="accent.text" fontSize="sm">
                   {t('home.view_all')}
                 </Text>
@@ -254,7 +254,7 @@ export default function Page() {
           <Stack gap="2">
             <HStack justifyContent="space-between" alignItems="baseline">
               <SectionHeading>{t('home.recent')}</SectionHeading>
-              <Link href={`${href('/calendar')}?tab=timeline`}>
+              <Link href={`${href('/calendar')}?tab=timeline`} py="1">
                 <Text color="accent.text" fontSize="sm">
                   {t('home.view_all')}
                 </Text>

@@ -1,6 +1,6 @@
 import { Box, HStack, Stack, Wrap } from 'styled-system/jsx';
 import { Text } from '~/components/ui/text';
-import { clickable } from '~/utils/clickable';
+import { clickable, focusRing } from '~/utils/clickable';
 import { TYPE, useInfo, useTextColor } from './shared';
 
 export function SongChip({ s }: { s: any }) {
@@ -8,6 +8,7 @@ export function SongChip({ s }: { s: any }) {
   return (
     <Box
       as="button"
+      className={focusRing}
       onClick={() => openSong(s.id)}
       style={{ borderLeft: `3px solid ${TYPE[s.t] || TYPE.unknown}` }}
       cursor="pointer"

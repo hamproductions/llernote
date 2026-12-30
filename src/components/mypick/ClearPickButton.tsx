@@ -14,6 +14,7 @@ export function ClearPickButton({ label, onClear }: { label: string; onClear: ()
         onClear();
       }}
       cursor="pointer"
+      zIndex="2"
       position="absolute"
       top="1"
       right="1"

@@ -339,7 +339,7 @@ export default function CommandPalette({
               </Center>
             ) : flat.length === 0 ? (
               <Center py="10" px="4">
-                <Text color="fg.muted" fontSize="sm">
+                <Text role="status" color="fg.muted" fontSize="sm">
                   {t('search.no_results', { defaultValue: 'No results' })}
                 </Text>
               </Center>
@@ -433,11 +433,10 @@ export default function CommandPalette({
               <Kbd>↵</Kbd>
               <Text>{t('search.nav_open', { defaultValue: 'open' })}</Text>
             </HStack>
-            {flat.length > 0 && (
-              <Text ml="auto">
-                {t('search.count', { count: flat.length, defaultValue: '{{count}} results' })}
-              </Text>
-            )}
+            <Text role="status" ml="auto">
+              {flat.length > 0 &&
+                t('search.count', { count: flat.length, defaultValue: '{{count}} results' })}
+            </Text>
           </HStack>
         </Dialog.Content>
       </Dialog.Positioner>

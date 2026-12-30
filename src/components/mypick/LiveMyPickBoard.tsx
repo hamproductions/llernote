@@ -121,7 +121,13 @@ function PickCard({
       <HStack
         role={editable ? 'button' : undefined}
         tabIndex={editable ? 0 : undefined}
-        aria-label={editable ? t('mypick_live.pick_song_for', { name: card.label }) : undefined}
+        aria-label={
+          editable
+            ? [t('mypick_live.pick_song_for', { name: card.label }), picked?.name, picked?.sub]
+                .filter(Boolean)
+                .join(', ')
+            : undefined
+        }
         onClick={editable ? () => onPick?.(card.id) : undefined}
         onKeyDown={
           editable

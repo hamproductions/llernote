@@ -67,6 +67,7 @@ export function AttendanceButtons({
         title={active ? t('events.unmark') : label}
         onClick={onClick}
         colorPalette={future ? 'amber' : undefined}
+        _focusVisible={{ outlineColor: 'accent.default' }}
       >
         {icon}
       </IconButton>
@@ -80,6 +81,7 @@ export function AttendanceButtons({
       title={active ? t('events.unmark') : undefined}
       onClick={onClick}
       colorPalette={future ? 'amber' : undefined}
+      _focusVisible={{ outlineColor: 'accent.default' }}
     >
       {icon}
       {label}

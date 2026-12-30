@@ -38,6 +38,7 @@ export function ListHeader({
       <HStack gap="3" alignItems="center" whiteSpace="nowrap">
         <SectionHeading size="2xl">{title}</SectionHeading>
         <Text
+          role="status"
           visibility={loading ? 'hidden' : undefined}
           color="fg.muted"
           fontSize="sm"

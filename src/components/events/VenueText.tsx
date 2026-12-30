@@ -35,6 +35,8 @@ export function VenueText({
       }}
       zIndex="1"
       position="relative"
+      py="3px"
+      lineHeight="24px"
     >
       {performance.venue}
     </Link>

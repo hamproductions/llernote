@@ -20,6 +20,7 @@ vi.mock('~/data/setlists', () => ({
   loadSetlists: async () => ({ all: setlistJson as unknown as Record<string, Setlist> })
 }));
 vi.mock('~/data/abbreviations', () => ({ loadAbbreviations: () => new Promise(() => {}) }));
+vi.mock('~/components/layout/Metadata', () => ({ Metadata: () => null }));
 
 const KEY = 'llernote:bingo:v1';
 const GRIDS = `${KEY}:grids`;

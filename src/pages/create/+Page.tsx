@@ -397,7 +397,7 @@ export default function Page() {
                       )}
                     </HStack>
                     <HStack gap="2" justifyContent="space-between" flexWrap="wrap">
-                      <Text color="fg.muted" fontSize="xs">
+                      <Text role="status" color="fg.muted" fontSize="xs">
                         {t(tab === 'events' ? 'events.results_count' : 'songs.results_count', {
                           count: tab === 'events' ? visibleEvents.length : visibleSongs.length
                         })}

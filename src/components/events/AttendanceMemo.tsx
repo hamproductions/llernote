@@ -37,6 +37,7 @@ export function AttendanceMemo({ performanceId, memo }: { performanceId: string;
         size="sm"
         rows={3}
         value={draft ?? memo ?? ''}
+        aria-label={t('events.memo_placeholder')}
         placeholder={t('events.memo_placeholder')}
         onChange={(e) => {
           setDraft(e.target.value);

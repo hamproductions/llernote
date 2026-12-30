@@ -263,6 +263,7 @@ export function PickDialog({
             </HStack>
             <Input
               value={search}
+              aria-label={t('common.search')}
               placeholder={t('common.search')}
               onChange={(e) => setSearch(e.target.value)}
               alignSelf="stretch"

@@ -831,6 +831,7 @@ export default function Page() {
                       <Input
                         value={rowSearch}
                         onChange={(e) => setRowSearch(e.currentTarget.value)}
+                        aria-label={t('common.search')}
                         placeholder={t('common.search')}
                         borderColor="mypick.border"
                         borderRadius="l2"

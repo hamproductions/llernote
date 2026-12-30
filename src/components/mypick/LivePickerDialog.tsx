@@ -169,6 +169,7 @@ export function LivePickerDialog({
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              aria-label={t('mypick_live.picker.search')}
               placeholder={t('mypick_live.picker.search')}
               borderColor="mypick.border"
               borderRadius="l2"

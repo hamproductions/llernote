@@ -18,7 +18,7 @@ export const CardButton = styled('button', {
       outline: 'none',
       _after: {
         outline: '2px solid',
-        outlineOffset: '1px',
+        outlineOffset: '-2px',
         outlineColor: 'accent.default'
       }
     }

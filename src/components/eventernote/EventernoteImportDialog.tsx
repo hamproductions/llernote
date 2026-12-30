@@ -183,6 +183,7 @@ export function EventernoteImportDialog({ open, onClose }: { open: boolean; onCl
                 <Input
                   size="sm"
                   value={userId ?? ''}
+                  aria-label={t('eventernote.user_id_placeholder')}
                   placeholder={t('eventernote.user_id_placeholder')}
                   onChange={(event) => setUserId(event.target.value)}
                   onKeyDown={(event) => {

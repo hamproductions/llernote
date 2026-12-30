@@ -23,7 +23,18 @@ const config = defineConfig({
 
   globalCss: {
     extend: {
-      html: { colorPalette: 'accent' }
+      html: {
+        colorPalette: 'accent',
+        scrollPaddingBottom: { base: 'calc(env(safe-area-inset-bottom) + 72px)', lg: '0' }
+      },
+      '@media (prefers-reduced-motion: reduce)': {
+        '*, *::before, *::after': {
+          animationDuration: '0.01ms !important',
+          animationIterationCount: '1 !important',
+          transitionDuration: '0.01ms !important',
+          scrollBehavior: 'auto !important'
+        }
+      }
     }
   },
 

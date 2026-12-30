@@ -51,6 +51,7 @@ import { SeriesBadge } from '~/components/events/SeriesBadge';
 import { EventThumb } from '~/components/events/EventThumb';
 import { NativeSelect } from '~/components/events/NativeSelect';
 import { BingoSheet } from '~/components/bingo/BingoSheet';
+import { Metadata } from '~/components/layout/Metadata';
 import { CREAM, BROWN, PINK, foregroundFor, franchiseColor } from '~/components/bingo/bingo-theme';
 import { AbbreviateSwitch } from '~/components/export/AbbreviateSwitch';
 import { OffscreenStage, useOffscreenCapture } from '~/components/export/useOffscreenCapture';
@@ -529,7 +530,13 @@ export function Page() {
       >
         {withMini && miniGrid}
         <Stack flex="1" gap="1" minW="0">
-          <Text color="fg.muted" fontSize="2xs" fontWeight="bold" letterSpacing="0.14em">
+          <Text
+            role="status"
+            color="fg.muted"
+            fontSize="2xs"
+            fontWeight="bold"
+            letterSpacing="0.14em"
+          >
             {t('bingo.pick_slot', { number: active + 1 })}
           </Text>
           <Text fontSize="sm" fontWeight="semibold" lineClamp="2">
@@ -550,7 +557,14 @@ export function Page() {
           )}
         </Stack>
       </HStack>
-      <HStack gap="3" borderColor="border.subtle" borderBottomWidth="1px" py="2.5" px="4">
+      <HStack
+        gap="3"
+        borderColor="border.subtle"
+        borderBottomWidth="1px"
+        py="2.5"
+        px="4"
+        _focusWithin={{ boxShadow: 'inset 0 0 0 2px var(--colors-accent-default)' }}
+      >
         <Box style={{ color: 'var(--bingo-accent)' }} fontSize="md">
           <FaMagnifyingGlass aria-hidden="true" />
         </Box>
@@ -652,7 +666,7 @@ export function Page() {
           );
         })}
       </HStack>
-      <Text px="4" pb="1" color="fg.muted" fontSize="xs">
+      <Text role="status" px="4" pb="1" color="fg.muted" fontSize="xs">
         {t('bingo.results', { count: results.length, shown: results.length })}
       </Text>
       <Box ref={setSongScrollElement} flex="1" minH="0" px="2" pb="2" overflowY="auto">
@@ -680,7 +694,7 @@ export function Page() {
                 }}
                 type="button"
                 key={song.id}
-                disabled={used && !here}
+                aria-disabled={used && !here}
                 onClick={() => pick(song.id)}
                 cursor="pointer"
                 display="flex"
@@ -842,6 +856,7 @@ export function Page() {
 
   return (
     <Stack style={themeStyle} gap="4" py={{ base: '4', md: '6' }}>
+      <Metadata title={`${t('bingo.title')} - LLerNote`} helmet />
       <Text
         as="h1"
         color="fg.default"
@@ -1207,7 +1222,7 @@ export function Page() {
                   >
                     <FaMusic aria-hidden="true" />
                     {t('bingo.choose_songs')}
-                    <Text as="span" fontSize="sm" opacity="0.8">
+                    <Text as="span" fontSize="sm">
                       {selected.size}/{songTotal}
                     </Text>
                   </Button>

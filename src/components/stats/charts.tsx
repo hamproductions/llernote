@@ -69,6 +69,8 @@ export function MonthHeatmap({
           return (
             <Box
               key={key}
+              role={count > 0 ? 'img' : undefined}
+              aria-label={count > 0 ? `${key}: ${count}` : undefined}
               title={`${key}: ${count}`}
               style={{
                 backgroundColor:
@@ -104,7 +106,7 @@ export function SeriesPie({
   return (
     <Grid gap="4" alignItems="center" gridTemplateColumns={{ base: '1fr', md: 'auto 1fr' }}>
       <Box position="relative" w="44" h="44" mx="auto">
-        <svg viewBox="0 0 44 44" width="100%" height="100%">
+        <svg aria-hidden="true" viewBox="0 0 44 44" width="100%" height="100%">
           <circle
             cx="22"
             cy="22"

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaArrowRotateLeft, FaHandshake } from 'react-icons/fa6';
-import { Box, Center, HStack, Stack } from 'styled-system/jsx';
+import { Box, Center, HStack, Stack, VisuallyHidden } from 'styled-system/jsx';
 import { Button } from '~/components/ui/button';
 import { Progress } from '~/components/ui/progress';
 import { Text } from '~/components/ui/text';
@@ -210,6 +210,11 @@ function SortPage({
             <Center>
               <Text fontWeight="bold">{t('sort.which_better')}</Text>
             </Center>
+            <VisuallyHidden role="status">
+              {[currentPair.left, currentPair.right]
+                .map(({ title, subtitle }) => [title, subtitle].filter(Boolean).join(' '))
+                .join(' / ')}
+            </VisuallyHidden>
 
             {/* Two shared rows — details, then setlist — that both cards opt into with
                 `subgrid`. The details row is sized to the taller of the two headers, so

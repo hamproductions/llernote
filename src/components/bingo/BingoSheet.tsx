@@ -272,7 +272,7 @@ export function BingoSheet({
                 </Box>
               )}
               {!song && !free && (
-                <Stack flex="1" gap="0" justifyContent="center" alignItems="center" opacity="0.4">
+                <Stack flex="1" gap="0" justifyContent="center" alignItems="center" opacity="0.7">
                   <Text fontSize={{ base: 'xs', md: 'md' }} fontWeight="900">
                     {String(index + 1).padStart(2, '0')}
                   </Text>

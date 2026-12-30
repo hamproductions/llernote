@@ -104,6 +104,7 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
             <HStack gap="2" alignItems="flex-end">
               <Input
                 value={newName}
+                aria-label={t('mypick.slots.name_placeholder')}
                 placeholder={t('mypick.slots.name_placeholder')}
                 onChange={(e) => setNewName(e.target.value)}
                 onKeyDown={(e) => {
@@ -141,6 +142,7 @@ export function MyPickSlotsDialog({ open, onOpenChange, current, onLoad }: MyPic
                         <Input
                           size="sm"
                           value={renameValue}
+                          aria-label={t('mypick.slots.rename')}
                           autoFocus
                           onChange={(e) => setRenameValue(e.target.value)}
                           onKeyDown={(e) => {

@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css, cx } from 'styled-system/css';
 import { Box, HStack, Stack } from 'styled-system/jsx';
 import { Input } from '~/components/ui/input';
 import { Text } from '~/components/ui/text';
 import { f2, fesColor, fesSeriesName } from './fes-style';
 import type { FesDerived, FesSong } from '~/utils/fes-report';
-import { clickable } from '~/utils/clickable';
+import { clickable, focusRing } from '~/utils/clickable';
 import { getAliasScore } from '~/utils/abbreviations';
 import { useAbbreviations } from '~/hooks/useAbbreviations';
 
 type Tab = 'p' | 's';
+
+const nameButton = cx(focusRing, css({ cursor: 'pointer', textAlign: 'left' }));
 
 const sortBy = <T,>(rows: T[], get: (r: T) => string | number, dir: 1 | -1) =>
   [...rows].sort((a, b) => {
@@ -106,7 +109,9 @@ export function FesDataTable({
         {(['p', 's'] as const).map((k) => (
           <Box
             as="button"
+            className={focusRing}
             key={k}
+            aria-pressed={tab === k}
             onClick={() => switchTab(k)}
             cursor="pointer"
             borderColor={tab === k ? 'accent.default' : 'border.subtle'}
@@ -124,6 +129,7 @@ export function FesDataTable({
         <Input
           size="sm"
           value={q}
+          aria-label={t('fes.search')}
           placeholder={t('fes.search')}
           onChange={(e) => setQ(e.target.value)}
           maxW="56"
@@ -158,12 +164,15 @@ export function FesDataTable({
                   <Box
                     as="tr"
                     key={p.id}
-                    {...clickable(() => onPerformer(p.id))}
+                    onClick={() => onPerformer(p.id)}
+                    cursor="pointer"
                     borderColor="border.subtle"
                     borderTopWidth="1px"
                   >
                     <Box as="td" p="2">
-                      {nameOf(p.id)}
+                      <button type="button" className={nameButton}>
+                        {nameOf(p.id)}
+                      </button>
                     </Box>
                     <Box as="td" p="2">
                       <i
@@ -193,7 +202,8 @@ export function FesDataTable({
                   <Box
                     as="tr"
                     key={s.key}
-                    {...clickable(() => onSong(s))}
+                    onClick={() => onSong(s)}
+                    cursor="pointer"
                     borderColor="border.subtle"
                     borderTopWidth="1px"
                   >
@@ -204,7 +214,9 @@ export function FesDataTable({
                       {s.no}
                     </Box>
                     <Box as="td" p="2">
-                      {s.name}
+                      <button type="button" className={nameButton}>
+                        {s.name}
+                      </button>
                     </Box>
                     <Box as="td" p="2">
                       {t(`fes.type_${s.type}`)}
@@ -233,7 +245,7 @@ export function FesDataTable({
           </tbody>
         </Box>
       </Box>
-      <Text color="fg.muted" fontSize="xs">
+      <Text role="status" color="fg.muted" fontSize="xs">
         {(tab === 'p' ? performers : songs).length}
       </Text>
     </Stack>
