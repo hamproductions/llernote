@@ -15,13 +15,30 @@ const buildTimestamp = new Date().toISOString();
 
 const isProduction = process.env.NODE_ENV === 'production';
 
-const pruneVenueInfo = (): PluginOption => ({
-  name: 'prune-venue-info',
+const UNREAD_FIELDS: Record<string, string[]> = {
+  'venue-info.json': [
+    'candidates',
+    'queries',
+    'source',
+    'sourceId',
+    'performanceCount',
+    'firstDate',
+    'lastDate',
+    'seriesIds'
+  ],
+  'live-thumb-info.json': ['scope', 'source', 'confidence']
+};
+
+const pruneUnreadFields = (): PluginOption => ({
+  name: 'prune-unread-fields',
   enforce: 'pre',
   transform(code, id) {
-    if (!id.endsWith('/data/venue-info.json')) return;
-    const venues = JSON.parse(code) as Record<string, unknown>[];
-    return JSON.stringify(venues.map(({ candidates: _c, queries: _q, ...venue }) => venue));
+    const file = Object.keys(UNREAD_FIELDS).find((name) => id.endsWith(`/data/${name}`));
+    if (!file) return;
+    const unread = new Set(UNREAD_FIELDS[file]);
+    return JSON.stringify(JSON.parse(code), (key, value: unknown) =>
+      unread.has(key) ? undefined : value
+    );
   }
 });
 
@@ -35,7 +52,7 @@ export default defineConfig({
   },
   plugins: [
     tsconfigPaths(),
-    pruneVenueInfo(),
+    pruneUnreadFields(),
     partytownVite({
       dest: join(__dirname, 'dist', 'client', '~partytown')
     }),
@@ -50,7 +67,7 @@ export default defineConfig({
     ...(process.env.NODE_ENV !== 'test-preview' ? [vike()] : [])
   ],
   worker: {
-    plugins: () => [pruneVenueInfo()]
+    plugins: () => [pruneUnreadFields()]
   },
   base: process.env.PUBLIC_ENV__BASE_URL,
   resolve: {

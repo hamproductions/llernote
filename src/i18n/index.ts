@@ -5,8 +5,6 @@ import en from './locales/en.json';
 import ja from './locales/ja.json';
 import bingoEn from './locales/bingo-en.json';
 import bingoJa from './locales/bingo-ja.json';
-import fesEn from './locales/fes-en.json';
-import fesJa from './locales/fes-ja.json';
 import completionEn from './locales/completion-en.json';
 import completionJa from './locales/completion-ja.json';
 // don't want to use this?
@@ -14,10 +12,10 @@ import completionJa from './locales/completion-ja.json';
 // for passing in lng and translations on init
 export const resources = {
   en: {
-    translation: { ...en, bingo: bingoEn, fes: fesEn, completion: completionEn }
+    translation: { ...en, bingo: bingoEn, completion: completionEn }
   },
   ja: {
-    translation: { ...ja, bingo: bingoJa, fes: fesJa, completion: completionJa }
+    translation: { ...ja, bingo: bingoJa, completion: completionJa }
   }
 };
 

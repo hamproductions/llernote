@@ -9,6 +9,7 @@ import { FesEventPicker } from '~/components/fes/FesEventPicker';
 import { FesReport } from '~/components/fes/FesReport';
 import { useFesDays, useFesEvents } from '~/hooks/useFesReport';
 import { useAllSetlists } from '~/hooks/useSetlists';
+import '~/i18n/fes';
 
 export default function Page() {
   const { t } = useTranslation();

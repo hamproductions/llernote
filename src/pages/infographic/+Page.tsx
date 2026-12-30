@@ -6,6 +6,8 @@ import { toAppUrl } from '~/utils/url';
 import { focusRing } from '~/utils/clickable';
 import { SectionHeading } from '~/components/layout/SectionHeading';
 import { Metadata } from '~/components/layout/Metadata';
+import '~/i18n/fes';
+import '~/i18n/infographic';
 import {
   ANY,
   DAYS,

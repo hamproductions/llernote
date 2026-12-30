@@ -6,6 +6,7 @@ import { Drawer } from '~/components/ui/drawer';
 import { Heading } from '~/components/ui/heading';
 import { Text } from '~/components/ui/text';
 import { Button } from '~/components/ui/button';
+import '~/i18n/fes';
 import {
   BumpChart,
   CollabBars,
